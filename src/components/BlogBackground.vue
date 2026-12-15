@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { StyleValue, computed, onBeforeUnmount, onMounted, ref } from "vue";
 import * as THREE from "three";
-import vertexShader from "./shaders/blog/vertex.glsl";
-import fragmentShader from "./shaders/blog/fragment.glsl";
+import vertexShader from "./shaders/resume_new/vertex.glsl";
+import fragmentShader from "./shaders/resume_new/fragment.glsl";
 import { clearThree } from "../utils";
 
 let scene: any = null;
@@ -45,6 +45,7 @@ function initialize(isUpdating?: boolean) {
     // const geometry = new THREE.BoxGeometry(2, 2, 2);
     let size = window.innerWidth < 500 ? 1.8 : 1.6;
     // size = 0.2;
+
 
     // Oh wow it kind of looks like with more.... yeah idk man, 20 was cool. 8 is cool. I liked 2 too.
     const geometry = new THREE.PlaneGeometry(size * aspectRatio, size, 80, 80);
@@ -95,7 +96,7 @@ function initialize(isUpdating?: boolean) {
       // Render
       renderer.render(scene, camera);
 
-      // caf = window.requestAnimationFrame(tick);
+      caf = window.requestAnimationFrame(tick);
     };
 
     tick();

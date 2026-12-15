@@ -18,51 +18,35 @@ function scrollListen(ev: Event) {
   <div class="w-full h-full relative">
     <ProjectsBackground :progress="progress" />
     <div
-      class="top-padding w-full h-full flex justify-start items-start pb-24 flex-col space-y-4 overflow-scroll absolute inset-0 z-[5] main"
-      ref="mainContent"
-      @scroll="scrollListen"
-    >
-      <div class="text-5xl uppercase font-bold mb-6">Projects</div>
+      class="top-padding w-full h-full flex justify-start items-start pb-24 flex-col space-y-2 overflow-scroll absolute inset-0 z-[5] main"
+      ref="mainContent" @scroll="scrollListen">
+      <div class="text-4xl uppercase font-bold mb-6">Projects</div>
 
       <hr class="w-full" />
       <br />
 
+      <div class="p-2">
       <p>
         I plan to update this page soon. But for now, please see my
         <a href="https://github.com/zackstout">Github</a> to find some of my
-        projects.
+        experiments.
       </p>
 
       <ul>
-        <li>
-          I typically build projects (for example, this one) with Vue.js and
-          <a href="https://tailwindcss.com/">Tailwind</a>.
-        </li>
-        <li>
-          I love to work with <a href="https://gsap.com/">GSAP</a> to create
-          animations.
-        </li>
-        <li>
-          I like TypeScript a lot. But I still build a lot of quick things with
-          good old JavaScript.
-        </li>
-        <li>
-          I enjoy working with <code>svg</code> and the HTML
-          <code>canvas</code> element.
-        </li>
+
         <li>
           I have been bewitched by
-          <a href="https://webglfundamentals.org/">WebGL</a>. It seems to live
+          <a href="https://github.com/zackstout/three-shaders">WebGL</a> and the world of shaders. It seems to live
           right at the crossroads of math and art. It's what I used to create
-          the backgrounds for each page on this site.
+          the backgrounds for each page on <a href="https://github.com/zackstout/personal-webgl">this site</a>.
         </li>
-      </ul>
 
-      <p>
-        I love crafting beautiful and engaging animations and experiences. I
-        like to simulate natural processes with programs, and more generally
-        create art with code.
-      </p>
+        <li>I am proud of my yearly work on <a href="https://www.github.com/zackstout/advent-of-code-2026">Advent of
+            Code</a>, an annual competitive coding challenge focused on data structures and algorithms. It has been
+          great fun to learn and improve every year.</li>
+      </ul>
+      </div>
+
 
       <br />
       <hr class="w-full" />
@@ -86,6 +70,10 @@ li {
 
 .main {
   @apply px-40;
+  color: rgb(230, 230, 230);
+  font-size: 0.82rem;
+  font-family: 'IBM Plex Mono';
+
 }
 
 @media (max-width: 500px) {

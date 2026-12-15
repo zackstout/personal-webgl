@@ -20,146 +20,144 @@ const isMobile = window.innerWidth < 500;
   <div class="w-full h-full relative">
     <ResumeBackground :progress="progress" />
 
-    <div
-      ref="mainContent"
+    <div ref="mainContent"
       class="w-full h-full flex flex-col justify-start items-start top-padding pb-24 overflow-scroll absolute inset-0 z-[5] main"
-      @scroll="scrollListen"
-    >
-      <div class="text-5xl uppercase font-bold">resume</div>
+      @scroll="scrollListen">
+      <div class="text-4xl uppercase font-bold">about</div>
 
       <div class="flex flex-col mt-8 space-y-8">
         <hr />
 
-        <h1>Experience</h1>
-        <div class="content-container">
-          <div>
-            <h4>Front End Developer</h4>
-            <h2>Screenfeed</h2>
-            <h3>Oct. 2018 - Present</h3>
-            <ul>
-              <li>
-                Developed and maintained web applications for digital signage:
-              </li>
-              <ul class="inner-list">
-                <li>
-                  Built visually engaging infotainment applications with Vue.js,
-                  TypeScript, and Tailwind.
-                </li>
-                <li>
-                  Created bespoke animations for weather icons, custom projects,
-                  and more with GSAP.
-                </li>
-                <li>
-                  Worked closely with designers to hone ideas and craft
-                  beautiful results.
-                </li>
-              </ul>
-              <li>
-                Developed a drag-and-drop digital signage content builder that
-                supports dynamic content from a variety of data sources
-                (Screenfeed Connect):
-              </li>
-              <ul class="inner-list">
-                <li>
-                  Developed core functionality for enabling the creation of
-                  dynamic content.
-                </li>
-                <li>
-                  Participated in and sometimes led design decisions on key
-                  aspects of the user interface for building content and wiring
-                  up dynamic data.
-                </li>
-                <li>
-                  Worked closely with backend developers to craft the app's
-                  architecture.
-                </li>
-              </ul>
-            </ul>
-          </div>
-          <div>
-            <h4>Web Dev Bootcamp Teaching Assistant</h4>
-            <h2>University of Minnesota</h2>
-            <h3>Feb. 2018 - Oct. 2018</h3>
-            <ul>
-              <li>
-                Helped students understand the core concepts of programming and
-                web development.
-              </li>
-            </ul>
-          </div>
-        </div>
 
-        <hr />
-        <h1 class="mt-4">Education</h1>
-        <div class="content-container">
-          <div>
-            <h4>Full-stack Software Development Bootcamp</h4>
 
-            <h2>Prime Digital Academy</h2>
-            <h3>Aug. 2017 - Jan. 2018</h3>
-            <ul>
-              <li>Opened my eyes to the wonderful world of web development.</li>
-              <li>
-                Focused on JavaScript, AngularJS, Node.js, Express and
-                PostgreSQL.
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4>Bachelor of Arts, Mathematics & Philosophy</h4>
+        <div class="px-2 space-y-4">
 
-            <h2>Reed College</h2>
-            <h3>Aug. 2012 - May 2015</h3>
-            <ul>
-              <li>
-                Completed my four-year degree, focused on ways to lose arguments
-                and miscount things.
-              </li>
-              <li>
-                Worked as a math tutor for calculus and analysis students.
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4>Cowboy CERTIFIED</h4>
+          <!-- <div class="text-3xl uppercase font-bold">bio</div> -->
 
-            <h2>Deep Springs College</h2>
-            <h3>Jul. 2010 - Jul. 2012</h3>
-            <ul>
-              <li>
-                Completed two year college centered around labor, academics and
-                self-governance in the high desert of California.
-              </li>
-              <li>
-                Served as the president of the student body for the spring term
-                of 2012, and as the secretary for 3 terms which is longer than
-                anyone I know, and while we're at it, a dishwasher for 3 terms,
-                with 2 terms in the dairy; too many roles to detail.
-              </li>
-              <li>
-                Learned a lot about communication, empathy and working with
-                others -- most of which didn't sink in until much later.
-              </li>
-            </ul>
-          </div>
+
+          <p>I am a creative technologist who loves to explore the points where math and art and nature intersect with
+            each other.</p>
+
+          <p> I love crafting beautiful and engaging animations and experiences. I
+            like to simulate natural processes with programs, and more generally
+            create art with code.</p>
+
+
+          <p>
+            I live in Minneapolis with my fiancé and our wonderful dog, Apollo.
+          </p>
+
+          <p>
+            I enjoy playing guitar, making carved linoleum block prints, taking pictures of insects and plants, and
+            SCUBA diving (when the opportunity arises).
+          </p>
         </div>
 
         <hr />
 
-        <p>
-          Please feel free to contact me. I am open to freelance opportunities
-          in the realm of creative web development.
-        </p>
+        <div class="p-2 space-y-8">
+          <!-- <div class="text-3xl uppercase font-bold">curriculum vitae</div> -->
 
-        <p>
-          My email address is my first name followed by my last name at gmail
-          dot com.
-        </p>
+          <div class="space-y-2">
+            <div class="text-lg uppercase font-bold">skills</div>
 
-        <p>
-          Here I am on
-          <a href="https://www.linkedin.com/in/zack-stout-01/">LinkedIn.</a>
-        </p>
+
+            <div class="space-y-4">
+              <div class="flex">
+                <div class="w-32 shrink-0">Code</div>
+                <div>JavaScript (Vue, Three.js, Node), TypeScript, Python, GLSL</div>
+              </div>
+              <div class="flex">
+                <div class="w-32 shrink-0">Graphics</div>
+                <div>WebGL, SVG, HTML Canvas, GSAP</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+
+            <div class="text-lg uppercase font-bold">work experience</div>
+
+            <div class="space-y-4">
+              <div class="flex justify-between">
+                <div>
+                  <div><b>Front End Developer</b> - Screenfeed, Minneapolis, MN</div>
+                </div>
+
+                <div class="italic shrink-0 pl-4">Oct 2018 - Nov 2026</div>
+              </div>
+
+              <div class="flex justify-between">
+                <div>
+                  <div><b>Web Dev Bootcamp Teaching Assistant</b> - University of Minnesota, Minneapolis, MN</div>
+                </div>
+
+                <div class="italic shrink-0 pl-4">Feb 2018 - Oct 2018</div>
+              </div>
+            </div>
+
+          </div>
+          <div class="space-y-2">
+
+            <div class="text-lg uppercase font-bold">education</div>
+
+            <div class="space-y-4">
+              <div class="flex justify-between">
+                <div>
+                  <div><b>Web Development Bootcamp</b> - Prime Digital Academy, Minneapolis, MN</div>
+                </div>
+
+                <div class="italic shrink-0 pl-4">Aug 2017 - Jan 2018</div>
+              </div>
+
+              <div class="flex justify-between">
+                <div>
+                  <div><b>BA Mathematics and Philosophy</b> - Reed College, Portland, OR</div>
+                </div>
+
+                <div class="italic shrink-0 pl-4">Sep 2012 - Jan 2015</div>
+              </div>
+
+              <div class="flex justify-between">
+                <div>
+                  <div><b>Undergraduate Work (Liberal Arts)</b> - Deep Springs College, Deep Springs, CA</div>
+                </div>
+
+                <div class="italic shrink-0 pl-4">Sep 2010 - Jun 2012</div>
+              </div>
+
+              <div class="flex justify-between">
+                <div>
+                  <div><b>Undergraduate Work (Math)</b> - University of Minnesota, Minneapolis, MN</div>
+                </div>
+
+                <div class="italic shrink-0 pl-4">Sep 2003 - May 2010</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <hr />
+
+        <div class="p-2 space-y-4">
+
+          <p>
+            Please feel free to contact me. I am open to freelance opportunities
+            in the realm of creative web development.
+          </p>
+
+          <p>
+            My email address is my first name followed by my last name at gmail
+            dot com.
+          </p>
+
+          <p>
+            Here I am on
+            <a href="https://www.linkedin.com/in/zack-stout-01/">LinkedIn</a> and <a
+              href="https://www.github.com/zackstout">Github</a>.
+          </p>
+        </div>
       </div>
     </div>
   </div>
@@ -199,6 +197,9 @@ ul {
 
 .main {
   @apply px-40;
+  font-family: 'IBM Plex Mono';
+  font-size: 0.82rem;
+  color: rgb(230, 230, 230)
 }
 
 .inner-list {

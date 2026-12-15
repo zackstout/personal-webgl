@@ -1,6 +1,12 @@
 <script setup lang="ts">
 import { eventBus } from "../eventbus";
-import { onMounted, ref } from "vue";
+import { nextTick, onMounted, ref } from "vue";
+import Prism from 'prismjs'
+
+  ; (globalThis as any).Prism = Prism
+
+import 'prismjs/components/prism-javascript'
+import 'prismjs/themes/prism.css'
 
 // @ts-ignore
 import BlogBackground from "./BlogBackground.vue";
@@ -104,7 +110,101 @@ const makeMoonPhases = () => {
   return svg;
 };
 
-onMounted(() => {
+
+const drawTangentGraph = (canvasEl: HTMLCanvasElement) => {
+  // const canvas = document.getElementById("graph");
+  const ctx = canvasEl.getContext("2d") as CanvasRenderingContext2D;
+
+  const width = canvasEl.width;
+  const height = canvasEl.height;
+
+  // Graph configuration
+  const xMin = -2 * Math.PI;
+  const xMax = 2 * Math.PI;
+  const yMin = -5;
+  const yMax = 5;
+
+  // Convert mathematical coordinates to canvas coordinates
+  function toCanvasX(x: number) {
+    return (x - xMin) / (xMax - xMin) * width;
+  }
+
+  function toCanvasY(y: number) {
+    return height - (y - yMin) / (yMax - yMin) * height;
+  }
+
+  // Background
+  ctx.fillStyle = "#fafafa";
+  ctx.fillRect(0, 0, width, height);
+
+  // Gridlines
+  ctx.strokeStyle = "#ddd";
+  ctx.lineWidth = 1;
+
+  for (let x = Math.ceil(xMin); x <= xMax; x++) {
+    const px = toCanvasX(x);
+    ctx.beginPath();
+    ctx.moveTo(px, 0);
+    ctx.lineTo(px, height);
+    ctx.stroke();
+  }
+
+  for (let y = Math.ceil(yMin); y <= yMax; y++) {
+    const py = toCanvasY(y);
+    ctx.beginPath();
+    ctx.moveTo(0, py);
+    ctx.lineTo(width, py);
+    ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle = "#333";
+  ctx.lineWidth = 2;
+
+  ctx.beginPath();
+  ctx.moveTo(0, toCanvasY(0));
+  ctx.lineTo(width, toCanvasY(0));
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(toCanvasX(0), 0);
+  ctx.lineTo(toCanvasX(0), height);
+  ctx.stroke();
+
+  // Tangent curve
+  ctx.strokeStyle = "#2563eb";
+  ctx.lineWidth = 2.5;
+
+  ctx.beginPath();
+
+  let drawing = false;
+
+  const step = 0.005;
+
+  for (let x = xMin; x <= xMax; x += step) {
+    const y = Math.tan(x);
+
+    // Break the path at asymptotes or outside the visible range
+    if (!Number.isFinite(y) || Math.abs(y) > yMax) {
+      drawing = false;
+      continue;
+    }
+
+    const px = toCanvasX(x);
+    const py = toCanvasY(y);
+
+    if (!drawing) {
+      ctx.moveTo(px, py);
+      drawing = true;
+    } else {
+      ctx.lineTo(px, py);
+    }
+  }
+
+  ctx.stroke();
+}
+
+onMounted(async () => {
   const existingSvg = document.getElementById("moon-svg");
   if (existingSvg) return;
   const svg = makeMoonPhases();
@@ -113,6 +213,12 @@ onMounted(() => {
   svg.style.width = (CELL_SIZE * 8).toString();
   svg.style.height = (CELL_SIZE * 14).toString();
   document.getElementById("moon-blog")?.appendChild(svg);
+
+  await nextTick()
+
+  drawTangentGraph(document.getElementById("tangent-graph-canvas") as HTMLCanvasElement)
+
+  Prism.highlightAll()
 });
 </script>
 
@@ -121,10 +227,8 @@ onMounted(() => {
     <BlogBackground :progress="progress" />
     <div
       class="w-full h-full flex flex-col justify-start items-start overflow-scroll absolute inset-0 z-[5] main pb-40 top-padding"
-      ref="mainContent"
-      @scroll="scrollListen"
-    >
-      <div class="text-5xl uppercase font-bold mb-8">blog</div>
+      ref="mainContent" @scroll="scrollListen">
+      <div class="text-4xl uppercase font-bold mb-8">writing</div>
 
       <!-- <div class="flex flex-col space-y-4">
       <p>I had a blog, once.</p>
@@ -194,9 +298,7 @@ onMounted(() => {
           <p>
             And once we know how far away to draw the circle, we want to (b)
             know how large to draw second circle, given its distance away from
-            the moon. Let's start with (b). Call the radius of moon R<sub
-              >2</sub
-            >
+            the moon. Let's start with (b). Call the radius of moon R<sub>2</sub>
             and the radius that we are seeking R<sub>1</sub>. Call the distance
             between the circle's centers D.
           </p>
@@ -208,19 +310,15 @@ onMounted(() => {
             second circle's radius (R<sub>1</sub>) and its distance from the
             "moon" (D). We have a right triangle with hypotenuse R<sub>1</sub>
             and legs D and R<sub>2</sub> (the moon's radius). (We know the
-            triangle is right because we chose the intersection point of R<sub
-              >1</sub
-            >
+            triangle is right because we chose the intersection point of R<sub>1</sub>
             and R<sub>2</sub> to be the top/bottom of the moon.)
           </p>
 
           <p>
             So we have
-            <code
-              >R<sub>1</sub><sup>2</sup> = R<sub>2</sub><sup>2</sup> + D<sup
+            <code>R<sub>1</sub><sup>2</sup> = R<sub>2</sub><sup>2</sup> + D<sup
                 >2</sup
-              ></code
-            >. We can take the square root of the right-hand side, that that
+              ></code>. We can take the square root of the right-hand side, that that
             will be an expression for R<sub>1</sub> in terms of D. (The moon's
             radius, R<sub>2</sub>, is just a constant whose value we can
             control.) Part (b) solved!
@@ -251,9 +349,9 @@ onMounted(() => {
           </p>
           <p>Fortunately there is! It is the tangent function!</p>
 
-          <img
-            src="https://mathbooks.unl.edu/PreCalculus/images/imagesChap13/tangentgraph.png"
-          />
+          <!-- <img src="https://mathbooks.unl.edu/PreCalculus/images/imagesChap13/tangentgraph.png" /> -->
+
+          <canvas id="tangent-graph-canvas" height="500" width="800"></canvas>
 
           <p>
             So I took a guess that we want to let D vary with the tangent of the
@@ -319,26 +417,32 @@ onMounted(() => {
             To pull it all together, this is basically how it looks in code:
           </p>
 
-          <code>
-            const dayPercent = dayCounter / 28; <br /><br />// Part (a),
-            paramaterize the motion of the shadow: <br />const xOffsetScale =
-            Math.tan(dayPercent * 2 * Math.PI); <br />// Offset the mask
-            according to the paramaterized variable: <br />const xOffset =
-            MOON_RADIUS * xOffsetScale; <br /><br />
-            // Part (b), determine the size of the shadow: <br />let
-            moonShadowRadius = Math.sqrt(xOffset * xOffset + MOON_RADIUS *
-            MOON_RADIUS); <br />// Cap the size of the shadow to avoid antics
-            with infinity: <br />moonShadowRadius = Math.min(moonShadowRadius,
-            99_999); <br /><br />// Part (c), handle rendering: <br />const
-            moonShadow = document.createElement("circle");
-            <br />moonShadow.setAttribute("cx", MOON_RADIUS + i * MOON_RADIUS *
-            2 + xOffset);<br />
-            moonShadow.setAttribute("cy", MOON_RADIUS + j * MOON_RADIUS * 2);<br />
-            moonShadow.setAttribute("r", moonShadowRadius);<br />
-            moonShadow.setAttribute("fill", invert ? "black" : "white");<br />
-            moonShadow.setAttribute("mask", `url(#moon-mask-${i}-${j})`);<br />
-            svg.appendChild(moonShadow);<br />
-          </code>
+          <pre><code class="language-javascript">
+            const dayPercent = dayCounter / 28; 
+            
+            // Part (a), paramaterize the motion of the shadow: 
+            const xOffsetScale = Math.tan(dayPercent * 2 * Math.PI);
+            
+            // Offset the mask according to the paramaterized variable: 
+            const xOffset = MOON_RADIUS * xOffsetScale; 
+            
+
+            // Part (b), determine the size of the shadow: 
+            let moonShadowRadius = Math.sqrt(xOffset * xOffset + MOON_RADIUS * MOON_RADIUS); 
+            
+            // Cap the size of the shadow to avoid antics with infinity: 
+            moonShadowRadius = Math.min(moonShadowRadius, 99_999); 
+            
+            // Part (c), handle rendering: 
+            const moonShadow = document.createElement("circle");
+            moonShadow.setAttribute("cx", MOON_RADIUS + i * MOON_RADIUS * 2 + xOffset);
+            moonShadow.setAttribute("cy", MOON_RADIUS + j * MOON_RADIUS * 2);
+            moonShadow.setAttribute("r", moonShadowRadius);
+            moonShadow.setAttribute("fill", invert ? "black" : "white");
+            moonShadow.setAttribute("mask", `url(#moon-mask-${i}-${j})`);
+            
+            svg.appendChild(moonShadow);
+          </code></pre>
 
           <p>
             The final result is a grid of circles, each of which represents a
@@ -349,10 +453,7 @@ onMounted(() => {
 
           <p>
             The full code (messy as it is) can be found
-            <a
-              href="https://github.com/zackstout/lunar-phases/blob/master/index.html"
-              >here</a
-            >.
+            <a href="https://github.com/zackstout/lunar-phases/blob/master/index.html">here</a>.
           </p>
 
           <!-- <img src="../assets/blog/moon/4.png" /> -->
@@ -368,6 +469,7 @@ onMounted(() => {
 h1 {
   @apply text-3xl font-bold;
 }
+
 h2 {
   @apply text-lg font-bold mb-4;
 }
@@ -376,9 +478,7 @@ img {
   max-width: 30vw;
 }
 
-#moon-blog {
-  @apply text-lg;
-}
+
 
 a {
   @apply text-blue-400 underline;
@@ -400,6 +500,10 @@ li:first-child {
 .main {
   @apply px-40;
   overflow-x: hidden;
+  font-size: 0.82rem;
+  color: rgb(230, 230, 230);
+  font-family: 'IBM Plex Mono';
+
 }
 
 .post {
@@ -408,8 +512,27 @@ li:first-child {
 
 code {
   @apply p-2 w-[100vw];
-  background: rgba(0, 0, 0, 0.5);
   max-width: 70vw;
+}
+
+.token.keyword {
+  color: #a78bfa;
+}
+
+.token.string {
+  color: #86efac;
+}
+
+.token.function {
+  color: #60a5fa;
+}
+
+.token.comment {
+  color: #737373;
+}
+
+.token.number {
+  color: #fbbf24;
 }
 
 @media (max-width: 500px) {

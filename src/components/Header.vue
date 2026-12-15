@@ -22,11 +22,13 @@ const view = ref(window.location.href);
 
 window.addEventListener("hashchange", () => {
   isJourney.value = !otherPages.some((p) => window.location.href.includes(p));
+
   view.value = window.location.href;
 });
 
 function activeClass(page: string) {
-  return view.value.includes(page) ? "opacity-100" : "opacity-60";
+  if (page === "home") return isJourney.value ? "opacity-90 underline underline-offset-4" : "opacity-60";
+  return view.value.includes(page) ? "opacity-90 underline underline-offset-4" : "opacity-60";
 }
 
 // const headerStyle = {
@@ -42,45 +44,25 @@ onMounted(() => {
 </script>
 
 <template>
-  <div
-    class="fixed top-0 left-0 w-full h-[15vh] flex justify-between items-center z-[1000] header"
-  >
+  <div class="fixed top-0 left-0 w-full h-[15vh] flex justify-between items-center z-[1000] header">
     <!-- Logo thing: -->
-    <div
-      @click="scrollTop"
-      v-if="isJourney"
-      class="border border-white flex justify-center items-center w-12 h-12 rounded-full cursor-pointer opacity-80 hover:opacity-100"
-    >
-      ZS
+    <div @click="scrollTop" v-if="isJourney"
+      class="flex justify-center items-center cursor-pointer opacity-80 hover:opacity-90">
+      ZACK STOUT
     </div>
 
-    <a
-      href="#start"
-      v-else
-      class="border border-white flex justify-center items-center w-12 h-12 rounded-full cursor-pointer opacity-80 hover:opacity-100"
-      >ZS</a
-    >
+    <a href="#start" v-else class="flex justify-center items-center cursor-pointer opacity-80 hover:opacity-90">ZACK
+      STOUT</a>
+
 
     <!-- Nav: -->
     <div class="nav">
-      <a
-        href="#/blog"
-        class="cursor-pointer hover:opacity-100"
-        :class="activeClass('blog')"
-        >Blog
+      <a href="#start" class="cursor-pointer hover:opacity-90" :class="activeClass('home')">Home
       </a>
-      <a
-        href="#/projects"
-        class="cursor-pointer hover:opacity-100"
-        :class="activeClass('projects')"
-        >Projects</a
-      >
-      <a
-        href="#/resume"
-        class="cursor-pointer hover:opacity-100"
-        :class="activeClass('resume')"
-        >Resume</a
-      >
+      <a href="#/blog" class="cursor-pointer hover:opacity-90" :class="activeClass('blog')">Writing
+      </a>
+      <a href="#/projects" class="cursor-pointer hover:opacity-90" :class="activeClass('projects')">Projects</a>
+      <a href="#/resume" class="cursor-pointer hover:opacity-90" :class="activeClass('resume')">About</a>
       <!-- <a
         href="#/photos"
         class="cursor-pointer hover:opacity-100"
@@ -93,15 +75,18 @@ onMounted(() => {
 
 <style scoped lang="postcss">
 .nav {
-  @apply flex justify-center items-center space-x-8 uppercase;
+  @apply flex justify-center items-center space-x-4 uppercase;
 }
+
 .header {
-  @apply px-16;
+  @apply px-16 text-[0.8rem];
 }
+
 @media (max-width: 500px) {
   .nav {
     @apply space-x-4;
   }
+
   .header {
     @apply px-8;
   }

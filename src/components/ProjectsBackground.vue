@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { StyleValue, computed, onBeforeUnmount, onMounted, ref } from "vue";
 import * as THREE from "three";
-import vertexShader from "./shaders/projects/vertex.glsl";
-import fragmentShader from "./shaders/projects/fragment.glsl";
+import vertexShader from "./shaders/resume_new/vertex.glsl";
+import fragmentShader from "./shaders/resume_new/fragment.glsl";
 import { clearThree } from "../utils";
 
 let scene: any = null;
@@ -45,10 +45,10 @@ function initialize(isUpdating?: boolean) {
 
     // scene.background = new THREE.Color(0x00ff00);
     // const geometry = new THREE.BoxGeometry(2, 2, 2);
-    const size = window.innerWidth < 500 ? 1.8 : 2.4;
+    const size = window.innerWidth < 500 ? 1.5 : 1.6;
 
     // Oh wow it kind of looks like with more.... yeah idk man, 20 was cool. 8 is cool. I liked 2 too.
-    const geometry = new THREE.PlaneGeometry(size * aspectRatio, size, 50, 50);
+    const geometry = new THREE.PlaneGeometry(size * aspectRatio, size, 80, 80);
     const material = new THREE.ShaderMaterial({
       vertexShader: vertexShader,
       fragmentShader: fragmentShader,

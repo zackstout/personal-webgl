@@ -185,7 +185,7 @@ body {
 }
 
 .top-padding {
-  @apply pt-40;
+  @apply pt-32;
 }
 
 @media (max-width: 500px) {

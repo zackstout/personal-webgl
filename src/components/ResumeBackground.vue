@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { StyleValue, computed, onBeforeUnmount, onMounted, ref } from "vue";
 import * as THREE from "three";
-import vertexShader from "./shaders/resume/vertex.glsl";
-import fragmentShader from "./shaders/resume/fragment.glsl";
+import vertexShader from "./shaders/resume_new/vertex.glsl";
+import fragmentShader from "./shaders/resume_new/fragment.glsl";
 import { clearThree } from "../utils";
 
 let scene: any = null;
@@ -93,6 +93,7 @@ function initialize(isUpdating?: boolean) {
       // const elapsedTime = clock.getElapsedTime();
       // material.uniforms.uTime.value = elapsedTime;
       material.uniforms.uProgress.value = props.progress;
+      console.log("Resume background: update progress", props.progress)
 
       // Render
       renderer.render(scene, camera);
