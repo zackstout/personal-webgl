@@ -7,6 +7,8 @@ uniform vec3 uWall;
 uniform vec3 uRoof;
 // Fresh growth flashes this color, then fades to stone
 uniform vec3 uNew;
+// How much open ground varies in shade from cell to cell (0 for flat ground, more for a sea)
+uniform float uGroundGrain;
 
 varying vec2 vUv;
 
@@ -23,7 +25,7 @@ void main() {
 
   vec3 color;
   if (role < 0.125) {
-    color = uGround;
+    color = uGround * (1.0 + grain * uGroundGrain);
   } else if (role < 0.375) {
     // Lit courtyards: some windows brighter than others
     color = uCourt * (1.0 + grain * 0.25);

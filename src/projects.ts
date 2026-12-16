@@ -245,8 +245,11 @@ export const projects: Project[] = [
       {
         file: "growth.mp4",
         poster: "growth.jpg",
-        alt: "A town growing from a few settlements into walls, streets and lit courtyards",
-        pending: true,
+        alt: "The Islands rule at work: scattered reefs of random cells pull together into smooth green islands with white surf, in a blue sea",
+      },
+      {
+        file: "rule30.png",
+        alt: "Rule 30, the simpler 1D case: one live cell at the top grows row by row into a chaotic triangle, each cell tinted by the neighborhood that made it",
       },
     ]),
     year: 2026,
