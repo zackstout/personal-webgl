@@ -10,8 +10,6 @@ import Blog from "./components/Blog.vue";
 //@ts-ignore
 import Resume from "./components/Resume.vue";
 //@ts-ignore
-import Photos from "./components/Photos.vue";
-//@ts-ignore
 import Projects from "./components/Projects.vue";
 //@ts-ignore
 import NotFound from "./components/NotFound.vue";
@@ -41,7 +39,6 @@ const routes: Record<string, any> = {
   "/": Journey,
   "/resume": Resume,
   "/blog": Blog,
-  "/photos": Photos,
   "/projects": Projects,
 };
 const currentPath = ref(window.location.hash);
