@@ -7,6 +7,12 @@ uniform float uProgress;
 uniform float uIsMobile;
 // Reroll seed from the header button. 0 is the original scenery; tweened between whole numbers so the noise morphs.
 uniform float uSeed;
+// The firework at the end (see src/firework.ts)
+uniform float uEnd;
+uniform float uBurst;
+uniform float uBurstSeed;
+uniform float uGlow;
+uniform vec2 uFireworkCenter;
 
 
 // =================================================
@@ -189,6 +195,12 @@ void main()
 {
     vec2 uv = vUv;
     uv.x *= uAspect;
+
+    // Screen-space coordinates (0 to 1 on each axis, y up). The plane is bigger than the view:
+    // the camera sees about 1.535 units at 75° from 1 unit up, and the plane is 2.4 high (1.8 on phones).
+    float planeSize = uIsMobile > .5 ? 1.8 : 2.4;
+    vec2 suv = (vUv - .5) * planeSize / 1.535 + .5;
+    float sx = suv.x * uAspect;
 
     // Used for village and forest
     vec3 sky = vec3(.7, .8, .9);
@@ -611,12 +623,6 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
     // How far down we've dived through this section, 0 to 1
     float descent = smoothstep(diveTime - diveTransition, diveTime + diveTransition, uProgress);
 
-    // Screen-space coordinates (0 to 1 on each axis). The plane is bigger than the view:
-    // the camera sees about 1.535 units at 75° from 1 unit up, and the plane is 2.4 high (1.8 on phones).
-    float planeSize = uIsMobile > .5 ? 1.8 : 2.4;
-    vec2 suv = (vUv - .5) * planeSize / 1.535 + .5;
-    float sx = suv.x * uAspect;
-
     // Water: lighter toward the surface, darker as we descend
     vec3 surfaceColor = mix(vec3(.10, .28, .55), vec3(.04, .10, .30), descent);
     vec3 deepColor = vec3(.01, .02, .10);
@@ -645,30 +651,77 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
         dive = mix(dive, ridgeColor, inside);
     }
 
-    // stars
-    for (int i=0; i < 20; i++){
-        float offset = -1. * srand(vec2(i * 7)) * .1;
-        vec2 ctr = vec2(1.5 - srand(vec2(i * 30)), srand(vec2(i + 12)));
-
-        // ctr.x = ctr.x * .5 + .75;
-        // ctr.y = ctr.y * .5 + 0.25;
-
-        // Oooh yeah max them POP OUT!
-        ctr = mix(vec2(.38 * uAspect, .5), ctr, pow(ds2 * 3., 2.));
-
-        float e1 = distance(uv,ctr);
-        e1 = step(e1, .05 + srand(vec2(i)) * 1.);
-        float r = 0.0005 + 0.0015 * srand(vec2(i + 3));
-        vec3 c1 = hsv2rgb(vec3(.1 + .1 * srand(vec2(i)), 1., r / distance(uv, ctr)));
-        c += c1 * e1 * ds2 * (.3 + ds1) * (1.1 - ds2);
-    }
-
     c += dive * ds1 * ds2;
 
     }
 
 
    // ======================================================
+
+    // Firework: gold lights gather as you reach the bottom, and burst when clicked
+
+    if (uEnd > 0.) {
+        // Screen units: 1 is the screen's height, on both axes
+        vec2 p = vec2(sx, suv.y);
+        vec2 center = vec2(uFireworkCenter.x * uAspect, uFireworkCenter.y);
+        float gather = smoothstep(0., 1., uEnd);
+
+        // Hidden during a burst, fading back in at its end
+        float lightsShown = uBurst > 0. ? smoothstep(.8, 1., uBurst) : 1.;
+        float bright = smoothstep(0., .4, uEnd) * lightsShown * (1. + uGlow);
+
+        for (int i = 0; i < 20; i++){
+            float fi = float(i);
+            // Scattered across the screen at first
+            vec2 start = vec2(srand(vec2(fi, 3.)) * uAspect, srand(vec2(fi, 5.)));
+            // A small cluster at the end, rearranged after each burst
+            float a = 6.2831 * rand(vec2(fi, 7. + uBurstSeed * 3.1));
+            float rr = .055 * sqrt(rand(vec2(fi, 11. + uBurstSeed * 3.1)));
+            vec2 home = center + vec2(cos(a), sin(a)) * rr;
+            vec2 pos = mix(start, home, gather);
+
+            float d = distance(p, pos);
+            float r = .0012 + .0016 * srand(vec2(fi, 13.));
+            vec3 col = hsv2rgb(vec3(.08 + .07 * srand(vec2(fi, 17.)), .85, 1.));
+            c += col * (r / d) * exp(-d * 25.) * bright;
+        }
+
+        if (uBurst > 0.) {
+            float t = uBurst;
+            // Fast start, then the sparks hang and fall
+            float spread = 1. - pow(1. - t, 3.);
+
+            // A flash at the center as it goes off
+            float dc = distance(p, center);
+            c += vec3(1., .9, .7) * exp(-dc * 18.) * pow(1. - t, 8.) * 1.2;
+
+            for (int i = 0; i < 64; i++){
+                float fi = float(i);
+                float a = 6.2831 * (fi / 64. + .05 * rand(vec2(fi, 23. + uBurstSeed)));
+                float speed = .16 + .2 * rand(vec2(fi, 29. + uBurstSeed));
+                vec2 dir = vec2(cos(a), sin(a));
+                float life = .8 + .2 * rand(vec2(fi, 31. + uBurstSeed));
+                float fade = 1. - smoothstep(.45 * life, life, t);
+                if (fade <= 0.) continue;
+
+                // Late on, the sparks twinkle out
+                float twinkle = t > .5 ? step(.3, fract(rand(vec2(fi, 37.)) + t * 9.)) : 1.;
+
+                // A streak from where the spark was a moment ago to where it is now
+                float tail = max(t - .07, 0.);
+                vec2 head = center + dir * speed * spread - vec2(0., .12 * t * t);
+                vec2 back = center + dir * speed * (1. - pow(1. - tail, 3.)) - vec2(0., .12 * tail * tail);
+                vec2 pa = p - back;
+                vec2 ba = head - back;
+                float h = clamp(dot(pa, ba) / (dot(ba, ba) + 1e-6), 0., 1.);
+                float d = length(pa - ba * h);
+
+                // Gold to orange to red as it burns out; brightest at the head
+                vec3 col = hsv2rgb(vec3(mix(.13, .01, t), mix(.55, 1., t), 1.));
+                c += col * (.0016 / max(d, .0005)) * exp(-d * 40.) * mix(.15, 1., h * h) * fade * twinkle * 1.4;
+            }
+        }
+    }
 
     // c = vec3(vUv, .5);
     gl_FragColor = vec4(c, 1.);

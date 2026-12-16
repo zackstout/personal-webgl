@@ -14,6 +14,7 @@ import vertexShader from "./shaders/journey/vertex.glsl";
 import fragmentShader from "./shaders/journey/fragment.glsl";
 import { clearThree } from "../utils";
 import { animatedSeed } from "../journeySeed";
+import { FIREWORK_CENTER, fireworkState } from "../firework";
 
 let scene: any = null;
 const bg = ref<HTMLDivElement | null>(null);
@@ -64,6 +65,11 @@ function initialize(isUpdating?: boolean) {
         uProgress: new THREE.Uniform(props.progress),
         uIsMobile: new THREE.Uniform(window.innerWidth < 500 ? 1 : 0),
         uSeed: new THREE.Uniform(animatedSeed.value),
+        uEnd: new THREE.Uniform(0),
+        uBurst: new THREE.Uniform(0),
+        uBurstSeed: new THREE.Uniform(0),
+        uGlow: new THREE.Uniform(0),
+        uFireworkCenter: new THREE.Uniform(new THREE.Vector2(FIREWORK_CENTER.x, FIREWORK_CENTER.y)),
       },
       transparent: false,
     });
@@ -103,6 +109,10 @@ function initialize(isUpdating?: boolean) {
       // material.uniforms.uTime.value = elapsedTime;
       material.uniforms.uProgress.value = props.progress;
       material.uniforms.uSeed.value = animatedSeed.value;
+      material.uniforms.uEnd.value = fireworkState.end;
+      material.uniforms.uBurst.value = fireworkState.burst;
+      material.uniforms.uBurstSeed.value = fireworkState.seed;
+      material.uniforms.uGlow.value = Math.max(fireworkState.pulse, fireworkState.hover);
 
       // Render
       renderer.render(scene, camera);

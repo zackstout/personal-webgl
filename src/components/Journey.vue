@@ -6,6 +6,14 @@ import Background from "./Background.vue";
 import gsap from "gsap";
 import { storySections } from "../story";
 import { email, emailHref, linkedInUrl } from "../contact";
+import {
+  FIREWORK_CENTER,
+  fireworkReady,
+  launchFirework,
+  resetFirework,
+  setFireworkEnd,
+  setFireworkHover,
+} from "../firework";
 
 // @ts-ignore
 import ScrollToPlugin from "../utils/ScrollToPlugin.js";
@@ -24,7 +32,31 @@ function scrollListen(ev: Event) {
   const mainHeight = mainContent.value?.getBoundingClientRect().height;
   progress.value = (ev.target as any)?.scrollTop / mainHeight;
   updateActiveSection();
+  updateFireworkEnd();
 }
+
+// 0 when the last section reaches the middle of the screen, 1 at the bottom of the page.
+// Measured from the page itself, so the lights gather at the bottom on every screen size.
+function updateFireworkEnd() {
+  const wrapper = scrollWrapper.value as HTMLElement | null;
+  const last = document.getElementById(sections[sections.length - 1].id);
+  if (!wrapper || !last) return;
+  const lastTop = last.getBoundingClientRect().top - wrapper.getBoundingClientRect().top + wrapper.scrollTop;
+  const start = lastTop - wrapper.clientHeight / 2;
+  const end = wrapper.scrollHeight - wrapper.clientHeight;
+  const t = (wrapper.scrollTop - start) / Math.max(end - start, 1);
+  setFireworkEnd(Math.min(Math.max(t, 0), 1));
+}
+
+// Wheel over the firework button would otherwise stop scrolling the page
+function forwardWheel(ev: WheelEvent) {
+  (scrollWrapper.value as HTMLElement | null)?.scrollBy({ top: ev.deltaY });
+}
+
+const fireworkStyle = {
+  left: `${FIREWORK_CENTER.x * 100}%`,
+  top: `${(1 - FIREWORK_CENTER.y) * 100}%`,
+};
 // Placeholder text for unanswered questions shows in `npm run dev` only
 const isDev = import.meta.env.DEV;
 
@@ -76,6 +108,7 @@ function onKeydown(ev: KeyboardEvent) {
 
 onMounted(() => {
   updateActiveSection();
+  updateFireworkEnd();
   eventBus.on("scrollTop", () => {
     clickIcon("start");
   });
@@ -84,6 +117,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKeydown);
+  resetFirework();
 });
 </script>
 
@@ -111,6 +145,20 @@ onBeforeUnmount(() => {
       </button>
     </div>
   </nav>
+
+  <!-- Over the gathered lights at the bottom of the page; the lights themselves are drawn by the shader -->
+  <button
+    v-if="fireworkReady"
+    class="firework-button"
+    :style="fireworkStyle"
+    aria-label="Set off a firework"
+    @click="launchFirework"
+    @mouseenter="setFireworkHover(true)"
+    @mouseleave="setFireworkHover(false)"
+    @focus="setFireworkHover(true)"
+    @blur="setFireworkHover(false)"
+    @wheel.passive="forwardWheel"
+  ></button>
 
   <div
     class="w-full overflow-scroll absolute inset-0 z-10 fade-under-header"
@@ -290,6 +338,18 @@ onBeforeUnmount(() => {
 
 .section-body {
   @apply flex flex-col space-y-3 leading-tight;
+}
+
+.firework-button {
+  @apply fixed z-20 w-36 h-36 -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer;
+}
+
+.firework-button:focus {
+  outline: none;
+}
+
+.firework-button:focus-visible {
+  @apply outline outline-1 outline-white/40;
 }
 
 .start-button {
