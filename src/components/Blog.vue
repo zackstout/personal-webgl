@@ -41,6 +41,7 @@ watch(slug, async () => {
           <component :is="post.component" />
         </PostLayout>
         <hr class="w-full mb-4" />
+        <a href="#/blog" class="back">← All writing</a>
       </template>
 
       <!-- A slug that matches no post -->
