@@ -9,3 +9,14 @@ html, body, #app {
   margin: 0;
   overflow: hidden;
 }
+:root {
+  --text-color: rgb(255, 255, 255);
+  --text-main: rgb(230, 230, 230);
+  --link-color: rgb(96, 165, 250);
+}
+
+:root[data-mode="light"] {
+  --text-color: rgb(20, 20, 20);
+  --text-main: rgb(40, 40, 40);
+  --link-color: rgb(29, 78, 216);
+}

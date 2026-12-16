@@ -60,7 +60,8 @@ function scrollListen(ev: Event) {
 
 <style scoped lang="postcss">
 a {
-  @apply text-blue-400 underline;
+  @apply underline;
+  color: var(--link-color);
 }
 
 li {
@@ -70,7 +71,7 @@ li {
 
 .main {
   @apply px-40;
-  color: rgb(230, 230, 230);
+  color: var(--text-main);
   font-size: 0.82rem;
   font-family: 'IBM Plex Mono';
 

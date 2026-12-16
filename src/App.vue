@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { eventBus } from "./eventbus";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watchEffect } from "vue";
 //@ts-ignore
 import Header from "./components/Header.vue";
 //@ts-ignore
@@ -63,6 +63,14 @@ const currentView = computed(() => {
     return Journey;
   }
   return routes[currentPath.value.slice(1) || "/"] || NotFound;
+});
+
+// Only these views render the theme background; the rest keep their own dark backgrounds
+const themedViews = [Resume, Blog, Projects];
+
+watchEffect(() => {
+  const mode = themedViews.includes(currentView.value) ? currentTheme.value.mode : "dark";
+  document.documentElement.dataset.mode = mode;
 });
 
 /**
@@ -176,22 +184,22 @@ const currentView = computed(() => {
 
     <Header />
 
-    <div class="absolute bottom-4 left-6 z-[1000] flex items-center gap-3">
+    <div v-if="currentView !== Journey" class="absolute bottom-4 left-6 z-[1000] flex items-center gap-3">
       <button
-        class="border border-white rounded-lg px-3 py-1 hover:bg-[rgba(200,200,200,.3)]"
+        class="border border-current rounded-lg px-3 py-1 hover:bg-[rgba(200,200,200,.3)]"
         @click="nextTheme"
       >
         New Theme
       </button>
       <!-- DEBUG: current theme name -->
-      <span class="text-sm font-mono rounded px-2 py-1 bg-black/60">{{ currentTheme.id }}</span>
+      <span class="text-sm font-mono">{{ currentTheme.id }}</span>
     </div>
   </div>
 </template>
 
 <style lang="postcss">
 body {
-  @apply text-white;
+  color: var(--text-color);
   transition-duration: 50ms;
   background: rgb(10, 10, 10);
 }

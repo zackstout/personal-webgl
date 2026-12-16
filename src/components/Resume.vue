@@ -184,7 +184,8 @@ h4 {
 }
 
 a {
-  @apply text-blue-400 underline;
+  @apply underline;
+  color: var(--link-color);
 }
 
 li {
@@ -199,7 +200,7 @@ ul {
   @apply px-40;
   font-family: 'IBM Plex Mono';
   font-size: 0.82rem;
-  color: rgb(230, 230, 230)
+  color: var(--text-main);
 }
 
 .inner-list {

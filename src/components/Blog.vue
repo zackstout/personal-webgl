@@ -481,7 +481,8 @@ img {
 
 
 a {
-  @apply text-blue-400 underline;
+  @apply underline;
+  color: var(--link-color);
 }
 
 li {
@@ -501,7 +502,7 @@ li:first-child {
   @apply px-40;
   overflow-x: hidden;
   font-size: 0.82rem;
-  color: rgb(230, 230, 230);
+  color: var(--text-main);
   font-family: 'IBM Plex Mono';
 
 }

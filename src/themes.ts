@@ -14,6 +14,8 @@ export type Theme = {
   name: string;
   vertexShader: string;
   fragmentShader: string;
+  // Whether the background is light or dark (text color follows)
+  mode: "light" | "dark";
   // Re-render every frame (and drive uTime). Otherwise we only render when progress/size/theme changes.
   animated?: boolean;
 };
@@ -24,24 +26,28 @@ export const themes: Theme[] = [
     name: "Sunset",
     vertexShader: sunsetVertex,
     fragmentShader: sunsetFragment,
+    mode: "dark",
   },
   {
     id: "dark_clean",
     name: "Dark Clean",
     vertexShader: darkCleanVertex,
     fragmentShader: darkCleanFragment,
+    mode: "dark",
   },
   {
     id: "light_crosses",
     name: "Light Crosses",
     vertexShader: lightCrossesVertex,
     fragmentShader: lightCrossesFragment,
+    mode: "light",
   },
   {
     id: "dark_crosses",
     name: "Dark Crosses",
     vertexShader: darkCrossesVertex,
     fragmentShader: darkCrossesFragment,
+    mode: "dark",
   },
 ];
 
