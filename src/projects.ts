@@ -139,39 +139,75 @@ export const projects: Project[] = [
   {
     id: "screenfeed-intros",
     kind: "professional",
-    // Draft until the videos are in public/media/screenfeed-intros/
+    // Draft until the summary is checked: it was written from the captures alone
     draft: true,
     context: "Screenfeed",
     title: "Intro Icon Animations",
     summary:
-      "TODO: a sentence or two on what these are, where they played, and how they were made.",
+      "Short animated intros that open each signage template: the template's icon animates inside a rounded frame before the live content appears, whether stock prices, flight times, traffic, weather maps, Power BI dashboards or TikTok feeds.",
     tech: [],
     links: [],
-    media: [1, 2, 3, 4, 5, 6].map((n) => ({
-      src: `media/screenfeed-intros/intro-${n}.mp4`,
-      poster: `media/screenfeed-intros/intro-${n}.jpg`,
-      alt: `TODO: describe animation ${n}`,
-      pending: true,
-    })),
+    media: mediaIn("screenfeed-intros", [
+      {
+        file: "financial-graphics.webm",
+        poster: "financial-graphics.jpg",
+        alt: "A candlestick chart icon animates in, then gives way to a stock card with a six-month price chart",
+      },
+      {
+        file: "flight-status-board.webm",
+        poster: "flight-status-board.jpg",
+        alt: "A white airplane icon animates inside a rounded frame on a teal background, introducing a flight status board",
+      },
+      {
+        file: "power-bi.webm",
+        poster: "power-bi.jpg",
+        alt: "A blue Power BI icon animates inside a rounded frame on white",
+      },
+      {
+        file: "tiktok.webm",
+        poster: "tiktok.jpg",
+        alt: "The TikTok note logo animates into a rounded white frame on a teal background",
+      },
+      {
+        file: "traffic-maps.webm",
+        poster: "traffic-maps.jpg",
+        alt: "A traffic cone icon animates in, then gives way to a live traffic map of Beverly Hills",
+      },
+      {
+        file: "weather-maps.webm",
+        poster: "weather-maps.jpg",
+        alt: "A sun and cloud icon animates into a rounded frame, introducing a weather map",
+      },
+    ]),
   },
   {
     id: "cinematic-weather",
     kind: "professional",
-    // Draft until the summary and media are in public/media/cinematic-weather/
+    // Draft until the summary and years are filled in
     draft: true,
     context: "Screenfeed · TODO: years",
     title: "Cinematic Weather",
     summary:
-      "TODO: what the product is, who used it, and what I built: the parts I owned and the hardest problem I solved.",
+      "A full-screen weather display for digital signage, where the sky behind the forecast matches the conditions: drifting clouds at sunset, falling snow at dusk, lightning and rain at night. Over it sit the city, the current temperature, a written outlook, and the next five hours. TODO: who used it, the parts I owned, and the hardest problem I solved.",
     tech: [],
     links: [],
-    mediaAspect: "16 / 9",
-    media: [1, 2].map((n) => ({
-      src: `media/cinematic-weather/clip-${n}.mp4`,
-      poster: `media/cinematic-weather/clip-${n}.jpg`,
-      alt: `TODO: describe clip ${n}`,
-      pending: true,
-    })),
+    media: mediaIn("cinematic-weather", [
+      {
+        file: "sunset.webm",
+        poster: "sunset.jpg",
+        alt: "Minneapolis at 73° under pink sunset clouds drifting across a blue sky, with an hourly forecast of sun below",
+      },
+      {
+        file: "dusk-snow.webm",
+        poster: "dusk-snow.jpg",
+        alt: "Minneapolis at 25° with snow falling through pink dusk clouds, and snow in every hour of the forecast",
+      },
+      {
+        file: "night-storm.webm",
+        poster: "night-storm.jpg",
+        alt: "Kansas City at 64° on a stormy night: rain, dark clouds and the moon, with lightning forking down the right side",
+      },
+    ]),
   },
   {
     id: "phyllotaxis",
