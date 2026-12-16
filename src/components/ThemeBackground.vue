@@ -2,7 +2,7 @@
 import { StyleValue, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import * as THREE from "three";
 import { clearThree } from "../utils";
-import { ThemedPage, currentTheme, pageAccents } from "../themes";
+import { ThemedPage, accentFor, currentTheme } from "../themes";
 
 const props = defineProps<{
   progress: number;
@@ -29,8 +29,8 @@ const uniforms = {
   uAspect: new THREE.Uniform(aspectRatio()),
   uProgress: new THREE.Uniform(props.progress),
   uIsMobile: new THREE.Uniform(isMobile() ? 1 : 0),
-  uAccent: new THREE.Uniform(pageAccents[props.page].center),
-  uAccentEdge: new THREE.Uniform(pageAccents[props.page].edge),
+  uAccent: new THREE.Uniform(accentFor(props.page, currentTheme.value.mode).center),
+  uAccentEdge: new THREE.Uniform(accentFor(props.page, currentTheme.value.mode).edge),
 };
 
 function createGeometry() {
@@ -124,6 +124,10 @@ watch(
 );
 
 watch(currentTheme, () => {
+  // Light and dark themes can use different accent colors
+  const accent = accentFor(props.page, currentTheme.value.mode);
+  uniforms.uAccent.value = accent.center;
+  uniforms.uAccentEdge.value = accent.edge;
   if (!plane) return;
   plane.material.dispose();
   plane.material = createMaterial();
