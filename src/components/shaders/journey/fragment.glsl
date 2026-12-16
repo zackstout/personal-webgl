@@ -200,6 +200,37 @@ void main()
     // the camera sees about 1.535 units at 75° from 1 unit up, and the plane is 2.4 high (1.8 on phones).
     float planeSize = uIsMobile > .5 ? 1.8 : 2.4;
     vec2 suv = (vUv - .5) * planeSize / 1.535 + .5;
+
+    // Firework coordinates, in screen units (1 is the screen's height, on both axes).
+    // Taken before the shockwave below, so the lights and eels themselves don't ripple.
+    vec2 fireP = vec2(suv.x * uAspect, suv.y);
+    vec2 fireCenter = vec2(uFireworkCenter.x * uAspect, uFireworkCenter.y);
+
+    // Shockwave: as the eels set off, a few rings pulse out through the water,
+    // bending the scene behind them and catching a little light along their edge
+    float ringLight = 0.;
+    if (uBurst > 0.) {
+        vec2 toP = fireP - fireCenter;
+        float dist = length(toP);
+        vec2 outward = toP / max(dist, 1e-4);
+        float push = 0.;
+        for (int k = 0; k < 3; k++){
+            float fk = float(k);
+            // Each ring leaves a moment after the last, a little weaker
+            float tk = uBurst - fk * .07;
+            if (tk <= 0.) continue;
+            // Crosses the screen in about a second, fading as it spreads
+            float offset = dist - tk * 2.2;
+            float strength = (1. - smoothstep(0., .45, tk)) * (1. - fk * .3);
+            float band = exp(-offset * offset / .0016);
+            push += sin(offset * 70.) * band * strength * .012;
+            ringLight += band * strength;
+        }
+        // Bend every coordinate the scene is drawn from by the same amount on screen
+        vec2 shift = outward * push;
+        suv -= vec2(shift.x / uAspect, shift.y);
+        uv -= shift * 1.535 / planeSize;
+    }
     float sx = suv.x * uAspect;
 
     // Used for village and forest
@@ -662,8 +693,8 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
 
     if (uEnd > 0.) {
         // Screen units: 1 is the screen's height, on both axes
-        vec2 p = vec2(sx, suv.y);
-        vec2 center = vec2(uFireworkCenter.x * uAspect, uFireworkCenter.y);
+        vec2 p = fireP;
+        vec2 center = fireCenter;
         float gather = smoothstep(0., 1., uEnd);
 
         // Hidden during a burst, fading back in at its end
@@ -693,19 +724,24 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
             float dc = distance(p, center);
             c += vec3(1., .9, .7) * exp(-dc * 22.) * pow(1. - t, 6.) * .9;
 
+            // The shockwave's edge, faintly lit in the water's blue
+            c += vec3(.35, .6, .9) * ringLight * .07;
+
             // Eels: each light swims outward on a gently curving path,
             // with a wave running down its tapering body
-            for (int i = 0; i < 24; i++){
+            for (int i = 0; i < 36; i++){
                 float fi = float(i);
                 float r1 = rand(vec2(fi, 23. + uBurstSeed));
                 float r2 = rand(vec2(fi, 29. + uBurstSeed));
                 float r3 = rand(vec2(fi, 31. + uBurstSeed));
                 float r4 = rand(vec2(fi, 37. + uBurstSeed));
+                // About 40% are young eels at half size, picked anew each burst
+                float size = rand(vec2(fi, 43. + uBurstSeed)) < .4 ? .5 : 1.;
 
-                float heading = 6.2831 * (fi / 24. + .3 * r1);
+                float heading = 6.2831 * (fi / 36. + .3 * r1);
                 // Bends left or right as it swims
                 float curl = (r2 - .5) * 6.;
-                float bodyLength = .07 + .07 * r3;
+                float bodyLength = (.07 + .07 * r3) * size;
                 // Distance swum so far: shoots out, then eases into a glide
                 float swum = (.22 + .2 * r4) * (1. - pow(1. - t, 5.));
                 float fade = 1. - smoothstep(.2, .5, t);
@@ -714,7 +750,7 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
                 vec2 headDir = vec2(cos(heading + curl * swum * .5), sin(heading + curl * swum * .5));
                 if (distance(p, center + headDir * swum) > bodyLength + .08) continue;
 
-                float waveSize = .01 + .008 * r1;
+                float waveSize = (.01 + .008 * r1) * size;
                 float bodyGlow = 0.;
                 vec2 prev = vec2(0.);
                 for (int j = 0; j <= 12; j++){
@@ -724,7 +760,7 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
                     vec2 dir = vec2(cos(h), sin(h));
                     vec2 normal = vec2(-dir.y, dir.x);
                     // The wave travels from head to tail; it starts small near the center
-                    float wave = sin(u * 42. - t * 24. + r2 * 6.2831) * waveSize * smoothstep(0., .06, u);
+                    float wave = sin(u * 42. / size - t * 24. + r2 * 6.2831) * waveSize * smoothstep(0., .06, u);
                     vec2 point = center + dir * u + normal * wave;
 
                     if (j > 0) {
@@ -733,18 +769,20 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
                         float k = clamp(dot(pa, ba) / (dot(ba, ba) + 1e-6), 0., 1.);
                         // Thick and bright at the head, thin and dim at the tail
                         float segAlong = (float(j) - 1. + k) / 12.;
-                        float width = mix(.0035, .0004, segAlong);
+                        float width = mix(.0035, .0004, segAlong) * size;
                         float d = max(length(pa - ba * k) - width, 0.);
                         float taper = mix(1., .25, segAlong);
-                        bodyGlow = max(bodyGlow, taper * (.0011 / max(d, .0006)) * exp(-d * 55.));
+                        bodyGlow = max(bodyGlow, taper * (.0011 * size / max(d, .0006)) * exp(-d * 55. / size));
                     }
                     prev = point;
                 }
 
-                // Gold heads, turning as they swim away: about half to the water's blue,
-                // the rest to a green moray's yellow-green, picked anew each burst
+                // Gold heads, turning as they swim away: about a third each to the water's blue,
+                // a green moray's yellow-green and violet, picked anew each burst
                 float r5 = rand(vec2(fi, 41. + uBurstSeed));
-                vec3 swimCol = r5 < .5 ? vec3(.45, .8, 1.) : vec3(.55, .85, .3);
+                vec3 swimCol = r5 < .333 ? vec3(.45, .8, 1.)
+                    : r5 < .667 ? vec3(.55, .85, .3)
+                    : vec3(.75, .5, 1.);
                 vec3 col = mix(vec3(1., .78, .35), swimCol, smoothstep(.05, .3, t));
                 c += col * bodyGlow * fade * 1.6;
             }
