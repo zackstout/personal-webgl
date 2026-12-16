@@ -13,6 +13,7 @@ import * as THREE from "three";
 import vertexShader from "./shaders/journey/vertex.glsl";
 import fragmentShader from "./shaders/journey/fragment.glsl";
 import { clearThree } from "../utils";
+import { animatedSeed } from "../journeySeed";
 
 let scene: any = null;
 const bg = ref<HTMLDivElement | null>(null);
@@ -62,6 +63,7 @@ function initialize(isUpdating?: boolean) {
         uAspect: new THREE.Uniform(aspectRatio),
         uProgress: new THREE.Uniform(props.progress),
         uIsMobile: new THREE.Uniform(window.innerWidth < 500 ? 1 : 0),
+        uSeed: new THREE.Uniform(animatedSeed.value),
       },
       transparent: false,
     });
@@ -100,6 +102,7 @@ function initialize(isUpdating?: boolean) {
       // TODO: Maaaaybe only do this if changed??
       // material.uniforms.uTime.value = elapsedTime;
       material.uniforms.uProgress.value = props.progress;
+      material.uniforms.uSeed.value = animatedSeed.value;
 
       // Render
       renderer.render(scene, camera);

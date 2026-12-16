@@ -2,10 +2,23 @@
 import { eventBus } from "../eventbus";
 import { computed, onMounted, ref } from "vue";
 import { currentTheme, nextTheme } from "../themes";
+import { rerollJourney } from "../journeySeed";
 
-defineProps<{
-  showThemeButton: boolean;
+// The same header slot does the background action that fits the view:
+// themed pages cycle themes, Home rerolls its scenery
+const props = defineProps<{
+  bgAction: "theme" | "reroll" | null;
 }>();
+
+const bgButton = computed(() =>
+  props.bgAction === "reroll"
+    ? { label: "Reroll", title: "Reroll the scenery", onClick: rerollJourney }
+    : {
+        label: currentTheme.value.name,
+        title: `Change background (current: ${currentTheme.value.name})`,
+        onClick: nextTheme,
+      }
+);
 
 // Holy shit, what, it was using the magic word "container" for class name.... what???? omg I don't believe it. such a relief.
 
@@ -74,14 +87,14 @@ onMounted(() => {
       <a href="#/projects" class="cursor-pointer hover:opacity-90" :class="activeClass('projects')">Projects</a>
       <a href="#/resume" class="cursor-pointer hover:opacity-90" :class="activeClass('resume')">About</a>
       <button
-        v-if="showThemeButton"
+        v-if="bgAction"
         class="inline-flex items-center gap-1.5 uppercase opacity-60 hover:opacity-90 border border-current rounded-md px-2 py-1"
-        :title="`Change background (current: ${currentTheme.name})`"
-        :aria-label="`Change background (current: ${currentTheme.name})`"
-        @click="nextTheme"
+        :title="bgButton.title"
+        :aria-label="bgButton.title"
+        @click="bgButton.onClick"
       >
         <span class="text-lg leading-none">↻</span>
-        <span class="max-[500px]:hidden">{{ currentTheme.name }}</span>
+        <span class="max-[500px]:hidden">{{ bgButton.label }}</span>
       </button>
       <!-- <a
         href="#/photos"

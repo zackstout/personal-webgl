@@ -5,6 +5,8 @@ uniform float uTime;
 uniform float uAspect;
 uniform float uProgress;
 uniform float uIsMobile;
+// Reroll seed from the header button. 0 is the original scenery; tweened between whole numbers so the noise morphs.
+uniform float uSeed;
 
 
 // =================================================
@@ -165,6 +167,15 @@ float rand(vec2 co){
     return fract(sin(dot(co, vec2(12.9898, 78.233))) * 43758.5453);
 }
 
+// Seeded versions for the shapes a reroll should change. Hashes jump at the halfway point of a tween; noise morphs smoothly.
+float srand(vec2 co){
+    return rand(co + floor(uSeed + .5) * vec2(17.13, 31.7));
+}
+
+float ssnoise(vec3 v){
+    return snoise(v + vec3(0., 0., uSeed * 1.7));
+}
+
 vec3 hsv2rgb(vec3 c)
 {
     vec4 K = vec4(1.0, 2.0 / 3.0, 1.0 / 3.0, 3.0);
@@ -220,14 +231,14 @@ void main()
     for (int i=0; i < 12; i++){
         // vec2 tgt = vec2(.5 + rand(uv), .5 + rand(uv));
 
-        float offset = -1. * rand(vec2(i * 7)) * .1;
+        float offset = -1. * srand(vec2(i * 7)) * .1;
 
         // OK! This makes circle come in from .1 to .2, then out from .2 to .3
         float s1 = smoothstep(starTime - starTransition, starTime + offset, uProgress);
         float s2 = smoothstep(starTime + starTransition, starTime + offset, uProgress);
 
         // vec2 ctr = vec2(float(i) / 10. * uAspect, .5);
-        vec2 ctr = vec2(1.5 - rand(vec2(i * 30)), rand(vec2(i + 12)));
+        vec2 ctr = vec2(1.5 - srand(vec2(i * 30)), srand(vec2(i + 12)));
 
         float xOffset = uIsMobile > .5 ? .01 : .75;
         float xScl = uIsMobile > .5 ? .3 : .5;
@@ -241,10 +252,10 @@ void main()
         // float e1 = distance(uv, tgt);
         e1 = step(e1, .15);
 
-        float r = 0.0005 + 0.0015 * rand(vec2(i + 3));
+        float r = 0.0005 + 0.0015 * srand(vec2(i + 3));
         r += .0003 * sin(uTime * 2. + float(i) * 3.);
 
-        vec3 c1 = hsv2rgb(vec3(.6 + .25 * rand(vec2(i)), 1., r / distance(uv, ctr)));
+        vec3 c1 = hsv2rgb(vec3(.6 + .25 * srand(vec2(i)), 1., r / distance(uv, ctr)));
 
         // c += vec3(e1 * s1 * s2);
         c += c1 * e1 * s1 * s2;
@@ -286,7 +297,7 @@ void main()
     // Oh wow this is nice, makes it "explode" away
     float distort = 1.;
     // Nice this is more what I wanted. Both are cool though.
-    distort = snoise(vec3(20. * vec2(uv.x - .5 * uAspect, uv.y - .5), 1.)) * .2;
+    distort = ssnoise(vec3(20. * vec2(uv.x - .5 * uAspect, uv.y - .5), 1.)) * .2;
     sunSize += mix(0., distort, 1. - ms2);
 
     float drawMtn = 1.;
@@ -321,15 +332,15 @@ void main()
 
 
     for (int i=0; i < 16; i++){
-        float w = .6 + rand(vec2(i)) * .4;
-        float xx = rand(vec2(i + 2)) * 2.;
-        float y = .1 + rand(vec2(i + 1)) * .1;
+        float w = .6 + srand(vec2(i)) * .4;
+        float xx = srand(vec2(i + 2)) * 2.;
+        float y = .1 + srand(vec2(i + 1)) * .1;
 
         y += mix(0., .2, pow(ms1, .5));
         y -= mix(.2, 0., pow(ms2, .5));
 
         vec3 bg = vec3(.3, .8, .6);
-        bg.b += rand(vec2(i + 20)) * .6 * cos(uTime * .3 + float(i));
+        bg.b += srand(vec2(i + 20)) * .6 * cos(uTime * .3 + float(i));
 
         // Whoa unintentional supernova lol... ok fixed it
         float amt = step(abs(uv.x - xx), w);
@@ -450,9 +461,9 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
 
     // Background honestly magically turned out kind of ok as like tree rings... 
     // Yeah really still want to use it...
-    float size = snoise(vec3(uv, 1. + (ts1 + ts2) * .3));
+    float size = ssnoise(vec3(uv, 1. + (ts1 + ts2) * .3));
     vec3 treeBg = vec3(.7, .3, .3);
-    float treeBg2 = snoise(vec3(floor(uv * size * (8. + 4. * cos((ts1 + ts2) * .3))), 1.)) * .5;
+    float treeBg2 = ssnoise(vec3(floor(uv * size * (8. + 4. * cos((ts1 + ts2) * .3))), 1.)) * .5;
     treeBg.g += treeBg2 * .2;
 
 
@@ -466,6 +477,7 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
 
     vec3 darkbrown = vec3(.3, .2, .1);
     vec3 tan = vec3(.8, .6, .4);
+    // Not seeded: the bark edge must stay clear of the text column
     float barkEdge = snoise(vec3(uv * .1, 1. + (ts1 + ts2) * .4));
     // barkEdge = pow(barkEdge, 3.);
     barkEdge += snoise(vec3(uv * 50., 1. + (ts1 + ts2) * .4)) * .005;
@@ -511,7 +523,7 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
     
     float pp = uProgress * 3.;
 
-    cityY = snoise(vec3(floor(uv.x * 100. + 50. * cos(pp * .1)) * (.02 + .01 * cos(pp * .2)), 2., 3. + .2 * cos(pp))* 3.);
+    cityY = ssnoise(vec3(floor(uv.x * 100. + 50. * cos(pp * .1)) * (.02 + .01 * cos(pp * .2)), 2., 3. + .2 * cos(pp))* 3.);
 
     village = mix(village, vec3(.05), step(uv.y, cityY));
 
@@ -542,10 +554,11 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
     vec3 slate2 = vec3(.2, .3, .3);
 
 
-    float rockyNoise = snoise(vec3(uv * 15., .5));
+    float rockyNoise = ssnoise(vec3(uv * 15., .5));
     rockyNoise = step(rockyNoise, .6);
     vec3 rock = mix(seaweed, slate2, rockyNoise);
 
+    // Not seeded: the shoreline must stay clear of the text column
     float edgeNoise = snoise(vec3(uv.y * 70., 1., 2.));
     edgeNoise += snoise(vec3(uv.y * 2., 3., 4. + uProgress * 2.)) * 7.;
 
@@ -554,8 +567,8 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
     edgeNoise = step(edgeNoise * .005, uv.x - rockEdge);
     vec3 bg = mix(seaweed, vec3(1.) - vec3(.8,.8,.9), edgeNoise);
 
-    float bgNoise = snoise(vec3(uv * 4., 1.));
-    bgNoise += snoise(vec3(uv * 10., 2. + uProgress * 3.)) * (tps1);
+    float bgNoise = ssnoise(vec3(uv * 4., 1.));
+    bgNoise += ssnoise(vec3(uv * 10., 2. + uProgress * 3.)) * (tps1);
     bgNoise = pow(bgNoise, 3.);
     bgNoise = abs(bgNoise);
     bgNoise = smoothstep(.25, .26, bgNoise);
@@ -563,8 +576,8 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
     tide = mix(rock, cerulean * 1.1, bgNoise);
 
     vec3 edge = vec3(1.) - vec3(.8, .8, .9);
-    float waterNoise = snoise(vec3(uv * 4., 1. + uProgress * 5.));
-    waterNoise += snoise(vec3(uv * 60., 3. + uProgress * 2.));
+    float waterNoise = ssnoise(vec3(uv * 4., 1. + uProgress * 5.));
+    waterNoise += ssnoise(vec3(uv * 60., 3. + uProgress * 2.));
     waterNoise = step(waterNoise, 1.2);
 
     // Add pink to clouds
@@ -614,8 +627,8 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
     // dive = mix(deep, mid, waterCut);
 
     for (int i=0; i < 14; i++){
-        float freq = rand(vec2(float(i) / 2.)) * pow(uProgress, 1.1) * ds1;
-        float wc = .5 + sin(uv.x * freq * float(i)) * (rand(vec2(i)) + uProgress * 1.2 * (rand(vec2(i + 1))));
+        float freq = srand(vec2(float(i) / 2.)) * pow(uProgress, 1.1) * ds1;
+        float wc = .5 + sin(uv.x * freq * float(i)) * (srand(vec2(i)) + uProgress * 1.2 * (srand(vec2(i + 1))));
         wc = step(wc, .1 * float(i) / 14. + (uProgress - .6) * 4. - uv.y);
 
         float brightness = .2 + .6 * float(i) / 6.;
@@ -624,8 +637,8 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
 
     // stars
     for (int i=0; i < 20; i++){
-        float offset = -1. * rand(vec2(i * 7)) * .1;
-        vec2 ctr = vec2(1.5 - rand(vec2(i * 30)), rand(vec2(i + 12)));
+        float offset = -1. * srand(vec2(i * 7)) * .1;
+        vec2 ctr = vec2(1.5 - srand(vec2(i * 30)), srand(vec2(i + 12)));
 
         // ctr.x = ctr.x * .5 + .75;
         // ctr.y = ctr.y * .5 + 0.25;
@@ -634,9 +647,9 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
         ctr = mix(vec2(.38 * uAspect, .5), ctr, pow(ds2 * 3., 2.));
 
         float e1 = distance(uv,ctr);
-        e1 = step(e1, .05 + rand(vec2(i)) * 1.);
-        float r = 0.0005 + 0.0015 * rand(vec2(i + 3));
-        vec3 c1 = hsv2rgb(vec3(.1 + .1 * rand(vec2(i)), 1., r / distance(uv, ctr)));
+        e1 = step(e1, .05 + srand(vec2(i)) * 1.);
+        float r = 0.0005 + 0.0015 * srand(vec2(i + 3));
+        vec3 c1 = hsv2rgb(vec3(.1 + .1 * srand(vec2(i)), 1., r / distance(uv, ctr)));
         c += c1 * e1 * ds2 * (.3 + ds1) * (1.1 - ds2);
     }
 

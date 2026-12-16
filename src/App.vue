@@ -65,6 +65,13 @@ const currentView = computed(() => {
 // Only these views render the theme background; the rest keep their own dark backgrounds
 const themedViews = [Resume, Blog, Projects];
 
+// Themed pages get the theme button; Home gets a reroll for its own scenery
+const headerBgAction = computed(() => {
+  if (themedViews.includes(currentView.value)) return "theme";
+  if (currentView.value === Journey) return "reroll";
+  return null;
+});
+
 watchEffect(() => {
   const mode = themedViews.includes(currentView.value) ? currentTheme.value.mode : "dark";
   document.documentElement.dataset.mode = mode;
@@ -179,7 +186,7 @@ watchEffect(() => {
 
     <!-- Header: -->
 
-    <Header :show-theme-button="themedViews.includes(currentView)" />
+    <Header :bg-action="headerBgAction" />
 
   </div>
 </template>
