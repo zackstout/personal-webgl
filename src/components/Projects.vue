@@ -2,7 +2,7 @@
 import { eventBus } from "../eventbus";
 import { onMounted, ref } from "vue";
 // @ts-ignore
-import ProjectsBackground from "./ProjectsBackground.vue";
+import ThemeBackground from "./ThemeBackground.vue";
 
 const progress = ref(0);
 const mainContent = ref(null);
@@ -16,7 +16,7 @@ function scrollListen(ev: Event) {
 
 <template>
   <div class="w-full h-full relative">
-    <ProjectsBackground :progress="progress" />
+    <ThemeBackground :progress="progress" />
     <div
       class="top-padding w-full h-full flex justify-start items-start pb-24 flex-col space-y-2 overflow-scroll absolute inset-0 z-[5] main"
       ref="mainContent" @scroll="scrollListen">
@@ -38,7 +38,7 @@ function scrollListen(ev: Event) {
           I have been bewitched by
           <a href="https://github.com/zackstout/three-shaders">WebGL</a> and the world of shaders. It seems to live
           right at the crossroads of math and art. It's what I used to create
-          the backgrounds for each page on <a href="https://github.com/zackstout/personal-webgl">this site</a>.
+          the backgrounds for each page on <a href="https://github.com/zackstout/personal-webgl/blob/master/src/components/shaders/journey/fragment.glsl">this site</a>.
         </li>
 
         <li>I am proud of my yearly work on <a href="https://www.github.com/zackstout/advent-of-code-2026">Advent of

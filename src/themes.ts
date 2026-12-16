@@ -1,0 +1,71 @@
+import { computed, ref, watch } from "vue";
+
+import sunsetVertex from "./components/shaders/theme_01_sunset/vertex.glsl";
+import sunsetFragment from "./components/shaders/theme_01_sunset/fragment.glsl";
+import darkCleanVertex from "./components/shaders/theme_02_dark_clean/vertex.glsl";
+import darkCleanFragment from "./components/shaders/theme_02_dark_clean/fragment.glsl";
+import lightCrossesVertex from "./components/shaders/theme_03_light_crosses/vertex.glsl";
+import lightCrossesFragment from "./components/shaders/theme_03_light_crosses/fragment.glsl";
+import darkCrossesVertex from "./components/shaders/theme_04_dark_crosses/vertex.glsl";
+import darkCrossesFragment from "./components/shaders/theme_04_dark_crosses/fragment.glsl";
+
+export type Theme = {
+  id: string;
+  name: string;
+  vertexShader: string;
+  fragmentShader: string;
+  // Re-render every frame (and drive uTime). Otherwise we only render when progress/size/theme changes.
+  animated?: boolean;
+};
+
+export const themes: Theme[] = [
+  {
+    id: "sunset",
+    name: "Sunset",
+    vertexShader: sunsetVertex,
+    fragmentShader: sunsetFragment,
+  },
+  {
+    id: "dark_clean",
+    name: "Dark Clean",
+    vertexShader: darkCleanVertex,
+    fragmentShader: darkCleanFragment,
+  },
+  {
+    id: "light_crosses",
+    name: "Light Crosses",
+    vertexShader: lightCrossesVertex,
+    fragmentShader: lightCrossesFragment,
+  },
+  {
+    id: "dark_crosses",
+    name: "Dark Crosses",
+    vertexShader: darkCrossesVertex,
+    fragmentShader: darkCrossesFragment,
+  },
+];
+
+const STORAGE_KEY = "themeId";
+
+function loadThemeIndex() {
+  try {
+    const i = themes.findIndex((t) => t.id === localStorage.getItem(STORAGE_KEY));
+    return i === -1 ? 0 : i;
+  } catch {
+    return 0;
+  }
+}
+
+const themeIndex = ref(loadThemeIndex());
+
+export const currentTheme = computed(() => themes[themeIndex.value]);
+
+export function nextTheme() {
+  themeIndex.value = (themeIndex.value + 1) % themes.length;
+}
+
+watch(currentTheme, (theme) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, theme.id);
+  } catch {}
+});

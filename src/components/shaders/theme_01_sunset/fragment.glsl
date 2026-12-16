@@ -43,7 +43,7 @@ void main()
     vec3 skycolor4 = mix(purpleblue, pink, -1.*(vUv.y - .5));
 
     vec3 skycolors[4] = vec3[4](skycolor1, skycolor2, skycolor3, skycolor4);
-    float t = fract(uProgress * .2) * 4.0;
+    float t = fract(uProgress * .2 + .7) * 4.0;
     int index = int(floor(t));
     int nextIndex = (index + 1) % 4;
     float blend = fract(t);
@@ -65,7 +65,7 @@ void main()
     gl_FragColor = vec4(skycolor, 1.0);
 
     // UNCOMMENT THIS TO JUST SHOW PLUS SIGNS COLORED
-     gl_FragColor = vec4(color, 1.0);
+    // gl_FragColor = vec4(color, 1.0);
 
     // gl_FragColor = vec4(0.9, 0.9, 0.9, 0.5);
 }

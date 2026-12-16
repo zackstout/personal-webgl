@@ -9,7 +9,7 @@ import 'prismjs/components/prism-javascript'
 import 'prismjs/themes/prism.css'
 
 // @ts-ignore
-import BlogBackground from "./BlogBackground.vue";
+import ThemeBackground from "./ThemeBackground.vue";
 
 const progress = ref(0);
 const mainContent = ref(null);
@@ -224,7 +224,7 @@ onMounted(async () => {
 
 <template>
   <div class="h-full w-full relative">
-    <BlogBackground :progress="progress" />
+    <ThemeBackground :progress="progress" :mobile-size="1.8" />
     <div
       class="w-full h-full flex flex-col justify-start items-start overflow-scroll absolute inset-0 z-[5] main pb-40 top-padding"
       ref="mainContent" @scroll="scrollListen">

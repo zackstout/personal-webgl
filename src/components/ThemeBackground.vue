@@ -1,0 +1,155 @@
+<script setup lang="ts">
+import { StyleValue, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import * as THREE from "three";
+import { clearThree } from "../utils";
+import { currentTheme } from "../themes";
+
+const props = withDefaults(
+  defineProps<{
+    progress: number;
+    // Plane height on mobile (desktop is always 1.6)
+    mobileSize?: number;
+  }>(),
+  { mobileSize: 1.5 }
+);
+
+const bg = ref<HTMLDivElement | null>(null);
+
+let scene: THREE.Scene;
+let camera: THREE.PerspectiveCamera;
+let renderer: THREE.WebGLRenderer;
+let plane: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
+let caf: number | null = null;
+
+const clock = new THREE.Clock();
+
+const isMobile = () => window.innerWidth < 500;
+const aspectRatio = () => window.innerWidth / window.innerHeight;
+
+// Shared between materials, so swapping themes keeps the current values
+const uniforms = {
+  uTime: new THREE.Uniform(0),
+  uAspect: new THREE.Uniform(aspectRatio()),
+  uProgress: new THREE.Uniform(props.progress),
+  uIsMobile: new THREE.Uniform(isMobile() ? 1 : 0),
+};
+
+function createGeometry() {
+  const size = isMobile() ? props.mobileSize : 1.6;
+  return new THREE.PlaneGeometry(size * aspectRatio(), size, 80, 80);
+}
+
+function createMaterial() {
+  const material = new THREE.ShaderMaterial({
+    vertexShader: currentTheme.value.vertexShader,
+    fragmentShader: currentTheme.value.fragmentShader,
+    uniforms,
+    transparent: true,
+  });
+  // This seems to look better in most cases:
+  material.blending = THREE.AdditiveBlending;
+  return material;
+}
+
+function render() {
+  uniforms.uProgress.value = props.progress;
+  uniforms.uTime.value = clock.getElapsedTime();
+  renderer.render(scene, camera);
+}
+
+function startLoop() {
+  stopLoop();
+  if (!currentTheme.value.animated) {
+    render();
+    return;
+  }
+  const tick = () => {
+    render();
+    caf = window.requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+function stopLoop() {
+  if (caf != null) {
+    window.cancelAnimationFrame(caf);
+    caf = null;
+  }
+}
+
+function onResize() {
+  uniforms.uAspect.value = aspectRatio();
+  uniforms.uIsMobile.value = isMobile() ? 1 : 0;
+
+  plane.geometry.dispose();
+  plane.geometry = createGeometry();
+
+  camera.aspect = aspectRatio();
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  render();
+}
+
+onMounted(() => {
+  if (!bg.value) return;
+
+  const canvas = document.createElement("canvas");
+  bg.value.appendChild(canvas);
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color("rgb(10, 10, 10)");
+
+  plane = new THREE.Mesh(createGeometry(), createMaterial());
+  plane.rotation.x = -Math.PI / 2;
+  scene.add(plane);
+
+  camera = new THREE.PerspectiveCamera(75, aspectRatio(), 0.1, 100);
+  camera.position.set(0, 1, 0);
+  camera.lookAt(0, 0, 0);
+  scene.add(camera);
+
+  renderer = new THREE.WebGLRenderer({ canvas });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  startLoop();
+  window.addEventListener("resize", onResize);
+});
+
+watch(
+  () => props.progress,
+  () => {
+    if (renderer && !currentTheme.value.animated) render();
+  }
+);
+
+watch(currentTheme, () => {
+  if (!plane) return;
+  plane.material.dispose();
+  plane.material = createMaterial();
+  startLoop();
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("resize", onResize);
+  stopLoop();
+  clearThree(scene);
+  renderer?.dispose();
+});
+
+const bgStyle: StyleValue = {
+  position: "absolute",
+  right: 0,
+  top: 0,
+  width: "100%",
+  height: "100%",
+  zIndex: 1,
+  // Omg the magic line for mobile
+  overflowX: "hidden",
+};
+</script>
+<template>
+  <div ref="bg" :style="bgStyle">
+    <slot></slot>
+  </div>
+</template>

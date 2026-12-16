@@ -2,7 +2,7 @@
 import { eventBus } from "../eventbus";
 import { onMounted, ref } from "vue";
 // @ts-ignore
-import ResumeBackground from "./ResumeBackground.vue";
+import ThemeBackground from "./ThemeBackground.vue";
 
 const progress = ref(0);
 const mainContent = ref(null);
@@ -18,7 +18,7 @@ const isMobile = window.innerWidth < 500;
 
 <template>
   <div class="w-full h-full relative">
-    <ResumeBackground :progress="progress" />
+    <ThemeBackground :progress="progress" />
 
     <div ref="mainContent"
       class="w-full h-full flex flex-col justify-start items-start top-padding pb-24 overflow-scroll absolute inset-0 z-[5] main"

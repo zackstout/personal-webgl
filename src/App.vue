@@ -16,6 +16,7 @@ import Projects from "./components/Projects.vue";
 //@ts-ignore
 import NotFound from "./components/NotFound.vue";
 import gsap from "gsap";
+import { currentTheme, nextTheme } from "./themes";
 
 // const btnClick = (ev: any) => {
 //   // eventBus.emit("scrollToTop");
@@ -174,6 +175,17 @@ const currentView = computed(() => {
     <!-- Header: -->
 
     <Header />
+
+    <div class="absolute bottom-4 left-6 z-[1000] flex items-center gap-3">
+      <button
+        class="border border-white rounded-lg px-3 py-1 hover:bg-[rgba(200,200,200,.3)]"
+        @click="nextTheme"
+      >
+        New Theme
+      </button>
+      <!-- DEBUG: current theme name -->
+      <span class="text-sm font-mono rounded px-2 py-1 bg-black/60">{{ currentTheme.id }}</span>
+    </div>
   </div>
 </template>
 
