@@ -7,6 +7,8 @@ import darkCleanVertex from "./components/shaders/theme_02_dark_clean/vertex.gls
 import darkCleanFragment from "./components/shaders/theme_02_dark_clean/fragment.glsl";
 import crossesVertex from "./components/shaders/theme_03_crosses/vertex.glsl";
 import crossesFragment from "./components/shaders/theme_03_crosses/fragment.glsl";
+import topographyVertex from "./components/shaders/theme_04_topography/vertex.glsl";
+import topographyFragment from "./components/shaders/theme_04_topography/fragment.glsl";
 
 export type Theme = {
   id: string;
@@ -71,6 +73,22 @@ export const themes: Theme[] = [
     fragmentShader: crossesFragment,
     mode: "dark",
     uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.3, 0.3, 0.3) },
+  },
+  {
+    id: "light_topography",
+    name: "Light Topography",
+    vertexShader: topographyVertex,
+    fragmentShader: topographyFragment,
+    mode: "light",
+    uniforms: { uBg: color(0.92, 0.91, 0.89), uFg: color(0.66, 0.65, 0.63) },
+  },
+  {
+    id: "dark_topography",
+    name: "Dark Topography",
+    vertexShader: topographyVertex,
+    fragmentShader: topographyFragment,
+    mode: "dark",
+    uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.24, 0.24, 0.24) },
   },
 ];
 
