@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import { eventBus } from "../eventbus";
-import { onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 // @ts-ignore
 import Background from "./Background.vue";
 import gsap from "gsap";
 import { storySections } from "../story";
 import { email, emailHref, linkedInUrl } from "../contact";
-
-// TODO: "make "scroll on to ..." a button to go next"
 
 // @ts-ignore
 import ScrollToPlugin from "../utils/ScrollToPlugin.js";
@@ -50,7 +48,30 @@ function updateActiveSection() {
 }
 
 function clickIcon(id: string) {
-  gsap.to(scrollWrapper.value, { scrollTo: `#${id}` });
+  return gsap.to(scrollWrapper.value, { scrollTo: `#${id}`, overwrite: true });
+}
+
+// Section a keyboard jump is heading to, so quick repeated presses keep going
+// instead of waiting for the active section to catch up mid-scroll
+let pendingIndex: number | null = null;
+
+function jumpSection(step: 1 | -1) {
+  const from = pendingIndex ?? sections.findIndex((s) => s.id === activeSection.value);
+  const to = from + step;
+  if (to < 0 || to >= sections.length) return;
+  pendingIndex = to;
+  clickIcon(sections[to].id).eventCallback("onComplete", () => {
+    pendingIndex = null;
+  });
+}
+
+// Arrow keys and Page Up/Down jump a whole section
+function onKeydown(ev: KeyboardEvent) {
+  if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  const step = ({ ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 } as const)[ev.key as string];
+  if (!step) return;
+  ev.preventDefault();
+  jumpSection(step);
 }
 
 onMounted(() => {
@@ -58,6 +79,11 @@ onMounted(() => {
   eventBus.on("scrollTop", () => {
     clickIcon("start");
   });
+  window.addEventListener("keydown", onKeydown);
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener("keydown", onKeydown);
 });
 </script>
 
@@ -117,7 +143,9 @@ onMounted(() => {
             are clear to use, and animation and graphics that make them feel
             alive.
           </p>
-          <p>Scroll on for how I got here.</p>
+          <button class="start-button" @click="clickIcon('stars')">
+            Start the journey ↓
+          </button>
         </div>
       </div>
 
@@ -262,6 +290,10 @@ onMounted(() => {
 
 .section-body {
   @apply flex flex-col space-y-3 leading-tight;
+}
+
+.start-button {
+  @apply self-start rounded-md border border-white px-3 py-1 opacity-80 hover:opacity-100 cursor-pointer;
 }
 
 .headline-links a {
