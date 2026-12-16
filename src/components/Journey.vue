@@ -29,8 +29,6 @@ function scrollListen(ev: Event) {
 }
 const myName = "Zack Stout".toUpperCase().split("");
 
-const isMobile = window.innerWidth < 500;
-
 const sections = storySections;
 
 const activeSection = ref<string>(sections[0].id);
@@ -97,7 +95,7 @@ onMounted(() => {
     >
       <!-- Intro section (put top padding here so we can jump here via link): -->
       <div id="start" class="section">
-        <p class="text-5xl font-bold uppercase">
+        <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">
           <!-- <span v-for="c in myName" :key="c">{{ c }}</span> -->
           {{ myName.join("") }}
         </p>
@@ -111,7 +109,7 @@ onMounted(() => {
           <a href="#/projects">See my work →</a>
           <a :href="linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-        <div class="leading-tight opacity-80 flex flex-col space-y-3">
+        <div class="section-body">
           <p>👋 Thanks for stopping by!</p>
           <p>
             I feel very lucky to have found the field of web development, where
@@ -131,7 +129,7 @@ onMounted(() => {
 
       <!-- First section: -->
       <div id="stars" class="section">
-        <p class="text-5xl font-bold uppercase">the stars</p>
+        <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">the stars</p>
         <p class="text-2xl font-normal">Beginnings</p>
         <!-- <p class="text-md leading-tight">
           ✨ The vastness of space and the smallness of our place in it has
@@ -144,22 +142,22 @@ onMounted(() => {
           the heavens, and explain the motion through physical principles.
         </p> -->
 
-        <div class="leading-tight opacity-80 flex flex-col space-y-3">
+        <div class="section-body">
           <p>
             ✨ My educational journey began with philosophy and mathematics. In
             a way, both of these romances began with the stars.
           </p>
 
-          <p v-if="!isMobile">
+          <p>
             The night sky inspires wonder. It leads to mystery and myth.
           </p>
 
-          <p v-if="!isMobile">
+          <p>
             But it also invites analysis: we can chart the orbits of celestial
             bodies -- gorgeous conic sections -- with mathematical precision.
           </p>
 
-          <p v-if="!isMobile">
+          <p>
             The first time I wrote the code to make a circle move in a perfect
             parabolic path across the screen, I was choked with awe.
           </p>
@@ -168,188 +166,198 @@ onMounted(() => {
 
       <!-- Second section: -->
       <div id="mountains" class="section">
-        <p class="text-5xl font-bold uppercase">Mountains</p>
+        <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">Mountains</p>
         <p class="text-2xl">A rocky ascent</p>
-        <!-- <p class="text-md leading-tight">
-          ⛰️ I love mountains, though I have a perilous fear of heights. I love
-          the vistas they afford, and how earned they feel.
-        </p>
-        <p class="text-md leading-tight">
-          From mountains, we watch the heavens, and we feel grounded and
-          especially earthly.
-        </p>
-        <p class="text-md leading-tight">
-          Learning is like climbing mountains. You never know the next paths
-          that will open before you, until you ascend.
-        </p> -->
+        <div class="section-body">
+          <!-- <p class="text-md leading-tight">
+            ⛰️ I love mountains, though I have a perilous fear of heights. I love
+            the vistas they afford, and how earned they feel.
+          </p>
+          <p class="text-md leading-tight">
+            From mountains, we watch the heavens, and we feel grounded and
+            especially earthly.
+          </p>
+          <p class="text-md leading-tight">
+            Learning is like climbing mountains. You never know the next paths
+            that will open before you, until you ascend.
+          </p> -->
 
-        <p>
-          ⛰️ Learning is a lot like climbing mountains. Fortunately not too
-          alike, because I am terrified of heights.
-        </p>
+          <p>
+            ⛰️ Learning is a lot like climbing mountains. Fortunately not too
+            alike, because I am terrified of heights.
+          </p>
 
-        <p v-if="!isMobile">
-          You stumble and slide, but you earn each new vista. As you ascend, new
-          pathways open up.
-        </p>
+          <p>
+            You stumble and slide, but you earn each new vista. As you ascend, new
+            pathways open up.
+          </p>
 
-        <p v-if="!isMobile">
-          I love to learn, and learning to code (at boot camp, on my own, and
-          then on the job) has been no exception. I thrill at drinking in new
-          sights, and new ways of seeing.
-        </p>
+          <p>
+            I love to learn, and learning to code (at boot camp, on my own, and
+            then on the job) has been no exception. I thrill at drinking in new
+            sights, and new ways of seeing.
+          </p>
+        </div>
       </div>
 
       <!-- Third section: -->
       <!-- TODO: this one needs work... doesn't make sense... cut with grain? idk. -->
       <div id="forests" class="section">
-        <p class="text-5xl font-bold uppercase">Forests</p>
+        <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">Forests</p>
         <p class="text-2xl">Growth, and finding patterns</p>
-        <p class="text-md leading-tight" v-if="!isMobile">
-          🌳 I love trees: earth-rooted, but reaching toward the sky, gulping
-          sunlight and radiating leaves. And I love forests -- systems of
-          interconnected components, each part playing its role in harmony with
-          the others.
-        </p>
+        <div class="section-body">
+          <p class="text-md leading-tight">
+            🌳 I love trees: earth-rooted, but reaching toward the sky, gulping
+            sunlight and radiating leaves. And I love forests -- systems of
+            interconnected components, each part playing its role in harmony with
+            the others.
+          </p>
 
-        <!-- <p>
-          And I love forests: systems of interconnected components, each part
-          playing its role in harmony with the others.
-        </p> -->
+          <!-- <p>
+            And I love forests: systems of interconnected components, each part
+            playing its role in harmony with the others.
+          </p> -->
 
-        <p v-if="!isMobile">
-          Software development is kind of like what I imagine managing a forest
-          to be like. You encourage growth here, burn dead areas away there,
-          discourage littering.
-        </p>
+          <p>
+            Software development is kind of like what I imagine managing a forest
+            to be like. You encourage growth here, burn dead areas away there,
+            discourage littering.
+          </p>
 
-        <p v-if="!isMobile">
-          But in software we don't have to choose between lumber and the forest.
-          The functional experience can be infused with beauty.
-        </p>
-        <p>Let the tendrils of our imaginations guide us.</p>
-        <!-- <p>
-          Software is like a forest, rooted in the soil of human concerns. Like
-          sunlight, technical rigor brings clarity, which allows us to solve
-          problems and serve our communities.
-        </p> -->
-        <!-- <p>We are guided by the gentle tendrils of our imaginations.</p> -->
+          <p>
+            But in software we don't have to choose between lumber and the forest.
+            The functional experience can be infused with beauty.
+          </p>
+          <p>Let the tendrils of our imaginations guide us.</p>
+          <!-- <p>
+            Software is like a forest, rooted in the soil of human concerns. Like
+            sunlight, technical rigor brings clarity, which allows us to solve
+            problems and serve our communities.
+          </p> -->
+          <!-- <p>We are guided by the gentle tendrils of our imaginations.</p> -->
 
-        <!-- <p>
-          And I love mathematical trees -- fractals and data structures and
-          decision paths. I love distilling a problem to its clearest and
-          simplest representation, thinking it through slowly until it is time
-          to pounce.
-        </p> -->
+          <!-- <p>
+            And I love mathematical trees -- fractals and data structures and
+            decision paths. I love distilling a problem to its clearest and
+            simplest representation, thinking it through slowly until it is time
+            to pounce.
+          </p> -->
 
-        <!-- <p>
-          Working in software has been a dream come true. We are rooted in
-          <b>human concerns</b>, yet we stretch toward
-          <b>technical purity</b> and the <b>heights of imagination</b>.
-        </p>
+          <!-- <p>
+            Working in software has been a dream come true. We are rooted in
+            <b>human concerns</b>, yet we stretch toward
+            <b>technical purity</b> and the <b>heights of imagination</b>.
+          </p>
 
-        <p>
-          I love that in software, we don't have to choose between the forest
-          and the lumber. Beauty infuses and complements the functional
-          experience.
-        </p> -->
+          <p>
+            I love that in software, we don't have to choose between the forest
+            and the lumber. Beauty infuses and complements the functional
+            experience.
+          </p> -->
 
-        <!-- <p>
-          And it's cheap to build things: you don't run out of paints or
-          linoleum. You are free to plant a hundred trees.
-        </p> -->
-        <!-- 
-        <p>
-          In software we build forests: systems of interconnected components,
-          each part playing its role in harmony with the others.
-        </p> -->
+          <!-- <p>
+            And it's cheap to build things: you don't run out of paints or
+            linoleum. You are free to plant a hundred trees.
+          </p> -->
+          <!-- 
+          <p>
+            In software we build forests: systems of interconnected components,
+            each part playing its role in harmony with the others.
+          </p> -->
+        </div>
       </div>
 
       <!-- Fourth section: -->
       <div id="villages" class="section relative">
         <!-- <div style="filter: blur(5px)" class="absolute inset-0"></div> -->
-        <p class="text-5xl font-bold uppercase">Villages</p>
+        <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">Villages</p>
         <p class="text-2xl">The need for community</p>
-        <!-- <p class="text-md leading-tight">
-          🫂 I love learning and thinking and working with others.
-        </p> -->
-        <p>
-          🏛️ No one accomplishes anything alone. I am so grateful for my
-          fiancé Malika, our dog Apollo, our friends and family.
-        </p>
+        <div class="section-body">
+          <!-- <p class="text-md leading-tight">
+            🫂 I love learning and thinking and working with others.
+          </p> -->
+          <p>
+            🏛️ No one accomplishes anything alone. I am so grateful for my
+            fiancé Malika, our dog Apollo, our friends and family.
+          </p>
 
-        <p v-if="!isMobile">
-          I am grateful to work with dedicated and passionate people. I love
-          solving problems and refining ideas with others.
-        </p>
+          <p>
+            I am grateful to work with dedicated and passionate people. I love
+            solving problems and refining ideas with others.
+          </p>
+        </div>
       </div>
 
       <!-- Fifth section: -->
       <div id="tidepools" class="section">
-        <p class="text-5xl font-bold uppercase">Tide Pools</p>
+        <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">Tide Pools</p>
         <p class="text-2xl">Microcosms, tiny worlds</p>
-        <!-- <p class="text-md leading-tight">
-          🌊 I love to explore the small worlds that exist in tide pools.
-          Starfish and sea anemones, crabs and barnacles. Each creature has its
-          own life and place. And they all interact with each other to create a
-          harmonic whole.
-        </p> -->
+        <div class="section-body">
+          <!-- <p class="text-md leading-tight">
+            🌊 I love to explore the small worlds that exist in tide pools.
+            Starfish and sea anemones, crabs and barnacles. Each creature has its
+            own life and place. And they all interact with each other to create a
+            harmonic whole.
+          </p> -->
 
-        <p>🔍 I love exploring microcosms, niches, small obsessions.</p>
-        <p v-if="!isMobile">
-          I love
-          <a
-            class="p-link"
-            href="https://github.com/zackstout/Music-Theory-Guitar"
-            >music theory</a
-          >
-          and
-          <a class="p-link" href="https://github.com/zackstout/bard"
-            >Shakespeare</a
-          >, Greek tragedy and geometric proofs, Renaissance painting history,
-          seabird identification, gardening and hiking and
-          <i>Sonnets to Orpheus</i>.
-        </p>
-        <p v-if="!isMobile">
-          <a class="p-link" href="https://github.com/zackstout/learn-flags"
-            >Flags of the world</a
-          >, checkmating patterns,
-          <a class="p-link" href="https://github.com/zackstout/three-shaders"
-            >WebGL and shaders</a
-          >, tilings of the plane,
-          <a class="p-link" href="https://github.com/zackstout/aoc-2023"
-            >competitive coding</a
-          >, generative art. I love to get lost in small worlds, making
-          connections and building an understanding that I can inhabit.
-        </p>
+          <p>🔍 I love exploring microcosms, niches, small obsessions.</p>
+          <p>
+            I love
+            <a
+              class="p-link"
+              href="https://github.com/zackstout/Music-Theory-Guitar"
+              >music theory</a
+            >
+            and
+            <a class="p-link" href="https://github.com/zackstout/bard"
+              >Shakespeare</a
+            >, Greek tragedy and geometric proofs, Renaissance painting history,
+            seabird identification, gardening and hiking and
+            <i>Sonnets to Orpheus</i>.
+          </p>
+          <p>
+            <a class="p-link" href="https://github.com/zackstout/learn-flags"
+              >Flags of the world</a
+            >, checkmating patterns,
+            <a class="p-link" href="https://github.com/zackstout/three-shaders"
+              >WebGL and shaders</a
+            >, tilings of the plane,
+            <a class="p-link" href="https://github.com/zackstout/aoc-2023"
+              >competitive coding</a
+            >, generative art. I love to get lost in small worlds, making
+            connections and building an understanding that I can inhabit.
+          </p>
 
-        <p v-if="!isMobile">
-          (I also love real tide pools! You never know what you'll find. Each
-          community makes a harmonious whole.)
-        </p>
+          <p>
+            (I also love real tide pools! You never know what you'll find. Each
+            community makes a harmonious whole.)
+          </p>
+        </div>
       </div>
 
       <!-- Sixth section: -->
       <div id="depths" class="section mb-64">
-        <p class="text-5xl font-bold uppercase">The Depths</p>
+        <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">The Depths</p>
         <p class="text-2xl">Diving below</p>
-        <p class="text-md leading-tight">
-          🤿 One of my greatest joys has been learning to scuba dive. It is
-          incredible to explore coral reefs. Corals exhibit amazing patterns,
-          and fish are so fun to swim with. Underwater, I have learned to truly
-          relax and perceive my surroundings.
-        </p>
+        <div class="section-body">
+          <p class="text-md leading-tight">
+            🤿 One of my greatest joys has been learning to scuba dive. It is
+            incredible to explore coral reefs. Corals exhibit amazing patterns,
+            and fish are so fun to swim with. Underwater, I have learned to truly
+            relax and perceive my surroundings.
+          </p>
 
-        <p v-if="!isMobile">
-          What lies ahead? What slumbers in the depths? All we can do is trust
-          that in our darkest moments...
+          <p>
+            What lies ahead? What slumbers in the depths? All we can do is trust
+            that in our darkest moments...
 
-          <!-- As we descend, what will we find? Usually, we find ourselves back home
-          where we started -- but deepened, enriched. The marrow we have
-          deposited becomes loam in the next cycle. -->
-        </p>
+            <!-- As we descend, what will we find? Usually, we find ourselves back home
+            where we started -- but deepened, enriched. The marrow we have
+            deposited becomes loam in the next cycle. -->
+          </p>
 
-        <p class="pt-24">...the light will return.</p>
+          <p class="pt-24">...the light will return.</p>
+        </div>
       </div>
 
       <div
@@ -380,6 +388,10 @@ onMounted(() => {
   @apply flex flex-col space-y-3 py-[27vh];
 }
 
+.section-body {
+  @apply flex flex-col space-y-3 leading-tight;
+}
+
 .headline-links a {
   @apply underline;
   color: var(--link-color);
@@ -398,12 +410,13 @@ onMounted(() => {
 }
 
 @media (max-width: 500px) {
+  /* Full-width column on phones, so every paragraph fits without truncating */
   .content-container {
-    @apply ml-20;
+    @apply w-auto ml-14 mr-6;
   }
 
   .sidebar {
-    @apply w-20;
+    @apply w-12;
   }
 
   .section:first-child {
