@@ -21,6 +21,8 @@ import asciiVertex from "./components/shaders/theme_09_ascii/vertex.glsl";
 import asciiFragment from "./components/shaders/theme_09_ascii/fragment.glsl";
 import auroraVertex from "./components/shaders/theme_10_aurora/vertex.glsl";
 import auroraFragment from "./components/shaders/theme_10_aurora/fragment.glsl";
+import graphPaperVertex from "./components/shaders/theme_11_graph_paper/vertex.glsl";
+import graphPaperFragment from "./components/shaders/theme_11_graph_paper/fragment.glsl";
 
 export type Theme = {
   id: string;
@@ -217,6 +219,26 @@ const aurora = defineTheme({
   },
 });
 
+// Graph paper: a fine grid with a heavier line every 5 cells, on grainy paper.
+// The same shader as off-white paper with blue-green ink, and as a deep blue blueprint.
+const graphPaper = defineTheme({
+  id: "graph_paper",
+  name: "Graph Paper",
+  vertexShader: graphPaperVertex,
+  fragmentShader: graphPaperFragment,
+  mode: "light",
+  uniforms: { uBg: color(0.94, 0.93, 0.9), uFg: color(0.62, 0.76, 0.8) },
+});
+
+const blueprint = defineTheme({
+  id: "blueprint",
+  name: "Blueprint",
+  vertexShader: graphPaperVertex,
+  fragmentShader: graphPaperFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.035, 0.075, 0.15), uFg: color(0.3, 0.42, 0.58) },
+});
+
 // ---- Which themes ship ----
 // The themes visitors can cycle through, in order. Comment one out to keep it off the live site.
 // The dev server always shows every theme, with the left-out ones after these, marked "(dev)".
@@ -236,6 +258,8 @@ const productionThemes: Theme[] = [
   // lightAscii,
   // darkAscii,
   // aurora,
+  // graphPaper,
+  // blueprint,
 ];
 
 const devOnlyThemes = allThemes
