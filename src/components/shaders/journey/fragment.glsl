@@ -688,37 +688,62 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
 
         if (uBurst > 0.) {
             float t = uBurst;
-            // Fast start, then the sparks hang and fall
-            float spread = 1. - pow(1. - t, 3.);
 
-            // A flash at the center as it goes off
+            // A soft glow at the center as they set off
             float dc = distance(p, center);
-            c += vec3(1., .9, .7) * exp(-dc * 18.) * pow(1. - t, 8.) * 1.2;
+            c += vec3(1., .9, .7) * exp(-dc * 22.) * pow(1. - t, 6.) * .9;
 
-            for (int i = 0; i < 64; i++){
+            // Eels: each light swims outward on a gently curving path,
+            // with a wave running down its tapering body
+            for (int i = 0; i < 24; i++){
                 float fi = float(i);
-                float a = 6.2831 * (fi / 64. + .05 * rand(vec2(fi, 23. + uBurstSeed)));
-                float speed = .16 + .2 * rand(vec2(fi, 29. + uBurstSeed));
-                vec2 dir = vec2(cos(a), sin(a));
-                float life = .8 + .2 * rand(vec2(fi, 31. + uBurstSeed));
-                float fade = 1. - smoothstep(.45 * life, life, t);
-                if (fade <= 0.) continue;
+                float r1 = rand(vec2(fi, 23. + uBurstSeed));
+                float r2 = rand(vec2(fi, 29. + uBurstSeed));
+                float r3 = rand(vec2(fi, 31. + uBurstSeed));
+                float r4 = rand(vec2(fi, 37. + uBurstSeed));
 
-                // Late on, the sparks twinkle out
-                float twinkle = t > .5 ? step(.3, fract(rand(vec2(fi, 37.)) + t * 9.)) : 1.;
+                float heading = 6.2831 * (fi / 24. + .3 * r1);
+                // Bends left or right as it swims
+                float curl = (r2 - .5) * 6.;
+                float bodyLength = .07 + .07 * r3;
+                // Distance swum so far: a quick start that eases into a glide
+                float swum = (.22 + .2 * r4) * (1. - pow(1. - t, 1.7));
+                float fade = 1. - smoothstep(.5, 1., t);
 
-                // A streak from where the spark was a moment ago to where it is now
-                float tail = max(t - .07, 0.);
-                vec2 head = center + dir * speed * spread - vec2(0., .12 * t * t);
-                vec2 back = center + dir * speed * (1. - pow(1. - tail, 3.)) - vec2(0., .12 * tail * tail);
-                vec2 pa = p - back;
-                vec2 ba = head - back;
-                float h = clamp(dot(pa, ba) / (dot(ba, ba) + 1e-6), 0., 1.);
-                float d = length(pa - ba * h);
+                // Skip eels nowhere near this pixel
+                vec2 headDir = vec2(cos(heading + curl * swum * .5), sin(heading + curl * swum * .5));
+                if (distance(p, center + headDir * swum) > bodyLength + .08) continue;
 
-                // Gold to orange to red as it burns out; brightest at the head
-                vec3 col = hsv2rgb(vec3(mix(.13, .01, t), mix(.55, 1., t), 1.));
-                c += col * (.0016 / max(d, .0005)) * exp(-d * 40.) * mix(.15, 1., h * h) * fade * twinkle * 1.4;
+                float waveSize = .01 + .008 * r1;
+                float bodyGlow = 0.;
+                vec2 prev = vec2(0.);
+                for (int j = 0; j <= 12; j++){
+                    float along = float(j) / 12.;
+                    float u = max(swum - bodyLength * along, 0.);
+                    float h = heading + curl * u * .5;
+                    vec2 dir = vec2(cos(h), sin(h));
+                    vec2 normal = vec2(-dir.y, dir.x);
+                    // The wave travels from head to tail; it starts small near the center
+                    float wave = sin(u * 42. - t * 24. + r2 * 6.2831) * waveSize * smoothstep(0., .06, u);
+                    vec2 point = center + dir * u + normal * wave;
+
+                    if (j > 0) {
+                        vec2 pa = p - point;
+                        vec2 ba = prev - point;
+                        float k = clamp(dot(pa, ba) / (dot(ba, ba) + 1e-6), 0., 1.);
+                        // Thick and bright at the head, thin and dim at the tail
+                        float segAlong = (float(j) - 1. + k) / 12.;
+                        float width = mix(.0035, .0004, segAlong);
+                        float d = max(length(pa - ba * k) - width, 0.);
+                        float taper = mix(1., .25, segAlong);
+                        bodyGlow = max(bodyGlow, taper * (.0011 / max(d, .0006)) * exp(-d * 55.));
+                    }
+                    prev = point;
+                }
+
+                // Gold heads, cooling toward the water's blue as they swim away
+                vec3 col = mix(vec3(1., .78, .35), vec3(.45, .8, 1.), smoothstep(.2, .9, t));
+                c += col * bodyGlow * fade * 1.6;
             }
         }
     }
