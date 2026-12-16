@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { eventBus } from "../eventbus";
 import { computed, onMounted, ref } from "vue";
+import { currentTheme, nextTheme } from "../themes";
+
+defineProps<{
+  showThemeButton: boolean;
+}>();
 
 // Holy shit, what, it was using the magic word "container" for class name.... what???? omg I don't believe it. such a relief.
 
@@ -63,6 +68,16 @@ onMounted(() => {
       </a>
       <a href="#/projects" class="cursor-pointer hover:opacity-90" :class="activeClass('projects')">Projects</a>
       <a href="#/resume" class="cursor-pointer hover:opacity-90" :class="activeClass('resume')">About</a>
+      <button
+        v-if="showThemeButton"
+        class="inline-flex items-center gap-1.5 uppercase opacity-60 hover:opacity-90 border border-current rounded-md px-2 py-1"
+        :title="`Change background (current: ${currentTheme.name})`"
+        :aria-label="`Change background (current: ${currentTheme.name})`"
+        @click="nextTheme"
+      >
+        <span class="text-lg leading-none">↻</span>
+        <span class="max-[500px]:hidden">{{ currentTheme.name }}</span>
+      </button>
       <!-- <a
         href="#/photos"
         class="cursor-pointer hover:opacity-100"

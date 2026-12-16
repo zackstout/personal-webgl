@@ -14,7 +14,7 @@ import Projects from "./components/Projects.vue";
 //@ts-ignore
 import NotFound from "./components/NotFound.vue";
 import gsap from "gsap";
-import { currentTheme, nextTheme } from "./themes";
+import { currentTheme } from "./themes";
 
 // const btnClick = (ev: any) => {
 //   // eventBus.emit("scrollToTop");
@@ -179,15 +179,8 @@ watchEffect(() => {
 
     <!-- Header: -->
 
-    <Header />
+    <Header :show-theme-button="themedViews.includes(currentView)" />
 
-    <button
-      v-if="themedViews.includes(currentView)"
-      class="absolute bottom-4 left-6 z-[1000] border border-current rounded-lg px-3 py-1 hover:bg-[rgba(200,200,200,.3)]"
-      @click="nextTheme"
-    >
-      Background: {{ currentTheme.name }} ↻
-    </button>
   </div>
 </template>
 
