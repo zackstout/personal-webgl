@@ -62,7 +62,7 @@ export const projects: Project[] = [
     summary:
       "A post about recreating the phases of the moon in code: modeling each phase as one circle cutting another, driving the motion with the tangent function, and rendering it with SVG masks.",
     tech: ["SVG", "TypeScript", "Trigonometry"],
-    links: [{ label: "Read the post", href: "#/blog" }],
+    links: [{ label: "Read the post", href: "#/blog/moon" }],
     mediaAspect: "1 / 1",
     media: mediaIn("moon-phases", [
       {
@@ -151,6 +151,48 @@ export const projects: Project[] = [
       alt: `TODO: describe clip ${n}`,
       pending: true,
     })),
+  },
+  {
+    id: "phyllotaxis",
+    section: "forests",
+    // Draft until the page's write-up is done (notes/03-forests-phyllotaxis-plan.md)
+    draft: true,
+    title: "Evolving the Golden Angle",
+    summary:
+      "A genetic algorithm where each plant's only gene is how far to turn between seeds, and plants that pack their seeds most evenly get to breed. The code never mentions φ, yet about three runs in four settle on 137.5°, the golden angle sunflowers use. The rest get stuck at 99.5°, another angle real plants occasionally use.",
+    tech: ["TypeScript", "Genetic algorithms", "Canvas"],
+    links: [{ label: "Try it", href: "#/phyllotaxis" }],
+    mediaAspect: "16 / 9",
+    media: mediaIn("phyllotaxis", [
+      {
+        file: "converge.mp4",
+        poster: "converge.jpg",
+        alt: "A population of plants evolving, their dots climbing the fitness landscape toward the golden angle",
+        pending: true,
+      },
+    ]),
+    year: 2026,
+  },
+  {
+    id: "villages",
+    section: "villages",
+    // Draft until the page is finished and tried on a phone (notes/04-villages-cellular-automata-plan.md)
+    draft: true,
+    title: "Cellular Automaton Towns",
+    summary:
+      "Towns that grow from a cellular automaton. Every cell follows one simple rule and sees only its eight neighbors, yet together they build walls, streets and courtyards. Click to found a settlement, and switch rules to see different kinds of towns.",
+    tech: ["WebGL", "GLSL", "Three.js", "Cellular automata"],
+    links: [{ label: "Try it", href: "#/villages" }],
+    mediaAspect: "1 / 1",
+    media: mediaIn("villages", [
+      {
+        file: "growth.mp4",
+        poster: "growth.jpg",
+        alt: "A town growing from a few settlements into walls, streets and lit courtyards",
+        pending: true,
+      },
+    ]),
+    year: 2026,
   },
   {
     id: "bard",
