@@ -11,6 +11,7 @@ import ColorVector from "./ColorVector.vue";
 import CircleWays from "./CircleWays.vue";
 import AnimateWays from "./AnimateWays.vue";
 import MandelbrotRace from "./MandelbrotRace.vue";
+import Footnote from "../../components/blog/Footnote.vue";
 import { fullView, mandelbrotShader } from "./mandelbrot";
 
 const circle = `
@@ -120,7 +121,7 @@ const mandelbrot = mandelbrotShader(fullView);
       each channel from 0 to 255.
     </ColorVector>
 
-    <p>Think of a fragment as basically being a very small piece of the surface or skin you're "drawing" onto. If the camera is facing a flat plane head-on, this will basically end up being a pixel on the screen, which is another helpful way to think about it.</p>
+    <p>Think of a fragment as basically being a very small piece of the surface or skin you're "drawing" onto. If the camera is facing a flat plane head-on, this will basically end up being a pixel on the screen, which is another helpful way to think about it.<Footnote>Where the two part ways: a fragment is a candidate for a pixel. When shapes overlap, several fragments can land on the same pixel, and the ones hidden behind the others are thrown away. With antialiasing, one pixel's color can blend more than one. For a single flat plane facing the camera, like the demos here, it's one fragment per pixel.</Footnote></p>
 
     <p>The strange conceptual leap you have to make is that you are now operating from the perspective of a single piece within the whole. You're going to end up drawing the whole thing, but you have to think from a more local perspective.</p>
 
@@ -137,7 +138,7 @@ const mandelbrot = mandelbrotShader(fullView);
 
     <p>Now think about how we would draw a circle using a fragment shader. What does each individual "fragment" need to care about? Its distance from the circle's center, of course.</p>
 
-    <p>How does that look in the language of the fragment shader? It's written in GLSL, a small language that looks a lot like C. The code below runs once for every pixel in the picture above it. <code>gl_FragCoord</code> is the pixel it's running for, and <code>uResolution</code> is the size of the canvas, which the page passes in.</p>
+    <p>How does that look in the language of the fragment shader? It's written in GLSL, a small language that looks a lot like C. The code below runs once for every pixel in the picture above it. <code>gl_FragCoord</code> is the pixel it's running for, and <code>uResolution</code> is the size of the canvas, which the page passes in.<Footnote>The demos use WebGL 1, where a shader hands back its color by writing to <code>gl_FragColor</code>. In WebGL 2, you declare an output of your own instead, with a line like <code>out vec4 color;</code>, and write to that.</Footnote></p>
 
     <ShaderDemo :variants="circleVariants">
       There's no circle anywhere in this code: no center and radius handed to a drawing function. Each pixel measures
@@ -180,7 +181,7 @@ const mandelbrot = mandelbrotShader(fullView);
 
     <p>The first thing I rendered on my own when I was starting out with fragment shaders (beyond following tutorials) was the <a href="https://en.wikipedia.org/wiki/Mandelbrot_set">Mandelbrot set</a>. Its structure lends itself superbly to highlighting the advantages of fragment shaders.</p>
 
-    <p>Here's how it's built. Every point on the plane stands for a complex number, <i>c</i>. Start with <i>z</i> = 0, and apply one step over and over: <i>z</i> becomes <i>z</i><sup>2</sup> + <i>c</i>. For some points, <i>z</i> stays small forever. For others, it eventually races off toward infinity (once it's more than 2 away from zero, it never comes back). The points that stay small are the Mandelbrot set. Color the rest by how many steps they took to escape, and the edge of the set lights up with endless detail.</p>
+    <p>Here's how it's built. Every point on the plane stands for a complex number, <i>c</i>. Start with <i>z</i> = 0, and apply one step over and over: <i>z</i> becomes <i>z</i><sup>2</sup> + <i>c</i>. For some points, <i>z</i> stays small forever. For others, it eventually races off toward infinity (once it's more than 2 away from zero, it never comes back).<Footnote>Here's why. Say <i>z</i> is more than 2 away from zero, and at least as far out as <i>c</i>. Then |<i>z</i><sup>2</sup> + <i>c</i>| ≥ |<i>z</i>|<sup>2</sup> − |<i>c</i>| ≥ |<i>z</i>|<sup>2</sup> − |<i>z</i>| = |<i>z</i>|(|<i>z</i>| − 1). Since |<i>z</i>| − 1 is more than 1, the next <i>z</i> is farther out still, so the same holds at every step after, and the distance grows without limit. If <i>c</i> itself is more than 2 away, the first step lands on <i>z</i> = <i>c</i>, and the same argument takes over from there.</Footnote> The points that stay small are the Mandelbrot set. Color the rest by how many steps they took to escape, and the edge of the set lights up with endless detail.</p>
 
     <p>Now look at that recipe from one pixel's point of view. It needs to know where it is, and nothing else: not its neighbors, not what was drawn before. It runs the same short loop as every other pixel, and picks a color. That's exactly the shape of problem a fragment shader is built for. And a graphics card has thousands of small processors, so it can work on thousands of pixels at once.</p>
 

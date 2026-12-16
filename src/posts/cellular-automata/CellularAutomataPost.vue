@@ -19,7 +19,7 @@ import Footnote from "../../components/blog/Footnote.vue";
 
     <p>So, what are they? You may have heard of <a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life">the Game of Life</a>. That is one species of the broader taxonomy.</p>
 
-    <p>They are <i>cellular</i> because they live on a grid: a set of cells arranged in rows and columns, where each one has eight neighbors (including diagonals).</p>
+    <p>They are <i>cellular</i> because they live on a grid: a set of cells arranged in rows and columns, where each one has eight neighbors (including diagonals).<Footnote>This eight-cell ring is called the Moore neighborhood, after Edward F. Moore. The other common choice, just the four cells that share an edge, is the von Neumann neighborhood, after John von Neumann, who designed some of the first cellular automata in the 1940s.</Footnote></p>
 
     <p>And they are <i>automata</i> because they evolve according to a small and clear set of rules. But they also fit a more ancient meaning of the word: auto-matic, or self-moving, from the Greek <i>automatos</i> (αὐτόματος), "acting of itself".</p>
 
@@ -33,7 +33,7 @@ import Footnote from "../../components/blog/Footnote.vue";
 
     <p>We make some simplifications to make things tractable. First, each cell can only be in one of two states, often (tellingly) referred to as "alive" or "dead".</p>
 
-    <p>In the simplest case, we consider the cell as belonging just to a 1-dimensional line. The only information it has is its own state, and the states of its left and right neighbors. Somehow it needs to know how to evolve, or advance to the next stage, which we will draw as another row underneath the original. (Note that we could instead simply animate the progression of a single line. But why waste all that space?)</p>
+    <p>In the simplest case, we consider the cell as belonging just to a 1-dimensional line. The only information it has is its own state, and the states of its left and right neighbors. Somehow it needs to know how to evolve, or advance to the next stage, which we will draw as another row underneath the original.<Footnote>Note that we could instead simply animate the progression of a single line. But why waste all that space?</Footnote></p>
 
     <p>There aren't that many possibilities. If the next state of a cell is fixed by three previous states, and each state can be one of two options, there are 2<sup>3</sup> = 8 possible "inputs".</p>
 
@@ -48,7 +48,7 @@ import Footnote from "../../components/blog/Footnote.vue";
 
     <p>Remember, each rule needs to specify, for any possible "input" configuration, what the output should be. That means we will have 2<sup>8</sup> = 256 possible rules for the 1-dimensional case, since for each rule, any of the 8 input combinations could be sent to 1 of 2 possible outputs.</p>
 
-    <p>Think of a rule as a row of eight switches, one per input, each either on or off. List the inputs from 111 down to 000, read the switches left to right, and you get an 8-digit binary number. That number is the rule's name.</p>
+    <p>Think of a rule as a row of eight switches, one per input, each either on or off. List the inputs from 111 down to 000, read the switches left to right, and you get an 8-digit binary number. That number is the rule's name.<Footnote>This naming scheme is Stephen Wolfram's, from his 1983 paper on these one-dimensional automata, and it's known as the <a href="https://en.wikipedia.org/wiki/Wolfram_code">Wolfram code</a>.</Footnote></p>
 
     <p>If we wanted, we could do the binary counting thing again, all the way up to 2<sup>8</sup>, but let's just show a case or two to illustrate the idea.</p>
 
@@ -72,7 +72,7 @@ import Footnote from "../../components/blog/Footnote.vue";
       see what the new rule grows.
     </RuleTable>
 
-    <p>Rule 90 is orderly, if surprising. Others are stranger. Rule 30 grows from a single cell into something that looks like noise, irregular enough that Mathematica once used it to generate random numbers. Rule 110 builds structures that move and collide, and it has been proven <a href="https://en.wikipedia.org/wiki/Rule_110">Turing complete</a>: in principle, it can run any program. Rule 150 makes another fractal, related to Rule 90 but denser.</p>
+    <p>Rule 90 is orderly, if surprising. Others are stranger. Rule 30 grows from a single cell into something that looks like noise, irregular enough that Mathematica once used it to generate random numbers.<Footnote>Mathematica is Wolfram's own software, and it took its random integers from the column of cells straight down the middle of Rule 30's triangle. See <a href="https://en.wikipedia.org/wiki/Rule_30">Rule 30</a> on Wikipedia.</Footnote> Rule 110 builds structures that move and collide, and it has been proven <a href="https://en.wikipedia.org/wiki/Rule_110">Turing complete</a>: in principle, it can run any program.<Footnote>The proof is Matthew Cook's, worked out in the 1990s while he was working for Stephen Wolfram. When Cook presented it at a conference in 1998, Wolfram's company went to court to stop him publishing it, citing his nondisclosure agreement. Wolfram's book <i>A New Kind of Science</i> sketched the proof in 2002, and Cook's full paper came out in 2004.</Footnote> Rule 150 makes another fractal, related to Rule 90 but denser.</p>
 
     <div class="gallery">
       <RuleTable :rule="30" :rows="48" compact />
@@ -99,7 +99,7 @@ import Footnote from "../../components/blog/Footnote.vue";
       current count, and the bold row is the one that applies: Born if the center is dead, Survives if it's alive.
     </LifeLikeRule>
 
-    <p>Each of the two rows is nine switches, so this leaves 2<sup>18</sup> = 262,144 rules. That's still plenty of room to explore, but every one of them can be written in a line, and understood.</p>
+    <p>Each of the two rows is nine switches, so this leaves 2<sup>18</sup> = 262,144 rules.<Footnote>A few of them are odd. If a rule includes B0, a dead cell with no live neighbors comes to life, so all the empty space fills in at once. Unless the rule also has S8, a cell surrounded by eight live neighbors dies, so the space empties again on the next step, and it flashes on and off every generation.</Footnote> That's still plenty of room to explore, but every one of them can be written in a line, and understood.</p>
 
     <p>Let's start to explore this much wider possibility space.</p>
 
@@ -123,7 +123,7 @@ import Footnote from "../../components/blog/Footnote.vue";
 
     <p>The board is a texture, one pixel per cell, and each generation is one pass of a <a href="#/blog/shaders">fragment shader</a>. Every cell, all at once, counts its eight neighbors and checks the rule. A cellular automaton already thinks the way a fragment shader does: from the point of view of one cell, which only knows what's around it.</p>
 
-    <p>One catch: a shader can't read from the texture it's writing to. So there are two, and they take turns. Read this generation from one, write the next into the other, then swap. The rule is just two 9-bit numbers, the Born and Survives switches from above, passed in as uniforms. Switching rules changes two numbers, and nothing has to be recompiled.</p>
+    <p>One catch: a shader can't read from the texture it's writing to. So there are two, and they take turns. Read this generation from one, write the next into the other, then swap.<Footnote>This is known as ping-ponging. Reading from the texture you're drawing into isn't just discouraged: WebGL calls it a feedback loop, and refuses to draw.</Footnote> The rule is just two 9-bit numbers, the Born and Survives switches from above, passed in as uniforms. Switching rules changes two numbers, and nothing has to be recompiled.</p>
 
     <h3>Neighbors</h3>
 

@@ -74,6 +74,62 @@ const posts: Post[] = [
     draft: true,
     component: defineAsyncComponent(() => import("./painting/PaintingPost.vue")),
   },
+  {
+    slug: "nested-widgets",
+    title: "Groups of Groups",
+    date: "2026-12-16",
+    summary:
+      "Nested widgets in the Screenfeed editor: one problem I solved, and one I didn't.",
+    section: "forests",
+    draft: true,
+    component: defineAsyncComponent(() => import("./nested-widgets/NestedWidgetsPost.vue")),
+  },
+  {
+    slug: "bayes",
+    title: "Bayes' Theorem and Intuition",
+    date: "2026-12-16",
+    summary:
+      "Why a positive test can mean less than you think, and how to update a belief one clue at a time.",
+    section: "mountains",
+    draft: true,
+    component: defineAsyncComponent(() => import("./bayes/BayesPost.vue")),
+  },
+  {
+    slug: "information-theory",
+    title: "Measuring Surprise",
+    date: "2026-12-16",
+    summary:
+      "Information theory from Twenty Questions to Huffman codes, and Shannon's limit on how far a message can be compressed.",
+    draft: true,
+    component: defineAsyncComponent(() => import("./information-theory/InformationTheoryPost.vue")),
+  },
+  {
+    slug: "hanoi",
+    title: "The Towers of Hanoi in Binary",
+    date: "2026-12-16",
+    summary:
+      "The Towers of Hanoi puzzle, and the binary counter hiding inside its solution.",
+    draft: true,
+    component: defineAsyncComponent(() => import("./hanoi/HanoiPost.vue")),
+  },
+  {
+    slug: "lorenz",
+    title: "The Lorenz Attractor",
+    date: "2026-12-16",
+    summary:
+      "Chaos, the butterfly effect, and simulating thousands of particles on the GPU.",
+    draft: true,
+    component: defineAsyncComponent(() => import("./lorenz/LorenzPost.vue")),
+  },
+  {
+    slug: "hyperbolic",
+    title: "Hyperbolic Geometry by Inversion",
+    date: "2026-12-16",
+    summary:
+      "The infinite hyperbolic plane inside a disk, tiled by inverting circles, one pixel at a time.",
+    draft: true,
+    component: defineAsyncComponent(() => import("./hyperbolic/HyperbolicPost.vue")),
+  },
 ];
 
 // Drafts show up in `npm run dev` but never in a production build. Newest first.

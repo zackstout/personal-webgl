@@ -7,6 +7,7 @@
 // 4. Only whole presses count: check detA % det === 0 rather than rounding floats.
 // 5. Part 2 adds 10 trillion to the prize, which kills any search, but Cramer's rule doesn't care.
 import CodeBlock from "../../components/blog/CodeBlock.vue";
+import Footnote from "../../components/blog/Footnote.vue";
 import Matrix from "../../components/blog/Matrix.vue";
 import CramerDiagram from "./CramerDiagram.vue";
 import EuclidDiagram from "./EuclidDiagram.vue";
@@ -131,7 +132,7 @@ const partTwo = machines.reduce((sum, { a, b, prize }) => sum + tokens(a, b, far
       <span>M<sub>y</sub> = <Matrix :rows="[[a1, c1], [a2, c2]]" /></span>
     </div>
 
-    <p>The determinant is a more complicated and richer concept, but there is one very salient fact about it in this context: it represents the area of a parallelogram that is spanned by two vectors.</p>
+    <p>The determinant is a more complicated and richer concept, but there is one very salient fact about it in this context: it represents the area of a parallelogram that is spanned by two vectors.<Footnote>Strictly, a <i>signed</i> area: positive if the second vector turns counterclockwise from the first, negative if it turns clockwise. That sign does real work here. When the prize lies outside the wedge between A and B, at least one of det(M<sub>x</sub>) and det(M<sub>y</sub>) has the opposite sign from det(M), and Cramer's rule hands back a negative number of presses. That's what the <code>x &lt; 0 || y &lt; 0</code> check in the code below catches.</Footnote></p>
 
     <p>So this value, the determinant, written <Matrix :rows="[[A('a'), B('b')], [A('c'), B('d')]]" det />, encodes the area of the following parallelogram, spanned by the matrix's two columns:</p>
 
@@ -139,7 +140,7 @@ const partTwo = machines.reduce((sum, { a, b, prize }) => sum + tokens(a, b, far
 
     <p>The determinant is quick to compute; in the case of 2x2 matrices, the answer is <code>ad − bc</code>. We can take that on faith; the important thing is that it gives us the promised shortcut to solving our initial problem.</p>
 
-    <p>We simply represent each system of equations as an augmented matrix, and then apply Cramer's rule to very quickly find our answers. For the example machine above:</p>
+    <p>We simply represent each system of equations as an augmented matrix, and then apply Cramer's rule to very quickly find our answers.<Footnote>Unless det(M) is 0. That happens when A and B point along the same line, so the parallelogram between them is flat. Then there's either no solution or infinitely many, and Cramer's rule can't tell you which. As far as I know, the puzzle never hands you a machine like that, and the code below just skips one.</Footnote> For the example machine above:</p>
 
     <div class="eq worked">
       <span>det(M) = <Matrix :rows="[[A(94), B(22)], [A(34), B(67)]]" det /> = 94·67 − 22·34 = 5550</span>
@@ -153,7 +154,7 @@ const partTwo = machines.reduce((sum, { a, b, prize }) => sum + tokens(a, b, far
 
     <p>
       That's a tidied-up version. My original solution, as I wrote it on the day, is
-      <a href="https://github.com/zackstout/advent-of-code-2024/blob/master/13/solution.js">on GitHub</a>.
+      <a href="https://github.com/zackstout/advent-of-code-2024/blob/master/13/solution.js">on GitHub</a>.<Footnote>The puzzle's second part moves every prize 10 trillion units farther away. That rules out any search over button presses, but Cramer's rule doesn't care: it's the same few multiplications. The biggest products come to around 10<sup>15</sup>, still below 2<sup>53</sup> (about 9 × 10<sup>15</sup>), the limit up to which JavaScript numbers count every integer exactly.</Footnote>
     </p>
 
     <p>But something still feels mysterious. Where does Cramer's rule come from? Why does it work?</p>

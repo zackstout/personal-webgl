@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted, ref } from "vue";
 import CodeBlock from "../../components/blog/CodeBlock.vue";
+import Footnote from "../../components/blog/Footnote.vue";
 import { drawTangentGraph, makeMoonPhases } from "./moonPhases";
 
 const isMobile = window.innerWidth < 500;
@@ -90,7 +91,9 @@ onMounted(() => {
       or away from the "moon".) It doesn't really matter if we think of
       this parameter as time, or whatever. It's just the variable whose
       value we are going to "snapshot" at 28 (or however many) different
-      points, to generate our final output.
+      points, to generate our final output.<Footnote>Why 28? The real cycle of
+      phases, the synodic month, is about 29.5 days. But 28 fills a grid of seven
+      rows of four, one moon per day.</Footnote>
     </p>
 
     <p>
@@ -164,8 +167,10 @@ onMounted(() => {
     <p>
       The final part of the problem, call it (c) for good measure, is to
       handle SVG masking to let us render the circles with the "shadow"
-      regions cut out. (I suppose WebGL would have worked well for this
-      purpose too.)
+      regions cut out.<Footnote>I suppose WebGL would have worked well for this
+      purpose too. A fragment shader could ask each pixel whether it's inside the
+      moon and inside the shadow, with no masks at all. See
+      <a href="#/blog/shaders">An Intro to Shaders</a>.</Footnote>
     </p>
     <p>
       In my approach, we start with either a black or white circle (more
@@ -178,13 +183,10 @@ onMounted(() => {
     <p>
       The final wrinkle was that we need to swap between using a black or
       white circle as the "base" circle, halfway through the cycle. (We
-      swap at the first and last quarters of the moon.)
-    </p>
-
-    <p>
-      (One other wrinkle involved allowing the circle's distance and
-      radius to grow toward infinity. Computers don't love infinite
-      values. So I just capped them at some large number.)
+      swap at the first and last quarters of the moon.)<Footnote>One other
+      wrinkle involved allowing the circle's distance and radius to grow toward
+      infinity. Computers don't love infinite values. So I just capped them at
+      some large number.</Footnote>
     </p>
 
     <p>
@@ -196,20 +198,16 @@ onMounted(() => {
       <li>a circle to represent the moon</li>
       <li>
         a mask element (containing a circle coinciding with the original
-        circle)
+        circle)<Footnote>We couldn't just re-use the moon circle as the mask,
+        because of the black-and-white swap. SVG masks are a bit finicky,
+        requiring a specific "fill" of black or white to determine how the
+        masking is applied.</Footnote>
       </li>
       <li>
         and a circle (offset and scaled) to represent the shadow (or lit
         part), who uses the masking element as a mask
       </li>
     </ul>
-
-    <p>
-      (We couldn't just re-use the moon circle as the mask, because of the
-      fill-related wrinkle mentioned above. SVG masks are a bit finicky,
-      requiring a specific "fill" of black or white to determine how the
-      masking is applied.)
-    </p>
 
     <p>
       To pull it all together, this is basically how it looks in code:
@@ -221,7 +219,12 @@ onMounted(() => {
       The final result is a grid of circles, each of which represents a
       different phase of the moon. The shadow moves across the moon in a
       way that is consistent with the real-life phenomenon -- or at least,
-      close enough for me, for now.
+      close enough for me, for now.<Footnote>Not exactly, it turns out. On a
+      real moon, the line between light and shadow is half of a circle drawn
+      around the sphere. Seen from far away, that flattens into half an ellipse,
+      not an arc of a second circle. The two curves agree at the quarters, where
+      both are straight lines, and at full and new moon, but differ slightly in
+      between.</Footnote>
     </p>
 
     <p>
