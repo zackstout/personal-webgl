@@ -418,32 +418,30 @@ onMounted(async () => {
             To pull it all together, this is basically how it looks in code:
           </p>
 
-          <pre><code class="language-javascript">
-            const dayPercent = dayCounter / 28; 
-            
-            // Part (a), paramaterize the motion of the shadow: 
-            const xOffsetScale = Math.tan(dayPercent * 2 * Math.PI);
-            
-            // Offset the mask according to the paramaterized variable: 
-            const xOffset = MOON_RADIUS * xOffsetScale; 
-            
+          <!-- Keep this code at column 0: <pre> preserves every space -->
+          <pre class="code-block"><code class="language-javascript">const dayPercent = dayCounter / 28;
 
-            // Part (b), determine the size of the shadow: 
-            let moonShadowRadius = Math.sqrt(xOffset * xOffset + MOON_RADIUS * MOON_RADIUS); 
-            
-            // Cap the size of the shadow to avoid antics with infinity: 
-            moonShadowRadius = Math.min(moonShadowRadius, 99_999); 
-            
-            // Part (c), handle rendering: 
-            const moonShadow = document.createElement("circle");
-            moonShadow.setAttribute("cx", MOON_RADIUS + i * MOON_RADIUS * 2 + xOffset);
-            moonShadow.setAttribute("cy", MOON_RADIUS + j * MOON_RADIUS * 2);
-            moonShadow.setAttribute("r", moonShadowRadius);
-            moonShadow.setAttribute("fill", invert ? "black" : "white");
-            moonShadow.setAttribute("mask", `url(#moon-mask-${i}-${j})`);
-            
-            svg.appendChild(moonShadow);
-          </code></pre>
+// Part (a), paramaterize the motion of the shadow:
+const xOffsetScale = Math.tan(dayPercent * 2 * Math.PI);
+
+// Offset the mask according to the paramaterized variable:
+const xOffset = MOON_RADIUS * xOffsetScale;
+
+// Part (b), determine the size of the shadow:
+let moonShadowRadius = Math.sqrt(xOffset * xOffset + MOON_RADIUS * MOON_RADIUS);
+
+// Cap the size of the shadow to avoid antics with infinity:
+moonShadowRadius = Math.min(moonShadowRadius, 99_999);
+
+// Part (c), handle rendering:
+const moonShadow = document.createElement("circle");
+moonShadow.setAttribute("cx", MOON_RADIUS + i * MOON_RADIUS * 2 + xOffset);
+moonShadow.setAttribute("cy", MOON_RADIUS + j * MOON_RADIUS * 2);
+moonShadow.setAttribute("r", moonShadowRadius);
+moonShadow.setAttribute("fill", invert ? "black" : "white");
+moonShadow.setAttribute("mask", `url(#moon-mask-${i}-${j})`);
+
+svg.appendChild(moonShadow);</code></pre>
 
           <p>
             The final result is a grid of circles, each of which represents a
@@ -509,29 +507,72 @@ li:first-child {
   max-width: 70vw;
 }
 
-code {
-  @apply p-2 w-[100vw];
-  max-width: 70vw;
+/* Inline code, e.g. the R² equation */
+:not(pre) > code {
+  @apply p-2;
 }
 
-.token.keyword {
+/* Code blocks: a dark panel in every theme. Overrides Prism's light default theme. */
+pre.code-block {
+  @apply rounded-md;
+  max-width: 70vw;
+  padding: 1em;
+  margin: 0.5em 0;
+  overflow: auto;
+  background: #16161c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+pre.code-block code {
+  color: #e5e5e5;
+  text-shadow: none;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+/* Prism adds these token spans after render, so they need :deep() to get scoped styles */
+pre.code-block :deep(.token) {
+  background: none;
+  text-shadow: none;
+}
+
+pre.code-block :deep(.token.keyword) {
   color: #a78bfa;
 }
 
-.token.string {
+pre.code-block :deep(.token.string),
+pre.code-block :deep(.token.template-string) {
   color: #86efac;
 }
 
-.token.function {
+pre.code-block :deep(.token.function) {
   color: #60a5fa;
 }
 
-.token.comment {
-  color: #737373;
+pre.code-block :deep(.token.comment) {
+  color: #8b8b93;
+  font-style: italic;
 }
 
-.token.number {
+pre.code-block :deep(.token.number),
+pre.code-block :deep(.token.boolean) {
   color: #fbbf24;
+}
+
+pre.code-block :deep(.token.constant),
+pre.code-block :deep(.token.class-name),
+pre.code-block :deep(.token.builtin) {
+  color: #f9a8d4;
+}
+
+pre.code-block :deep(.token.property),
+pre.code-block :deep(.token.variable) {
+  color: #e5e5e5;
+}
+
+pre.code-block :deep(.token.punctuation),
+pre.code-block :deep(.token.operator) {
+  color: #a3a3a3;
 }
 
 @media (max-width: 500px) {
@@ -544,8 +585,13 @@ code {
     max-width: 82vw;
   }
 
-  code {
+  pre.code-block {
     max-width: 82vw;
+    padding: 0.75em;
+  }
+
+  pre.code-block code {
+    font-size: 0.72rem;
   }
 
   img {
