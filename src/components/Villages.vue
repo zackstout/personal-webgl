@@ -4,6 +4,8 @@ import * as THREE from "three";
 // @ts-ignore
 import ThemeBackground from "./ThemeBackground.vue";
 import { accentFor, currentTheme } from "../themes";
+// Seeded, so every visit opens on the same town
+import { makeRandom } from "../random";
 
 import vertexShader from "./shaders/villages/vertex.glsl";
 import simShader from "./shaders/villages/sim.glsl";
@@ -76,19 +78,6 @@ const seed = ref(1);
 function scrollListen(ev: Event) {
   const mainHeight = mainContent.value?.getBoundingClientRect().height ?? 1;
   progress.value = (ev.target as HTMLElement).scrollTop / mainHeight;
-}
-
-// ---- Seeded random (mulberry32), so every visit opens on the same town ----
-
-function makeRandom(s: number) {
-  let a = s * 0x9e3779b9;
-  return () => {
-    a |= 0;
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }
 
 // ---- GPU simulation ----
