@@ -5,6 +5,9 @@ import gsap from "gsap";
 // Not persisted, so every visit starts from the designed scenery.
 export const journeySeed = ref(0);
 
+// False while Home shows its intro, which the seed doesn't change, so the header hides the reroll button there
+export const journeySceneryShown = ref(false);
+
 // What the shader reads: tweened toward journeySeed so the terrain morphs instead of cutting
 export const animatedSeed = { value: 0 };
 

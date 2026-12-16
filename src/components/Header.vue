@@ -2,7 +2,7 @@
 import { eventBus } from "../eventbus";
 import { computed, onMounted, ref } from "vue";
 import { currentTheme, nextTheme } from "../themes";
-import { rerollJourney } from "../journeySeed";
+import { journeySceneryShown, rerollJourney } from "../journeySeed";
 
 // The same header slot does the background action that fits the view:
 // themed pages cycle themes, Home rerolls its scenery
@@ -19,6 +19,10 @@ const bgButton = computed(() =>
         onClick: nextTheme,
       }
 );
+
+// Reroll only changes the scenery, which starts at the Stars section, so it waits until then.
+// Hidden rather than removed, so the nav doesn't shift when it appears.
+const bgButtonHidden = computed(() => props.bgAction === "reroll" && !journeySceneryShown.value);
 
 // Holy shit, what, it was using the magic word "container" for class name.... what???? omg I don't believe it. such a relief.
 
@@ -89,7 +93,9 @@ onMounted(() => {
       <a href="#/resume" class="cursor-pointer hover:opacity-90" :class="activeClass('resume')">About</a>
       <button
         v-if="bgAction"
-        class="inline-flex items-center gap-1.5 uppercase opacity-60 hover:opacity-90 border border-current rounded-md px-2 py-1"
+        class="inline-flex items-center gap-1.5 uppercase opacity-60 hover:opacity-90 border border-current rounded-md px-2 py-1 transition-[opacity,visibility] duration-500"
+        :class="{ 'invisible !opacity-0': bgButtonHidden }"
+        :aria-hidden="bgButtonHidden"
         :title="bgButton.title"
         :aria-label="bgButton.title"
         @click="bgButton.onClick"

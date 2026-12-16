@@ -5,6 +5,7 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import Background from "./Background.vue";
 import gsap from "gsap";
 import { storySections } from "../story";
+import { journeySceneryShown } from "../journeySeed";
 import { email, emailHref, linkedInUrl } from "../contact";
 import { findPost } from "../posts";
 import { isProjectShown } from "../projects";
@@ -84,6 +85,7 @@ function updateActiveSection() {
     if (el && el.getBoundingClientRect().top <= threshold) current = id;
   }
   activeSection.value = current;
+  journeySceneryShown.value = current !== sections[0].id;
 }
 
 function clickIcon(id: string) {
@@ -130,6 +132,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.removeEventListener("keydown", onKeydown);
   resetFirework();
+  journeySceneryShown.value = false;
 });
 </script>
 
