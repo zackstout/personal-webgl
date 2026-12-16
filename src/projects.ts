@@ -20,6 +20,9 @@ export type ProjectMedia = {
   // Planned but not captured yet: shown as a labeled placeholder in dev and left out of production builds.
   // Delete the flag once the file is in place.
   pending?: boolean;
+  // Resizes the shot inside its tile, so a subject can match its neighbours' size: scale (above 1 crops the edges),
+  // shift as [x, y] in % of the tile, and fill, the color for the bare edges a scale below 1 leaves
+  fit?: { scale: number; shift?: [number, number]; fill?: string };
 };
 
 export const isVideo = (m: ProjectMedia) => /\.(mp4|webm)$/i.test(m.src);
@@ -146,36 +149,42 @@ export const projects: Project[] = [
       "Short animated intros that open each signage template: the template's icon animates inside a rounded frame before the live content appears, whether stock prices, flight times, traffic, weather maps, Power BI dashboards or TikTok feeds.",
     tech: [],
     links: [],
+    // Each fit scales its icon frame to the Power BI one: 217px across in the 960px shots
     media: mediaIn("screenfeed-intros", [
       {
         file: "financial-graphics.webm",
+        fit: { scale: 0.914, shift: [0.67, -0.67], fill: "#fff" },
         poster: "financial-graphics.jpg",
-        alt: "A candlestick chart icon animates in, then gives way to a stock card with a six-month price chart",
+        alt: "A candlestick chart icon animating inside a rounded frame on white",
       },
       {
         file: "flight-status-board.webm",
+        fit: { scale: 0.87, fill: "rgb(46 112 137)" },
         poster: "flight-status-board.jpg",
         alt: "A white airplane icon animates inside a rounded frame on a teal background, introducing a flight status board",
       },
       {
         file: "power-bi.webm",
         poster: "power-bi.jpg",
-        alt: "A blue Power BI icon animates inside a rounded frame on white",
+        alt: "A rounded frame on white that cycles through blue chart icons: bars, a line, a pie",
       },
       {
         file: "tiktok.webm",
+        fit: { scale: 0.819, fill: "rgb(46 112 137)" },
         poster: "tiktok.jpg",
-        alt: "The TikTok note logo animates into a rounded white frame on a teal background",
-      },
-      {
-        file: "traffic-maps.webm",
-        poster: "traffic-maps.jpg",
-        alt: "A traffic cone icon animates in, then gives way to a live traffic map of Beverly Hills",
+        alt: "A phone outline that shrinks into a rounded frame and trades places with the TikTok note logo, on a teal background",
       },
       {
         file: "weather-maps.webm",
+        fit: { scale: 1.222 },
         poster: "weather-maps.jpg",
         alt: "A sun and cloud icon animates into a rounded frame, introducing a weather map",
+      },
+      {
+        file: "traffic-maps.webm",
+        fit: { scale: 1.2 },
+        poster: "traffic-maps.jpg",
+        alt: "A traffic cone icon building up inside a rounded frame on a teal background",
       },
     ]),
   },
@@ -187,15 +196,10 @@ export const projects: Project[] = [
     context: "Screenfeed · TODO: years",
     title: "Cinematic Weather",
     summary:
-      "A full-screen weather display for digital signage, where the sky behind the forecast matches the conditions: drifting clouds at sunset, falling snow at dusk, lightning and rain at night. Over it sit the city, the current temperature, a written outlook, and the next five hours. TODO: who used it, the parts I owned, and the hardest problem I solved.",
+      "A full-screen weather display for digital signage, where the sky behind the forecast matches the conditions: falling snow through pink clouds at dusk, lightning and rain at night. Over it sit the city, the current temperature, a written outlook, and the next five hours. TODO: who used it, the parts I owned, and the hardest problem I solved.",
     tech: [],
     links: [],
     media: mediaIn("cinematic-weather", [
-      {
-        file: "sunset.webm",
-        poster: "sunset.jpg",
-        alt: "Minneapolis at 73° under pink sunset clouds drifting across a blue sky, with an hourly forecast of sun below",
-      },
       {
         file: "dusk-snow.webm",
         poster: "dusk-snow.jpg",

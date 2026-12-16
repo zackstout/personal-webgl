@@ -12,6 +12,12 @@ const dev = import.meta.env.DEV;
 // Visitors who ask for reduced motion get the poster and a play button instead of autoplay
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// A fit resizes the shot inside the tile. A video showing its controls (reduced motion) is left unfitted, so none get cropped.
+const fit = props.media.fit && !(reduceMotion && isVideo(props.media)) ? props.media.fit : undefined;
+const fitStyle = fit && {
+  transform: `translate(${fit.shift?.[0] ?? 0}%, ${fit.shift?.[1] ?? 0}%) scale(${fit.scale})`,
+};
+
 // Only play while on screen, so several loops don't run behind the shader at once
 let observer: IntersectionObserver | null = null;
 
@@ -37,7 +43,7 @@ onBeforeUnmount(() => observer?.disconnect());
   <div
     v-if="dev || !failed"
     class="frame"
-    :style="{ aspectRatio: props.aspect ?? '1 / 1' }"
+    :style="{ aspectRatio: props.aspect ?? '1 / 1', background: fit?.fill }"
   >
     <!-- Dev only: the slot's shot description, so the page doubles as a shot list -->
     <div v-if="props.media.pending || failed" class="placeholder">
@@ -54,6 +60,7 @@ onBeforeUnmount(() => observer?.disconnect());
       :poster="props.media.poster"
       :aria-label="props.media.alt"
       :controls="reduceMotion"
+      :style="fitStyle"
       muted
       loop
       playsinline
@@ -66,6 +73,7 @@ onBeforeUnmount(() => observer?.disconnect());
       :alt="props.media.alt"
       loading="lazy"
       decoding="async"
+      :style="fitStyle"
       @error="failed = true"
     />
   </div>
