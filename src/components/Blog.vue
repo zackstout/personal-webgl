@@ -205,14 +205,15 @@ const drawTangentGraph = (canvasEl: HTMLCanvasElement) => {
 }
 
 onMounted(async () => {
-  const existingSvg = document.getElementById("moon-svg");
-  if (existingSvg) return;
-  const svg = makeMoonPhases();
-  svg.id = "moon-svg";
-  // console.log("svg", svg);
-  svg.style.width = (CELL_SIZE * 8).toString();
-  svg.style.height = (CELL_SIZE * 14).toString();
-  document.getElementById("moon-blog")?.appendChild(svg);
+  // Only skip adding the moon svg if it's already there (e.g. after HMR) -- still draw the graph below
+  if (!document.getElementById("moon-svg")) {
+    const svg = makeMoonPhases();
+    svg.id = "moon-svg";
+    // console.log("svg", svg);
+    svg.style.width = (CELL_SIZE * 8).toString();
+    svg.style.height = (CELL_SIZE * 14).toString();
+    document.getElementById("moon-blog")?.appendChild(svg);
+  }
 
   await nextTick()
 
