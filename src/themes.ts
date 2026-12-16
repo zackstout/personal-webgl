@@ -37,11 +37,20 @@ export type ThemedPage = "about" | "writing" | "projects";
 
 // The colors the crosses pulse to on each page: center where they turn furthest, edge on both sides.
 // Each pair is one of the Sunset sky's gradients. Themes that don't use them ignore them.
-export const pageAccents: Record<ThemedPage, { center: THREE.Color; edge: THREE.Color }> = {
+type Accent = { center: THREE.Color; edge: THREE.Color };
+
+export const pageAccents: Record<ThemedPage, Accent & { light?: Partial<Accent> }> = {
   about: { edge: sky.babyblue, center: sky.purpleblue },
   writing: { edge: sky.purpleblue, center: sky.pink },
-  projects: { edge: sky.maize, center: sky.pink },
+  // Maize is too pale on a near-white background, so light themes get a deeper gold
+  projects: { edge: sky.maize, center: sky.pink, light: { edge: new THREE.Color(0.85, 0.66, 0.1) } },
 };
+
+// A page's accent colors in the current theme
+export function accentFor(page: ThemedPage, mode: Theme["mode"]): Accent {
+  const { light, ...accent } = pageAccents[page];
+  return mode === "light" ? { ...accent, ...light } : accent;
+}
 
 export const themes: Theme[] = [
   {
