@@ -151,6 +151,11 @@ const partTwo = machines.reduce((sum, { a, b, prize }) => sum + tokens(a, b, far
 
     <CodeBlock :code="solutionCode" />
 
+    <p>
+      That's a tidied-up version. My original solution, as I wrote it on the day, is
+      <a href="https://github.com/zackstout/advent-of-code-2024/blob/master/13/solution.js">on GitHub</a>.
+    </p>
+
     <p>But something still feels mysterious. Where does Cramer's rule come from? Why does it work?</p>
 
     <p>The answer is deeply beautiful, and connects back to our parallelograms.</p>
