@@ -37,6 +37,11 @@ const rules: Rule[] = [
     id: "daynight", name: "Day & Night", birth: [3, 6, 7, 8], survive: [3, 4, 6, 7, 8], blurb: "B3678/S34678",
     seeding: { count: 7, radius: [18, 34], density: [0.48, 0.55] },
   },
+  {
+    // Forms island-like blobs in an archipelago:
+    id: "anneal", name: "Islands", birth: [4, 6, 7, 8], survive: [3, 5, 6, 7, 8], blurb: "B4678/S35678",
+    seeding: { count: 30, radius: [5, 20], density: [0.3, 0.55] },
+  },
 ];
 
 const mask = (counts: number[]) => counts.reduce((m, n) => m | (1 << n), 0);
@@ -60,7 +65,9 @@ const progress = ref(0);
 const mainContent = ref<HTMLElement | null>(null);
 const mapEl = ref<HTMLDivElement | null>(null);
 
-const ruleIndex = ref(0);
+// The rule a visit opens on
+const DEFAULT_RULE = "anneal";
+const ruleIndex = ref(Math.max(0, rules.findIndex((r) => r.id === DEFAULT_RULE)));
 const rule = computed(() => rules[ruleIndex.value]);
 const playing = ref(!reducedMotion);
 const generation = ref(0);
