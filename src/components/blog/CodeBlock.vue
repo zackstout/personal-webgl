@@ -5,6 +5,9 @@ import Prism from "prismjs";
 // Prism's language files register themselves on a global Prism
 (globalThis as any).Prism = Prism;
 // prismjs already includes JavaScript; import more languages from prismjs/components/ as posts need them
+// GLSL builds on C
+import "prismjs/components/prism-c";
+import "prismjs/components/prism-glsl";
 // Base theme (font, uncolored tokens); the colors below override it
 import "prismjs/themes/prism.css";
 
