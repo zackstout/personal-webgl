@@ -50,7 +50,7 @@ const screenfeedBullets = [
 
 <template>
   <div class="w-full h-full relative">
-    <ThemeBackground :progress="progress" />
+    <ThemeBackground :progress="progress" page="about" />
 
     <div ref="mainContent"
       class="w-full h-full flex flex-col justify-start items-start top-padding pb-24 overflow-scroll absolute inset-0 z-[5] main fade-under-header"

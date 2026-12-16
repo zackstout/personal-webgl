@@ -2,10 +2,12 @@
 import { StyleValue, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import * as THREE from "three";
 import { clearThree } from "../utils";
-import { currentTheme } from "../themes";
+import { ThemedPage, currentTheme, pageAccents } from "../themes";
 
 const props = defineProps<{
   progress: number;
+  // Picks this page's accent colors
+  page: ThemedPage;
 }>();
 
 const bg = ref<HTMLDivElement | null>(null);
@@ -27,6 +29,8 @@ const uniforms = {
   uAspect: new THREE.Uniform(aspectRatio()),
   uProgress: new THREE.Uniform(props.progress),
   uIsMobile: new THREE.Uniform(isMobile() ? 1 : 0),
+  uAccent: new THREE.Uniform(pageAccents[props.page].center),
+  uAccentEdge: new THREE.Uniform(pageAccents[props.page].edge),
 };
 
 function createGeometry() {
@@ -39,7 +43,7 @@ function createMaterial() {
   const material = new THREE.ShaderMaterial({
     vertexShader: currentTheme.value.vertexShader,
     fragmentShader: currentTheme.value.fragmentShader,
-    uniforms,
+    uniforms: { ...uniforms, ...currentTheme.value.uniforms },
     transparent: true,
   });
   // This seems to look better in most cases:

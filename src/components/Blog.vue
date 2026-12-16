@@ -225,7 +225,7 @@ onMounted(async () => {
 
 <template>
   <div class="h-full w-full relative">
-    <ThemeBackground :progress="progress" />
+    <ThemeBackground :progress="progress" page="writing" />
     <div
       class="w-full h-full flex flex-col justify-start items-start overflow-scroll absolute inset-0 z-[5] main pb-40 top-padding fade-under-header"
       ref="mainContent" @scroll="scrollListen">

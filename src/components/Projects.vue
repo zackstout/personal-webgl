@@ -20,7 +20,7 @@ const isExternal = (href: string) => !href.startsWith("#");
 
 <template>
   <div class="w-full h-full relative">
-    <ThemeBackground :progress="progress" />
+    <ThemeBackground :progress="progress" page="projects" />
     <div
       class="top-padding w-full h-full flex justify-start items-start pb-24 flex-col space-y-2 overflow-scroll absolute inset-0 z-[5] main fade-under-header"
       ref="mainContent" @scroll="scrollListen">

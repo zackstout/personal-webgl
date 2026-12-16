@@ -1,13 +1,12 @@
 import { computed, ref, watch } from "vue";
+import * as THREE from "three";
 
 import sunsetVertex from "./components/shaders/theme_01_sunset/vertex.glsl";
 import sunsetFragment from "./components/shaders/theme_01_sunset/fragment.glsl";
 import darkCleanVertex from "./components/shaders/theme_02_dark_clean/vertex.glsl";
 import darkCleanFragment from "./components/shaders/theme_02_dark_clean/fragment.glsl";
-import lightCrossesVertex from "./components/shaders/theme_03_light_crosses/vertex.glsl";
-import lightCrossesFragment from "./components/shaders/theme_03_light_crosses/fragment.glsl";
-import darkCrossesVertex from "./components/shaders/theme_04_dark_crosses/vertex.glsl";
-import darkCrossesFragment from "./components/shaders/theme_04_dark_crosses/fragment.glsl";
+import crossesVertex from "./components/shaders/theme_03_crosses/vertex.glsl";
+import crossesFragment from "./components/shaders/theme_03_crosses/fragment.glsl";
 
 export type Theme = {
   id: string;
@@ -18,6 +17,28 @@ export type Theme = {
   mode: "light" | "dark";
   // Re-render every frame (and drive uTime). Otherwise we only render when progress/size/theme changes.
   animated?: boolean;
+  // Extra uniforms for this theme only, such as colors, so one shader can serve several themes
+  uniforms?: Record<string, THREE.IUniform>;
+};
+
+const color = (r: number, g: number, b: number) => new THREE.Uniform(new THREE.Color(r, g, b));
+
+// The Sunset theme's sky colors (theme_01_sunset/fragment.glsl)
+const sky = {
+  pink: new THREE.Color(1, 0.55, 0.64),
+  maize: new THREE.Color(1, 0.95, 0.4),
+  babyblue: new THREE.Color(0.5, 0.8, 0.96),
+  purpleblue: new THREE.Color(0.4, 0.4, 0.8),
+};
+
+export type ThemedPage = "about" | "writing" | "projects";
+
+// The colors the crosses pulse to on each page: center where they turn furthest, edge on both sides.
+// Each pair is one of the Sunset sky's gradients. Themes that don't use them ignore them.
+export const pageAccents: Record<ThemedPage, { center: THREE.Color; edge: THREE.Color }> = {
+  about: { edge: sky.babyblue, center: sky.purpleblue },
+  writing: { edge: sky.purpleblue, center: sky.pink },
+  projects: { edge: sky.maize, center: sky.pink },
 };
 
 export const themes: Theme[] = [
@@ -38,16 +59,18 @@ export const themes: Theme[] = [
   {
     id: "light_crosses",
     name: "Light Crosses",
-    vertexShader: lightCrossesVertex,
-    fragmentShader: lightCrossesFragment,
+    vertexShader: crossesVertex,
+    fragmentShader: crossesFragment,
     mode: "light",
+    uniforms: { uBg: color(0.92, 0.92, 0.92), uFg: color(0.7, 0.7, 0.7) },
   },
   {
     id: "dark_crosses",
     name: "Dark Crosses",
-    vertexShader: darkCrossesVertex,
-    fragmentShader: darkCrossesFragment,
+    vertexShader: crossesVertex,
+    fragmentShader: crossesFragment,
     mode: "dark",
+    uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.3, 0.3, 0.3) },
   },
 ];
 
