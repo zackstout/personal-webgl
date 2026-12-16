@@ -398,7 +398,8 @@ onMounted(() => {
 }
 
 .p-link {
-  @apply text-blue-900 underline;
+  @apply underline;
+  color: var(--link-color);
 }
 
 .content-container {

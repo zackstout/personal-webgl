@@ -49,14 +49,15 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="fixed top-0 left-0 w-full h-[15vh] flex justify-between items-center z-[1000] header">
+  <div class="fixed top-0 left-0 w-full h-[15vh] flex justify-between items-center gap-4 z-[1000] header">
     <!-- Logo thing: -->
     <div @click="scrollTop" v-if="isJourney"
-      class="flex justify-center items-center cursor-pointer opacity-80 hover:opacity-90">
+      class="flex justify-center items-center shrink-0 whitespace-nowrap cursor-pointer opacity-80 hover:opacity-90">
       ZACK STOUT
     </div>
 
-    <a href="#start" v-else class="flex justify-center items-center cursor-pointer opacity-80 hover:opacity-90">ZACK
+    <a href="#start" v-else
+      class="flex justify-center items-center shrink-0 whitespace-nowrap cursor-pointer opacity-80 hover:opacity-90">ZACK
       STOUT</a>
 
 
@@ -97,13 +98,14 @@ onMounted(() => {
   @apply px-16 text-[0.8rem];
 }
 
+/* Tighter spacing and type on phones, so the name and every nav item fit on one line */
 @media (max-width: 500px) {
   .nav {
-    @apply space-x-4;
+    @apply space-x-3;
   }
 
   .header {
-    @apply px-8;
+    @apply px-5 text-[0.72rem];
   }
 }
 </style>
