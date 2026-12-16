@@ -227,7 +227,7 @@ onMounted(async () => {
   <div class="h-full w-full relative">
     <ThemeBackground :progress="progress" :mobile-size="1.8" />
     <div
-      class="w-full h-full flex flex-col justify-start items-start overflow-scroll absolute inset-0 z-[5] main pb-40 top-padding"
+      class="w-full h-full flex flex-col justify-start items-start overflow-scroll absolute inset-0 z-[5] main pb-40 top-padding fade-under-header"
       ref="mainContent" @scroll="scrollListen">
       <div class="text-4xl uppercase font-bold mb-8">writing</div>
 

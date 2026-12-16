@@ -20,3 +20,12 @@ html, body, #app {
   --text-main: rgb(40, 40, 40);
   --link-color: rgb(29, 78, 216);
 }
+
+/* Fade page content out as it scrolls up under the fixed header.
+   Fully hidden just below the nav text, fully visible by where page content starts (pt-32). */
+.fade-under-header {
+  --fade-start: calc(7.5vh + 1rem);
+  --fade-end: max(8rem, calc(7.5vh + 3rem));
+  -webkit-mask-image: linear-gradient(to bottom, transparent var(--fade-start), black var(--fade-end));
+  mask-image: linear-gradient(to bottom, transparent var(--fade-start), black var(--fade-end));
+}

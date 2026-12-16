@@ -18,7 +18,7 @@ function scrollListen(ev: Event) {
   <div class="w-full h-full relative">
     <ThemeBackground :progress="progress" />
     <div
-      class="top-padding w-full h-full flex justify-start items-start pb-24 flex-col space-y-2 overflow-scroll absolute inset-0 z-[5] main"
+      class="top-padding w-full h-full flex justify-start items-start pb-24 flex-col space-y-2 overflow-scroll absolute inset-0 z-[5] main fade-under-header"
       ref="mainContent" @scroll="scrollListen">
       <div class="text-4xl uppercase font-bold mb-6">Projects</div>
 

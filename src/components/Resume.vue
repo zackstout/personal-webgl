@@ -25,7 +25,7 @@ const emailHref = `mailto:${email}`;
     <ThemeBackground :progress="progress" />
 
     <div ref="mainContent"
-      class="w-full h-full flex flex-col justify-start items-start top-padding pb-24 overflow-scroll absolute inset-0 z-[5] main"
+      class="w-full h-full flex flex-col justify-start items-start top-padding pb-24 overflow-scroll absolute inset-0 z-[5] main fade-under-header"
       @scroll="scrollListen">
       <div class="text-4xl uppercase font-bold">about</div>
 
@@ -130,13 +130,13 @@ const emailHref = `mailto:${email}`;
                 <div class="italic shrink-0 pl-4">Sep 2010 - Jun 2012</div>
               </div>
 
-              <div class="flex justify-between">
+              <!-- <div class="flex justify-between">
                 <div>
                   <div><b>Undergraduate Work (Math)</b> - University of Minnesota, Minneapolis, MN</div>
                 </div>
 
                 <div class="italic shrink-0 pl-4">Sep 2003 - May 2010</div>
-              </div>
+              </div> -->
             </div>
           </div>
         </div>

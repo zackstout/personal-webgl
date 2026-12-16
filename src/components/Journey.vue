@@ -69,32 +69,33 @@ onMounted(() => {
 <template>
   <Background :progress="progress"> </Background>
 
+  <!-- Left sidebar: one dot per section -->
+  <nav
+    class="fixed left-0 top-0 h-full z-20 sidebar flex items-center justify-center pointer-events-none"
+    aria-label="Sections"
+  >
+    <!-- Only the dots take pointer events, so wheel/touch over the sidebar still scrolls the page -->
+    <div class="relative flex flex-col items-center space-y-3 pointer-events-auto">
+      <div class="absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-px bg-white/25"></div>
+      <button
+        v-for="section in sections"
+        :key="section.id"
+        class="dot-button group"
+        :title="section.label"
+        :aria-label="section.label"
+        :aria-current="section.id === activeSection ? 'true' : undefined"
+        @click="clickIcon(section.id)"
+      >
+        <span class="dot" :class="{ 'dot-active': section.id === activeSection }"></span>
+      </button>
+    </div>
+  </nav>
+
   <div
-    class="w-full overflow-scroll absolute inset-0 z-10"
+    class="w-full overflow-scroll absolute inset-0 z-10 fade-under-header"
     ref="scrollWrapper"
     @scroll="scrollListen"
   >
-    <!-- Left sidebar: one dot per section -->
-    <nav
-      class="fixed left-0 top-0 h-full sidebar flex items-center justify-center"
-      aria-label="Sections"
-    >
-      <div class="relative flex flex-col items-center space-y-3">
-        <div class="absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-px bg-white/25"></div>
-        <button
-          v-for="section in sections"
-          :key="section.id"
-          class="dot-button group"
-          :title="section.label"
-          :aria-label="section.label"
-          :aria-current="section.id === activeSection ? 'true' : undefined"
-          @click="clickIcon(section.id)"
-        >
-          <span class="dot" :class="{ 'dot-active': section.id === activeSection }"></span>
-        </button>
-      </div>
-    </nav>
-
     <!-- Main content: -->
     <div
       class="flex relative items-start justify-start flex-col w-1/2 content-container pb-[50vh]"
