@@ -9,6 +9,14 @@ import crossesVertex from "./components/shaders/theme_03_crosses/vertex.glsl";
 import crossesFragment from "./components/shaders/theme_03_crosses/fragment.glsl";
 import topographyVertex from "./components/shaders/theme_04_topography/vertex.glsl";
 import topographyFragment from "./components/shaders/theme_04_topography/fragment.glsl";
+import truchetVertex from "./components/shaders/theme_05_truchet/vertex.glsl";
+import truchetFragment from "./components/shaders/theme_05_truchet/fragment.glsl";
+import moireVertex from "./components/shaders/theme_06_moire/vertex.glsl";
+import moireFragment from "./components/shaders/theme_06_moire/fragment.glsl";
+import starfieldVertex from "./components/shaders/theme_07_starfield/vertex.glsl";
+import starfieldFragment from "./components/shaders/theme_07_starfield/fragment.glsl";
+import duskVertex from "./components/shaders/theme_08_dusk/vertex.glsl";
+import duskFragment from "./components/shaders/theme_08_dusk/fragment.glsl";
 
 export type Theme = {
   id: string;
@@ -115,6 +123,61 @@ const darkTopography = defineTheme({
   uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.24, 0.24, 0.24) },
 });
 
+const lightTruchet = defineTheme({
+  id: "light_truchet",
+  name: "Light Truchet",
+  vertexShader: truchetVertex,
+  fragmentShader: truchetFragment,
+  mode: "light",
+  uniforms: { uBg: color(0.92, 0.92, 0.91), uFg: color(0.7, 0.7, 0.69) },
+});
+
+const darkTruchet = defineTheme({
+  id: "dark_truchet",
+  name: "Dark Truchet",
+  vertexShader: truchetVertex,
+  fragmentShader: truchetFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.2, 0.2, 0.2) },
+});
+
+const lightMoire = defineTheme({
+  id: "light_moire",
+  name: "Light Moiré",
+  vertexShader: moireVertex,
+  fragmentShader: moireFragment,
+  mode: "light",
+  uniforms: { uBg: color(0.92, 0.92, 0.91), uFg: color(0.76, 0.76, 0.75) },
+});
+
+const darkMoire = defineTheme({
+  id: "dark_moire",
+  name: "Dark Moiré",
+  vertexShader: moireVertex,
+  fragmentShader: moireFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.13, 0.13, 0.13) },
+});
+
+const starfield = defineTheme({
+  id: "starfield",
+  name: "Starfield",
+  vertexShader: starfieldVertex,
+  fragmentShader: starfieldFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.012, 0.014, 0.022), uFg: color(0.75, 0.76, 0.8) },
+});
+
+// Sunset, muted and darkened so light text reads well over every sky (a candidate to replace Sunset)
+const dusk = defineTheme({
+  id: "dusk",
+  name: "Dusk",
+  vertexShader: duskVertex,
+  fragmentShader: duskFragment,
+  mode: "dark",
+  uniforms: { uBrightness: new THREE.Uniform(0.2), uSaturation: new THREE.Uniform(0.7) },
+});
+
 // ---- Which themes ship ----
 // The themes visitors can cycle through, in order. Comment one out to keep it off the live site.
 // The dev server always shows every theme, with the left-out ones after these, marked "(dev)".
@@ -125,6 +188,12 @@ const productionThemes: Theme[] = [
   darkCrosses,
   lightTopography,
   darkTopography,
+  // lightTruchet,
+  // darkTruchet,
+  // lightMoire,
+  // darkMoire,
+  // starfield,
+  // dusk,
 ];
 
 const devOnlyThemes = allThemes
