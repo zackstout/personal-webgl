@@ -4,6 +4,7 @@ import { onMounted, ref } from "vue";
 // @ts-ignore
 import Background from "./Background.vue";
 import gsap from "gsap";
+import { storySections } from "../story";
 
 // TODO: "make "scroll on to ..." a button to go next"
 
@@ -29,24 +30,16 @@ const myName = "Zack Stout".toUpperCase().split("");
 
 const isMobile = window.innerWidth < 500;
 
-const sections = [
-  { id: "start", label: "Start" },
-  { id: "stars", label: "Stars" },
-  { id: "mountains", label: "Mountains" },
-  { id: "forests", label: "Forests" },
-  { id: "villages", label: "Villages" },
-  { id: "tidepools", label: "Tide pools" },
-  { id: "depths", label: "Depths" },
-];
+const sections = storySections;
 
-const activeSection = ref(sections[0].id);
+const activeSection = ref<string>(sections[0].id);
 
 // Active section is the last one whose top has passed the middle of the viewport
 function updateActiveSection() {
   const wrapper = scrollWrapper.value as HTMLElement | null;
   if (!wrapper) return;
   const threshold = wrapper.getBoundingClientRect().top + wrapper.clientHeight / 2;
-  let current = sections[0].id;
+  let current: string = sections[0].id;
   for (const { id } of sections) {
     const el = document.getElementById(id);
     if (el && el.getBoundingClientRect().top <= threshold) current = id;

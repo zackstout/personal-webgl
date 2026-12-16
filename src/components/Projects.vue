@@ -3,6 +3,7 @@ import { eventBus } from "../eventbus";
 import { onMounted, ref } from "vue";
 // @ts-ignore
 import ThemeBackground from "./ThemeBackground.vue";
+import { contextLabel, projectGroups as groups } from "../projects";
 
 const progress = ref(0);
 const mainContent = ref(null);
@@ -12,6 +13,8 @@ function scrollListen(ev: Event) {
   const mainHeight = mainContent.value?.getBoundingClientRect().height;
   progress.value = (ev.target as any)?.scrollTop / mainHeight;
 }
+
+const isExternal = (href: string) => !href.startsWith("#");
 </script>
 
 <template>
@@ -22,38 +25,45 @@ function scrollListen(ev: Event) {
       ref="mainContent" @scroll="scrollListen">
       <div class="text-4xl uppercase font-bold mb-6">Projects</div>
 
-      <hr class="w-full" />
-      <br />
-
-      <div class="p-2">
-      <p>
-        I plan to update this page soon. But for now, please see my
-        <a href="https://github.com/zackstout">Github</a> to find some of my
-        experiments.
+      <p class="max-w-3xl mb-8">
+        Things I've made, following the sections of the story on the
+        <a href="#start">home page</a>. You can find more experiments on my
+        <a href="https://github.com/zackstout" target="_blank" rel="noopener">GitHub</a>.
       </p>
 
-      <ul>
+      <section v-for="group in groups" :key="group.title" class="w-full max-w-3xl mb-12">
+        <div class="text-lg uppercase font-bold mb-4">{{ group.title }}</div>
 
-        <li>
-          I have been bewitched by
-          <a href="https://github.com/zackstout/three-shaders">WebGL</a> and the world of shaders. It seems to live
-          right at the crossroads of math and art. It's what I used to create
-          the backgrounds for each page on <a href="https://github.com/zackstout/personal-webgl/blob/master/src/components/shaders/journey/fragment.glsl">this site</a>.
-        </li>
+        <div class="flex flex-col space-y-5">
+          <article
+            v-for="project in group.projects"
+            :id="project.id"
+            :key="project.id"
+            class="card"
+          >
+            <div v-if="contextLabel(project)" class="text-xs uppercase tracking-wider opacity-60">
+              {{ contextLabel(project) }}
+            </div>
+            <div class="text-base font-bold">{{ project.title }}</div>
 
-        <li>I am proud of my yearly work on <a href="https://www.github.com/zackstout/advent-of-code-2026">Advent of
-            Code</a>, an annual competitive coding challenge focused on data structures and algorithms. It has been
-          great fun to learn and improve every year.</li>
-      </ul>
-      </div>
+            <p>{{ project.summary }}</p>
 
+            <div class="flex flex-wrap gap-2">
+              <span v-for="t in project.tech" :key="t" class="tag">{{ t }}</span>
+            </div>
 
-      <br />
-      <hr class="w-full" />
-      <!-- <p>
-      I am passionate about crafting beautiful and engaging animations. I love
-      representing and manipulating data.
-    </p> -->
+            <div class="flex flex-wrap gap-x-5 gap-y-1">
+              <a
+                v-for="link in project.links"
+                :key="link.href"
+                :href="link.href"
+                :target="isExternal(link.href) ? '_blank' : undefined"
+                :rel="isExternal(link.href) ? 'noopener' : undefined"
+              >{{ link.label }} →</a>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
   </div>
 </template>
@@ -64,9 +74,15 @@ a {
   color: var(--link-color);
 }
 
-li {
-  list-style-type: circle;
-  @apply pl-2 ml-8 mt-3;
+.card {
+  @apply flex flex-col space-y-3 rounded-lg p-5;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.tag {
+  @apply rounded px-2 py-0.5 text-xs;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
 }
 
 .main {
