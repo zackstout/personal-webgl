@@ -3,11 +3,9 @@
 // Outline (notes/04-villages-cellular-automata-plan.md):
 // 1. What a cellular automaton is, and why it feels alive (emergence, and being shaped by your neighbors).
 // 2. 1D: three cells → 8 neighborhoods → 2⁸ = 256 rules, the rule number as eight switches. Rule 90, 30, 110.
-// 3. 2D: 2⁵¹² rules is too many, so count neighbors instead: Life-like rules, B…/S…. Hand off to #/villages.
-// Still to write:
-// 4. Why some rules build walls, and what makes it read as a town: walls, courtyards, roads. The rules on the
-//    page now: Islands, Maze, Dancers, Caverns, Enclaves.
-// 5. On the GPU: two render targets in alternation, the rule as uniforms.
+// 3. 2D: 2⁵¹² rules is too many, so count neighbors instead: Life-like rules, B…/S….
+// 4. The five rules on the Villages page, why some build walls, and the roles that make it read as a town.
+// 5. On the GPU: one shader pass per generation, two textures taking turns, the rule as two uniforms.
 // 6. The metaphor: good structure comes from local cooperation, not a master plan.
 import NeighborhoodList from "./NeighborhoodList.vue";
 import RuleTable from "./RuleTable.vue";
@@ -25,7 +23,7 @@ import Footnote from "../../components/blog/Footnote.vue";
 
     <p>And they are <i>automata</i> because they evolve according to a small and clear set of rules. But they also fit a more ancient meaning of the word: auto-matic, or self-moving, from the Greek <i>automatos</i> (αὐτόματος), "acting of itself".</p>
 
-    <p>Echoes of this deeper sense resonate in the idea of cellular automata, because they often strike us as displaying <i>emergent behavior</i>. This is a hard term to nail down clearly, but it mainly seems to mean: something surprising and apparently life-like or goal-directed mysteriously arises from a simple set of ingredients. We don't really understand how: it just <i>emerges.</i><Footnote>Compare how we might tend to think about water. Philosophers often say that water is <a href="https://plato.stanford.edu/entries/scientific-reduction/">reducible</a> to H<sub>2</sub>O, and this often amounts to the claim that we have a satisfying explanation of the macro-properties of water (it's not really slippery, it has surface tension, etc.) in terms of its micro-structure. Contrast this with cases where we are tempted to reach for the notion of <a href="https://plato.stanford.edu/entries/properties-emergent/">"emergence"</a>, where the same relation is seen to hold between micro and macro levels, but a satisfying explanation is lacking.</Footnote></p>
+    <p>Echoes of this deeper sense resonate in the idea of cellular automata, because they often strike us as displaying <i>emergent behavior</i>. This is a hard term to nail down clearly, but it mainly seems to mean: something surprising and apparently life-like or goal-directed mysteriously arises from a simple set of ingredients. We don't really understand how: it just <i>emerges.</i><Footnote>Compare how we tend to think about water. Philosophers often say that water is <a href="https://plato.stanford.edu/entries/scientific-reduction/">reducible</a> to H<sub>2</sub>O. Roughly, that's the claim that we can explain water's everyday properties, like its surface tension or the way ice floats, from its micro-structure: how its molecules bond and pull on each other. We reach for <a href="https://plato.stanford.edu/entries/properties-emergent/">"emergence"</a> when the big picture depends on the small parts in just the same way, but no explanation like that is in sight.</Footnote></p>
 
     <p>I also find myself drawn to these creatures because they provide an example of another prevalent phenomenon: we are always at least partly a function of our environment, determined and shaped by what surrounds us: our peers and circumstances.</p>
 
@@ -103,7 +101,37 @@ import Footnote from "../../components/blog/Footnote.vue";
 
     <p>Each of the two rows is nine switches, so this leaves 2<sup>18</sup> = 262,144 rules. That's still plenty of room to explore, but every one of them can be written in a line, and understood.</p>
 
-    <p>Let's start to explore this much wider possibility space. On the <a href="#/villages">Villages page</a>, every cell follows one of these rules, and the rules build islands, mazes and walled towns.</p>
+    <p>Let's start to explore this much wider possibility space.</p>
+
+    <h3>From rules to towns</h3>
+
+    <p>Most of those rules are dull: everything dies, or everything fills in. A few build something. The <a href="#/villages">Villages page</a> has five:</p>
+
+    <ul>
+      <li><b>Islands</b> (B4678/S35678) grows blobs into an archipelago, then slowly erodes their coasts.</li>
+      <li><b>Maze</b> (B3/S12345) spreads corridors until they fill the map.</li>
+      <li><b>Dancers</b> (B368/S245, known as "Morley") quickly falls apart into small shapes that repeat. Sometimes one becomes a "spaceship" that glides off across the map, rebuilding itself as it goes.</li>
+      <li><b>Caverns</b> (B35678/S5678) swells into solid masses that merge into one.</li>
+      <li><b>Enclaves</b> (B45678/S2345) builds compact towns with straight walls, and insides that never settle down.</li>
+    </ul>
+
+    <p>Why do some rules build walls? Look at their switches. If a dead cell needs four or more live neighbors to be born, as in Islands and Enclaves, growth only happens where it's already crowded. Edges fill in and bumps smooth out, rather than reaching outward. Let crowded cells survive too (S…5678), and the inside stays solid.</p>
+
+    <p>The rest is the look. A second pass gives every cell a role, again from its neighbors alone. Live cells on an edge are walls, and live cells inside are roofs. Dead cells closed in on every side are courtyards, and the rest is open ground. New growth flashes the page's accent color. The cells are the same as before, but now they read as a map.</p>
+
+    <h3>On the GPU</h3>
+
+    <p>The board is a texture, one pixel per cell, and each generation is one pass of a <a href="#/blog/shaders">fragment shader</a>. Every cell, all at once, counts its eight neighbors and checks the rule. A cellular automaton already thinks the way a fragment shader does: from the point of view of one cell, which only knows what's around it.</p>
+
+    <p>One catch: a shader can't read from the texture it's writing to. So there are two, and they take turns. Read this generation from one, write the next into the other, then swap. The rule is just two 9-bit numbers, the Born and Survives switches from above, passed in as uniforms. Switching rules changes two numbers, and nothing has to be recompiled.</p>
+
+    <h3>Neighbors</h3>
+
+    <p>Back to where we started: we are always at least partly a function of our environment. For a cell, that's the whole story. Its next state is nothing but its neighbors.</p>
+
+    <p>No cell knows it's building a wall, or a courtyard. Each one follows the same small rule and looks only at the eight cells around it. And yet there's a town. Good structure doesn't need a master plan. It can come from neighbors working together, locally, over and over.</p>
+
+    <p>Go <a href="#/villages">found a settlement</a> and see what the neighbors make of it.</p>
   </div>
 </template>
 
