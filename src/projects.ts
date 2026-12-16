@@ -227,8 +227,7 @@ export const projects: Project[] = [
       {
         file: "converge.mp4",
         poster: "converge.jpg",
-        alt: "A population of plants evolving, their dots climbing the fitness landscape toward the golden angle",
-        pending: true,
+        alt: "A run from start to finish: the best plant's flower head grows from 30 seeds to 300 and settles into sunflower spirals, as the population of 50 plants converges and the charts close in on the golden angle",
       },
     ]),
     year: 2026,
@@ -268,14 +267,12 @@ export const projects: Project[] = [
     mediaAspect: "16 / 10",
     media: mediaIn("bard", [
       {
-        file: "timeline.webp",
-        alt: "A play's speakers laid out scene by scene, showing who talks when",
-        pending: true,
+        file: "hamlet.webp",
+        alt: "Hamlet's page: a list of the plays down the side, and each character's lines charted as ridges across the five acts, so you can see who speaks when",
       },
       {
-        file: "interactions.webp",
-        alt: "A network of characters, linked by how often they speak to each other",
-        pending: true,
+        file: "characters.webp",
+        alt: "Two bar charts for Hamlet: how many lines each character speaks, led by Hamlet, and which pairs of characters talk to each other most, led by Hamlet and Horatio",
       },
     ]),
   },
@@ -287,12 +284,32 @@ export const projects: Project[] = [
       "A tool for visualizing music theory on the guitar neck and finding new chord voicings. Building it taught me most of the music theory I know.",
     tech: ["Vue", "TypeScript"],
     links: [{ label: "Code", href: "https://github.com/zackstout/Music-Theory-Guitar" }],
-    mediaAspect: "16 / 10",
+    // The fretboard is long and thin, so the tile takes the screenshot's own shape
+    mediaAspect: "1600 / 567",
     media: mediaIn("music-theory-guitar", [
       {
-        file: "fretboard.webp",
-        alt: "A guitar neck with the notes of a chord highlighted and an alternate voicing marked",
-        pending: true,
+        file: "chords.webp",
+        alt: "Major 7th chosen from a row of chord types, with A as the root: its notes, A, C#, E and Ab, are lit up in color across the whole guitar neck",
+      },
+    ]),
+  },
+  {
+    id: "learn-flags",
+    section: "tidepools",
+    title: "Flags of the World",
+    summary:
+      "A spaced-practice trainer for the flags of 250 countries and territories. You unlock flags a few at a time, quiz yourself on them to build a score for each one, and work your way across every region of the world.",
+    tech: ["Vue", "TypeScript"],
+    links: [{ label: "Code", href: "https://github.com/zackstout/learn-flags" }],
+    mediaAspect: "16 / 10",
+    media: mediaIn("learn-flags", [
+      {
+        file: "regions.webp",
+        alt: "The top of the page: progress across all 250 flags and each region, then Eastern Asia's flags with each one's capital, languages, bordering countries and score",
+      },
+      {
+        file: "quiz.webp",
+        alt: "A review quiz asking which country Suriname's flag belongs to, with four nearby countries as the choices",
       },
     ]),
   },
