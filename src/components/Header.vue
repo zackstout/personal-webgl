@@ -31,7 +31,8 @@ function scrollTop() {
   eventBus.emit("scrollTop", null);
 }
 
-const otherPages = ["blog", "resume", "projects", "photos"];
+// "/villages" with the slash: the Home page's own section is "#villages"
+const otherPages = ["blog", "resume", "projects", "photos", "/villages"];
 
 const isJourney = ref(
   !otherPages.some((p) => window.location.href.includes(p))

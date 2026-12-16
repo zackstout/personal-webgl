@@ -13,6 +13,8 @@ import Resume from "./components/Resume.vue";
 import Projects from "./components/Projects.vue";
 //@ts-ignore
 import NotFound from "./components/NotFound.vue";
+//@ts-ignore
+import Villages from "./components/Villages.vue";
 import gsap from "gsap";
 import { currentTheme } from "./themes";
 
@@ -40,6 +42,7 @@ const routes: Record<string, any> = {
   "/resume": Resume,
   "/blog": Blog,
   "/projects": Projects,
+  "/villages": Villages,
 };
 const currentPath = ref(window.location.hash);
 
@@ -56,14 +59,18 @@ const currentView = computed(() => {
 
   // console.log("curr path...", currentPath.value);
 
+  // Exact routes first: "#/villages" also contains the "villages" section name
+  const route = routes[currentPath.value.slice(1) || "/"];
+  if (route) return route;
+
   if (journeyParts.some((p) => currentPath.value.includes(p))) {
     return Journey;
   }
-  return routes[currentPath.value.slice(1) || "/"] || NotFound;
+  return NotFound;
 });
 
 // Only these views render the theme background; the rest keep their own dark backgrounds
-const themedViews = [Resume, Blog, Projects];
+const themedViews = [Resume, Blog, Projects, Villages];
 
 // Themed pages get the theme button; Home gets a reroll for its own scenery
 const headerBgAction = computed(() => {
