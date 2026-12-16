@@ -17,6 +17,8 @@ import starfieldVertex from "./components/shaders/theme_07_starfield/vertex.glsl
 import starfieldFragment from "./components/shaders/theme_07_starfield/fragment.glsl";
 import duskVertex from "./components/shaders/theme_08_dusk/vertex.glsl";
 import duskFragment from "./components/shaders/theme_08_dusk/fragment.glsl";
+import asciiVertex from "./components/shaders/theme_09_ascii/vertex.glsl";
+import asciiFragment from "./components/shaders/theme_09_ascii/fragment.glsl";
 
 export type Theme = {
   id: string;
@@ -178,6 +180,25 @@ const dusk = defineTheme({
   uniforms: { uBrightness: new THREE.Uniform(0.2), uSaturation: new THREE.Uniform(0.7) },
 });
 
+// A faint field of 5x7 dot-matrix characters. The glyphs are about the size of the text, so keep fg close to bg.
+const lightAscii = defineTheme({
+  id: "light_ascii",
+  name: "Light ASCII",
+  vertexShader: asciiVertex,
+  fragmentShader: asciiFragment,
+  mode: "light",
+  uniforms: { uBg: color(0.92, 0.92, 0.91), uFg: color(0.82, 0.82, 0.81) },
+});
+
+const darkAscii = defineTheme({
+  id: "dark_ascii",
+  name: "Dark ASCII",
+  vertexShader: asciiVertex,
+  fragmentShader: asciiFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.12, 0.12, 0.12) },
+});
+
 // ---- Which themes ship ----
 // The themes visitors can cycle through, in order. Comment one out to keep it off the live site.
 // The dev server always shows every theme, with the left-out ones after these, marked "(dev)".
@@ -194,6 +215,8 @@ const productionThemes: Theme[] = [
   // darkMoire,
   // starfield,
   // dusk,
+  // lightAscii,
+  // darkAscii,
 ];
 
 const devOnlyThemes = allThemes
