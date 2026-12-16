@@ -117,7 +117,7 @@ onMounted(() => {
           </p>
 
           <p>
-            I'm currently working as a front-end developer in Minneapolis. I
+            I'm a front-end developer in Minneapolis, looking for my next role. I
             love being with my dog, playing music, and exploring the outdoors.
           </p>
 
@@ -271,7 +271,7 @@ onMounted(() => {
         </p> -->
         <p>
           🏛️ No one accomplishes anything alone. I am so grateful for my
-          girlfriend Malika, our dog Apollo, our friends and family.
+          fiancé Malika, our dog Apollo, our friends and family.
         </p>
 
         <p v-if="!isMobile">

@@ -14,6 +14,10 @@ function scrollListen(ev: Event) {
 }
 
 const isMobile = window.innerWidth < 500;
+
+// Assembled at runtime so the address doesn't appear as one string for scrapers
+const email = ["zackstout", "gmail.com"].join("@");
+const emailHref = `mailto:${email}`;
 </script>
 
 <template>
@@ -143,13 +147,12 @@ const isMobile = window.innerWidth < 500;
         <div class="p-2 space-y-4">
 
           <p>
-            Please feel free to contact me. I am open to freelance opportunities
-            in the realm of creative web development.
+            I'm looking for my next full-time role in front-end or creative web
+            development, and I'm also open to freelance projects. I'd love to hear from you.
           </p>
 
           <p>
-            My email address is my first name followed by my last name at gmail
-            dot com.
+            You can email me at <a :href="emailHref">{{ email }}</a>.
           </p>
 
           <p>
