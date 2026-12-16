@@ -6,6 +6,15 @@ export type ProjectLink = {
   href: string;
 };
 
+export type ProjectMedia = {
+  // Path under public/, without a leading slash (the site is built with base: "")
+  src: string;
+  // Still frame shown before playback and for visitors who prefer reduced motion
+  poster?: string;
+  // Describes the animation for screen readers
+  alt: string;
+};
+
 export type Project = {
   // Also used as the card's element id
   id: string;
@@ -21,6 +30,12 @@ export type Project = {
   section?: StorySectionId;
   // Optional screenshot; cards work without one
   image?: string;
+  // Short looping videos (MP4/WebM), shown as a grid in the card
+  media?: ProjectMedia[];
+  // Shape of every media tile, as a CSS aspect-ratio; defaults to "1 / 1". Wide tiles get two columns instead of three.
+  mediaAspect?: string;
+  // Only shown in development, for cards that aren't ready to publish
+  draft?: boolean;
   // Orders projects outside the story, newest first
   year?: number;
 };
@@ -55,6 +70,41 @@ export const projects: Project[] = [
       "A Canva-style editor for building digital signage: drag configurable widgets onto a canvas, then connect their text and values to live data from Google Sheets or uploaded CSVs. I designed and built the data connections and their UX, and solved the tricky cases of nested, recursive widgets. The code is proprietary, so there's no repo to share.",
     tech: ["Vue", "Pinia", "Recursive data structures", "UX design"],
     links: [{ label: "More on my About page", href: "#/resume" }],
+  },
+  {
+    id: "screenfeed-intros",
+    kind: "professional",
+    // Draft until the videos are in public/media/screenfeed-intros/
+    draft: true,
+    context: "Screenfeed",
+    title: "Intro Icon Animations",
+    summary:
+      "TODO: a sentence or two on what these are, where they played, and how they were made.",
+    tech: [],
+    links: [],
+    media: [1, 2, 3, 4, 5, 6].map((n) => ({
+      src: `media/screenfeed-intros/intro-${n}.mp4`,
+      poster: `media/screenfeed-intros/intro-${n}.jpg`,
+      alt: `TODO: describe animation ${n}`,
+    })),
+  },
+  {
+    id: "cinematic-weather",
+    kind: "professional",
+    // Draft until the summary and media are in public/media/cinematic-weather/
+    draft: true,
+    context: "Screenfeed · TODO: years",
+    title: "Cinematic Weather",
+    summary:
+      "TODO: what the product is, who used it, and what I built: the parts I owned and the hardest problem I solved.",
+    tech: [],
+    links: [],
+    mediaAspect: "16 / 9",
+    media: [1, 2].map((n) => ({
+      src: `media/cinematic-weather/clip-${n}.mp4`,
+      poster: `media/cinematic-weather/clip-${n}.jpg`,
+      alt: `TODO: describe clip ${n}`,
+    })),
   },
   {
     id: "bard",
@@ -99,10 +149,13 @@ export const projects: Project[] = [
   },
 ];
 
+// Drafts show up in `npm run dev` but never in a production build
+const visible = projects.filter((p) => !p.draft || import.meta.env.DEV);
+
 const sectionOrder = storySections.map((s) => s.id);
 
-const professional = projects.filter((p) => p.kind === "professional");
-const personal = projects.filter((p) => p.kind !== "professional");
+const professional = visible.filter((p) => p.kind === "professional");
+const personal = visible.filter((p) => p.kind !== "professional");
 
 export type ProjectGroup = { title: string; projects: Project[] };
 

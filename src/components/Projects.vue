@@ -3,6 +3,7 @@ import { eventBus } from "../eventbus";
 import { onMounted, ref } from "vue";
 // @ts-ignore
 import ThemeBackground from "./ThemeBackground.vue";
+import LoopingVideo from "./LoopingVideo.vue";
 import { contextLabel, projectGroups as groups } from "../projects";
 
 const progress = ref(0);
@@ -31,8 +32,9 @@ const isExternal = (href: string) => !href.startsWith("#");
         <a href="https://github.com/zackstout" target="_blank" rel="noopener">GitHub</a>.
       </p>
 
-      <section v-for="group in groups" :key="group.title" class="w-full max-w-3xl mb-12">
-        <div class="text-lg uppercase font-bold mb-4">{{ group.title }}</div>
+      <section v-for="(group, i) in groups" :key="group.title" class="w-full max-w-3xl mb-12">
+        <hr class="divider" :class="{ 'mt-8': i > 0 }" />
+        <div class="text-lg uppercase font-bold mt-10 mb-4">{{ group.title }}</div>
 
         <div class="flex flex-col space-y-5">
           <article
@@ -48,11 +50,24 @@ const isExternal = (href: string) => !href.startsWith("#");
 
             <p>{{ project.summary }}</p>
 
-            <div class="flex flex-wrap gap-2">
+            <div
+              v-if="project.media?.length"
+              class="media-grid"
+              :class="{ wide: (project.mediaAspect ?? '1 / 1') !== '1 / 1' }"
+            >
+              <LoopingVideo
+                v-for="m in project.media"
+                :key="m.src"
+                :media="m"
+                :aspect="project.mediaAspect"
+              />
+            </div>
+
+            <div v-if="project.tech.length" class="flex flex-wrap gap-2">
               <span v-for="t in project.tech" :key="t" class="tag">{{ t }}</span>
             </div>
 
-            <div class="flex flex-wrap gap-x-5 gap-y-1">
+            <div v-if="project.links.length" class="flex flex-wrap gap-x-5 gap-y-1">
               <a
                 v-for="link in project.links"
                 :key="link.href"
@@ -78,6 +93,29 @@ a {
   @apply flex flex-col space-y-3 rounded-lg p-5;
   border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
   background: color-mix(in srgb, currentColor 4%, transparent);
+}
+
+.media-grid {
+  @apply grid grid-cols-3 gap-3;
+}
+
+.media-grid.wide {
+  @apply grid-cols-2;
+}
+
+@media (max-width: 500px) {
+  .media-grid {
+    @apply grid-cols-2;
+  }
+
+  .media-grid.wide {
+    @apply grid-cols-1;
+  }
+}
+
+.divider {
+  @apply w-full border-0;
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
 .tag {
