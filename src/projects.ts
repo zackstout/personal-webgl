@@ -106,9 +106,8 @@ export const projects: Project[] = [
         alt: "Cramer's rule as geometry, from the 2024 Day 13 post: two gold parallelograms of equal area, built from the button vectors A and B and the prize C",
       },
       {
-        file: "solution.webp",
-        alt: "One day's solution beside its written reflection",
-        pending: true,
+        file: "cramer-post.png",
+        alt: "The opening of the Cramer's rule post: the claw machine puzzle's input, explained in prose and rewritten as a system of two equations",
       },
     ]),
     year: 2026,
