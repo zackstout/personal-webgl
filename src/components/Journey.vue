@@ -27,6 +27,9 @@ function scrollListen(ev: Event) {
   progress.value = (ev.target as any)?.scrollTop / mainHeight;
   updateActiveSection();
 }
+// Placeholder text for unanswered questions shows in `npm run dev` only
+const isDev = import.meta.env.DEV;
+
 const myName = "Zack Stout".toUpperCase().split("");
 
 const sections = storySections;
@@ -96,13 +99,12 @@ onMounted(() => {
       <!-- Intro section (put top padding here so we can jump here via link): -->
       <div id="start" class="section">
         <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">
-          <!-- <span v-for="c in myName" :key="c">{{ c }}</span> -->
           {{ myName.join("") }}
         </p>
         <p class="text-2xl opacity-90 leading-tight">Creative front-end developer</p>
         <p class="text-lg opacity-90 leading-snug">
-          8 years building digital signage software at Screenfeed.
-          Looking for my next role.
+          8 years building digital signage software at Screenfeed, most recently
+          as a senior developer. Looking for my next role.
         </p>
         <div class="headline-links flex flex-wrap gap-x-5 gap-y-1">
           <a :href="emailHref">{{ email }}</a>
@@ -110,20 +112,12 @@ onMounted(() => {
           <a :href="linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
         </div>
         <div class="section-body">
-          <p>👋 Thanks for stopping by!</p>
           <p>
-            I feel very lucky to have found the field of web development, where
-            logical rigor flows alongside creative expression.
-            <!-- I'm always looking for new ways to combine these two
-          aspects of my personality. -->
+            I like work where careful logic meets visual craft: interfaces that
+            are clear to use, and animation and graphics that make them feel
+            alive.
           </p>
-
-          <p>
-            I live in Minneapolis, and I love being with my dog, playing music,
-            and exploring the outdoors.
-          </p>
-
-          <p>Scroll on to learn more about my journey in software...</p>
+          <p>Scroll on for how I got here.</p>
         </div>
       </div>
 
@@ -131,35 +125,17 @@ onMounted(() => {
       <div id="stars" class="section">
         <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">the stars</p>
         <p class="text-2xl font-normal">Beginnings</p>
-        <!-- <p class="text-md leading-tight">
-          ✨ The vastness of space and the smallness of our place in it has
-          always calmed me. It astounds me how much we can know about the
-          universe, being made of stardust ourselves. There is so much we have
-          yet to learn.
-        </p>
-        <p class="text-md leading-tight">
-          It astounds me that we can trace precise mathematical orbits through
-          the heavens, and explain the motion through physical principles.
-        </p> -->
-
         <div class="section-body">
           <p>
-            ✨ My educational journey began with philosophy and mathematics. In
-            a way, both of these romances began with the stars.
+            ✨ I studied mathematics and philosophy, and for me both began with
+            the night sky. It invites wonder, but it also invites analysis: we
+            can chart orbits, gorgeous conic sections, with precision.
           </p>
-
           <p>
-            The night sky inspires wonder. It leads to mystery and myth.
-          </p>
-
-          <p>
-            But it also invites analysis: we can chart the orbits of celestial
-            bodies -- gorgeous conic sections -- with mathematical precision.
-          </p>
-
-          <p>
-            The first time I wrote the code to make a circle move in a perfect
-            parabolic path across the screen, I was choked with awe.
+            The first time I wrote code that sent a circle along a perfect
+            parabola, I was hooked. That math still drives my animation work,
+            like
+            <a class="p-link" href="#/blog">drawing the phases of the moon →</a>
           </p>
         </div>
       </div>
@@ -169,121 +145,52 @@ onMounted(() => {
         <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">Mountains</p>
         <p class="text-2xl">A rocky ascent</p>
         <div class="section-body">
-          <!-- <p class="text-md leading-tight">
-            ⛰️ I love mountains, though I have a perilous fear of heights. I love
-            the vistas they afford, and how earned they feel.
-          </p>
-          <p class="text-md leading-tight">
-            From mountains, we watch the heavens, and we feel grounded and
-            especially earthly.
-          </p>
-          <p class="text-md leading-tight">
-            Learning is like climbing mountains. You never know the next paths
-            that will open before you, until you ascend.
-          </p> -->
-
           <p>
-            ⛰️ Learning is a lot like climbing mountains. Fortunately not too
-            alike, because I am terrified of heights.
+            ⛰️ Learning to code was a climb: a bootcamp, then teaching at one,
+            then eight years on the job at Screenfeed. Every new vista opens
+            paths you couldn't see from below.
           </p>
-
           <p>
-            You stumble and slide, but you earn each new vista. As you ascend, new
-            pathways open up.
-          </p>
-
-          <p>
-            I love to learn, and learning to code (at boot camp, on my own, and
-            then on the job) has been no exception. I thrill at drinking in new
-            sights, and new ways of seeing.
+            I'm still climbing. Lately that means WebGL shaders (like this
+            site's backgrounds) and
+            <a class="p-link" href="https://github.com/zackstout/advent-of-code-2026"
+              target="_blank" rel="noopener">Advent of Code every December →</a>
           </p>
         </div>
       </div>
 
       <!-- Third section: -->
-      <!-- TODO: this one needs work... doesn't make sense... cut with grain? idk. -->
       <div id="forests" class="section">
         <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">Forests</p>
         <p class="text-2xl">Growth, and finding patterns</p>
         <div class="section-body">
-          <p class="text-md leading-tight">
-            🌳 I love trees: earth-rooted, but reaching toward the sky, gulping
-            sunlight and radiating leaves. And I love forests -- systems of
-            interconnected components, each part playing its role in harmony with
-            the others.
-          </p>
-
-          <!-- <p>
-            And I love forests: systems of interconnected components, each part
-            playing its role in harmony with the others.
-          </p> -->
-
           <p>
-            Software development is kind of like what I imagine managing a forest
-            to be like. You encourage growth here, burn dead areas away there,
-            discourage littering.
+            🌳 A forest is a system: every part is connected, and growth in one
+            place changes what's around it.
           </p>
-
           <p>
-            But in software we don't have to choose between lumber and the forest.
-            The functional experience can be infused with beauty.
+            Good front-end code works the same way. At Screenfeed I built the
+            nested widgets in our signage editor: groups inside groups, each
+            passing data and layout down to what's inside it.
+            <span v-if="isDev" class="todo">[TODO: one sentence on what made nested widgets hard and how you solved it.]</span>
           </p>
-          <p>Let the tendrils of our imaginations guide us.</p>
-          <!-- <p>
-            Software is like a forest, rooted in the soil of human concerns. Like
-            sunlight, technical rigor brings clarity, which allows us to solve
-            problems and serve our communities.
-          </p> -->
-          <!-- <p>We are guided by the gentle tendrils of our imaginations.</p> -->
-
-          <!-- <p>
-            And I love mathematical trees -- fractals and data structures and
-            decision paths. I love distilling a problem to its clearest and
-            simplest representation, thinking it through slowly until it is time
-            to pounce.
-          </p> -->
-
-          <!-- <p>
-            Working in software has been a dream come true. We are rooted in
-            <b>human concerns</b>, yet we stretch toward
-            <b>technical purity</b> and the <b>heights of imagination</b>.
-          </p>
-
-          <p>
-            I love that in software, we don't have to choose between the forest
-            and the lumber. Beauty infuses and complements the functional
-            experience.
-          </p> -->
-
-          <!-- <p>
-            And it's cheap to build things: you don't run out of paints or
-            linoleum. You are free to plant a hundred trees.
-          </p> -->
-          <!-- 
-          <p>
-            In software we build forests: systems of interconnected components,
-            each part playing its role in harmony with the others.
-          </p> -->
         </div>
       </div>
 
       <!-- Fourth section: -->
       <div id="villages" class="section relative">
-        <!-- <div style="filter: blur(5px)" class="absolute inset-0"></div> -->
         <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">Villages</p>
         <p class="text-2xl">The need for community</p>
         <div class="section-body">
-          <!-- <p class="text-md leading-tight">
-            🫂 I love learning and thinking and working with others.
-          </p> -->
           <p>
             🏛️ No one accomplishes anything alone. I am so grateful for my
             fiancé Malika, our dog Apollo, our friends and family.
           </p>
-
           <p>
-            I am grateful to work with dedicated and passionate people. I love
-            solving problems and refining ideas with others.
+            At work, my best results have come from working closely with others:
+            shaping data structures with back-end developers, turning designs
+            into working products, and, as a bootcamp TA, helping new developers
+            get unstuck.
           </p>
         </div>
       </div>
@@ -293,44 +200,16 @@ onMounted(() => {
         <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">Tide Pools</p>
         <p class="text-2xl">Microcosms, tiny worlds</p>
         <div class="section-body">
-          <!-- <p class="text-md leading-tight">
-            🌊 I love to explore the small worlds that exist in tide pools.
-            Starfish and sea anemones, crabs and barnacles. Each creature has its
-            own life and place. And they all interact with each other to create a
-            harmonic whole.
-          </p> -->
-
-          <p>🔍 I love exploring microcosms, niches, small obsessions.</p>
           <p>
-            I love
-            <a
-              class="p-link"
-              href="https://github.com/zackstout/Music-Theory-Guitar"
-              >music theory</a
-            >
-            and
-            <a class="p-link" href="https://github.com/zackstout/bard"
-              >Shakespeare</a
-            >, Greek tragedy and geometric proofs, Renaissance painting history,
-            seabird identification, gardening and hiking and
-            <i>Sonnets to Orpheus</i>.
-          </p>
-          <p>
-            <a class="p-link" href="https://github.com/zackstout/learn-flags"
-              >Flags of the world</a
-            >, checkmating patterns,
-            <a class="p-link" href="https://github.com/zackstout/three-shaders"
-              >WebGL and shaders</a
-            >, tilings of the plane,
-            <a class="p-link" href="https://github.com/zackstout/aoc-2023"
-              >competitive coding</a
-            >, generative art. I love to get lost in small worlds, making
-            connections and building an understanding that I can inhabit.
-          </p>
-
-          <p>
-            (I also love real tide pools! You never know what you'll find. Each
-            community makes a harmonious whole.)
+            🔍 I love getting lost in small worlds until I understand them well
+            enough to build something:
+            <a class="p-link" href="https://github.com/zackstout/Music-Theory-Guitar">music theory</a>,
+            <a class="p-link" href="https://github.com/zackstout/bard">Shakespeare</a>,
+            <a class="p-link" href="https://github.com/zackstout/learn-flags">flags of the world</a>,
+            <a class="p-link" href="https://github.com/zackstout/three-shaders">shaders</a>,
+            <a class="p-link" href="https://github.com/zackstout/aoc-2023">algorithm puzzles</a>.
+            Also Greek tragedy, checkmating patterns, tilings of the plane,
+            seabirds, gardening and <i>Sonnets to Orpheus</i>.
           </p>
         </div>
       </div>
@@ -340,26 +219,19 @@ onMounted(() => {
         <p class="text-5xl max-[500px]:text-4xl font-bold uppercase">The Depths</p>
         <p class="text-2xl">Diving below</p>
         <div class="section-body">
-          <p class="text-md leading-tight">
-            🤿 One of my greatest joys has been learning to scuba dive. It is
-            incredible to explore coral reefs. Corals exhibit amazing patterns,
-            and fish are so fun to swim with. Underwater, I have learned to truly
-            relax and perceive my surroundings.
-          </p>
-
           <p>
-            What lies ahead? What slumbers in the depths? All we can do is trust
-            that in our darkest moments...
-
-            <!-- As we descend, what will we find? Usually, we find ourselves back home
-            where we started -- but deepened, enriched. The marrow we have
-            deposited becomes loam in the next cycle. -->
+            🤿 One of my greatest joys has been learning to scuba dive.
+            Underwater, I have learned to truly relax and perceive my
+            surroundings.
           </p>
-
-          <p class="pt-24">...the light will return.</p>
+          <p>
+            I'm looking for my next role in front-end or creative web
+            development. If that sounds like a fit, let's talk:
+            <a class="p-link" :href="emailHref">{{ email }}</a> ·
+            <a class="p-link" :href="linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+          </p>
         </div>
       </div>
-
       <div
         class="absolute bottom-16 rounded-md border border-white px-3 py-1 opacity-80 hover:opacity-100 cursor-pointer"
         @click="clickIcon('start')"
@@ -395,6 +267,11 @@ onMounted(() => {
 .headline-links a {
   @apply underline;
   color: var(--link-color);
+}
+
+.todo {
+  @apply font-bold;
+  color: orange;
 }
 
 .p-link {

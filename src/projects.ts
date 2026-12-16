@@ -56,7 +56,7 @@ export const projects: Project[] = [
     section: "mountains",
     title: "Advent of Code 2026",
     summary:
-      "My solutions to this year's Advent of Code, a yearly set of increasingly hard algorithm puzzles, with a written reflection on each day. Every solution is hand-written, without AI tools.",
+      "My solutions to this year's Advent of Code (in progress), a yearly set of increasingly hard algorithm puzzles, with a written reflection on each day. I write them by hand to keep my fundamentals sharp.",
     tech: ["JavaScript", "Data structures & algorithms"],
     links: [{ label: "Code", href: "https://github.com/zackstout/advent-of-code-2026" }],
     year: 2026,
@@ -125,19 +125,11 @@ export const projects: Project[] = [
     links: [{ label: "Code", href: "https://github.com/zackstout/Music-Theory-Guitar" }],
   },
   {
-    id: "learn-flags",
-    section: "tidepools",
-    title: "Learn Flags",
-    summary: "A quiz app for learning the flags of the world.",
-    tech: ["Vue"],
-    links: [{ label: "Code", href: "https://github.com/zackstout/learn-flags" }],
-  },
-  {
     id: "shaders",
     section: "depths",
     title: "Shader Backgrounds",
     summary:
-      "The backgrounds on this site are GLSL fragment shaders rendered with Three.js. They grew out of earlier experiments: an underwater scene, wood grain from noise, and particles tracing a Lorenz attractor.",
+      "The backgrounds on this site are GLSL fragment shaders rendered with Three.js. The home page is a single shader driven by scroll position, and its Reroll button reseeds the noise to make new scenery. They grew out of earlier experiments: an underwater scene, wood grain from noise, and particles tracing a Lorenz attractor.",
     tech: ["GLSL", "Three.js", "WebGL"],
     links: [
       {

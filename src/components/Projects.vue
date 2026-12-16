@@ -27,8 +27,9 @@ const isExternal = (href: string) => !href.startsWith("#");
       <div class="text-4xl uppercase font-bold mb-6">Projects</div>
 
       <p class="max-w-3xl mb-8">
-        Things I've made, following the sections of the story on the
-        <a href="#start">home page</a>. You can find more experiments on my
+        Professional work first, then personal projects, each tied to a
+        section of the story on the <a href="#start">home page</a>. More
+        experiments are on my
         <a href="https://github.com/zackstout" target="_blank" rel="noopener">GitHub</a>.
       </p>
 

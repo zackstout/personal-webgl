@@ -16,23 +16,34 @@ function scrollListen(ev: Event) {
 
 const isMobile = window.innerWidth < 500;
 
+// Placeholder text for unanswered questions shows in `npm run dev` only
+const isDev = import.meta.env.DEV;
+
 // Strongest first within each group
 const skills = [
   { label: "Languages", items: ["TypeScript", "JavaScript", "HTML", "CSS / Sass", "Python"] },
   { label: "Front end", items: ["Vue 3", "Pinia", "Vue Router", "React", "Tailwind CSS", "Responsive design"] },
   { label: "Graphics & motion", items: ["WebGL", "Three.js", "GLSL shaders", "GSAP", "SVG", "HTML Canvas", "D3.js"] },
   { label: "Back end", items: ["Node", "Express", "REST APIs"] },
-  { label: "Problem solving", items: ["Data structures & algorithms", "Competitive programming (Advent of Code)"] },
-  { label: "Tools & practice", items: ["Git & GitHub", "Vite", "Webpack", "Vitest", "Jest", "Performance optimization", "Implementing designs"] },
+  { label: "Problem solving", items: ["Data structures & algorithms", "Algorithm puzzles (Advent of Code)", "Mathematics (geometry, linear algebra)"] },
+  { label: "Tools & practice", items: ["Git & GitHub", "Vite", "Webpack", "Vitest", "Jest", "Performance optimization"] },
 ];
 
 const screenfeedBullets = [
   "Built a Canva-style editor that lets customers design their own digital signage: a canvas of drag-and-drop widgets, each configurable in many ways.",
   "Designed and built the editor's data connections, so widget text and values update live from sources like Google Sheets and uploaded CSVs. This included the UX for attaching a data source to any element on the canvas.",
-  "Solved the hard cases of recursive, nested widgets in the editor.",
+  "Built the editor's recursive, nested widgets: groups inside groups, each passing data and layout down to what's inside it.",
   "Implemented designs for digital signage products, working with back-end developers to shape the data structures behind them.",
   "Kept products responsive across screen sizes and fast on low-powered signage playback devices.",
-  "Built shared solutions used across products, such as data refreshing; migrated state management from Vuex to Pinia; created detailed SVG and Canvas animations with GSAP.",
+  "Built shared solutions used across products, such as data refreshing, and migrated state management from Vuex to Pinia.",
+  "Created detailed SVG and Canvas animations with GSAP.",
+  // Placeholders for unanswered questions, shown in `npm run dev` only
+  ...(isDev
+    ? [
+        "[TODO: nested widgets bullet: what made them hard, and how did you solve it?]",
+        "[TODO: a scale or outcome: customers, screens, team size, or a measurable result]",
+      ]
+    : []),
 ];
 
 </script>
@@ -56,21 +67,19 @@ const screenfeedBullets = [
           <!-- <div class="text-3xl uppercase font-bold">bio</div> -->
 
 
-          <p>I am a creative technologist who loves to explore the points where math and art and nature intersect with
-            each other.</p>
-
-          <p> I love crafting beautiful and engaging animations and experiences. I
-            like to simulate natural processes with programs, and more generally
-            create art with code.</p>
-
-
           <p>
-            I live in Minneapolis with my fiancé and our wonderful dog, Apollo.
+            I'm a front-end developer with eight years at Screenfeed, most recently as a senior developer, building
+            Vue and TypeScript apps for digital signage. I'm at my best where product UI meets graphics and motion.
           </p>
 
           <p>
-            I enjoy playing guitar, making carved linoleum block prints, taking pictures of insects and plants, and
-            SCUBA diving (when the opportunity arises).
+            I love exploring where math, art and nature meet: crafting animations, simulating natural processes
+            and making art with code.
+          </p>
+
+          <p>
+            I live in Minneapolis with my fiancé and our wonderful dog, Apollo, and I enjoy playing guitar, carving
+            linoleum block prints, photographing insects and plants, and scuba diving.
           </p>
         </div>
 
@@ -99,23 +108,35 @@ const screenfeedBullets = [
               <div>
                 <div class="flex justify-between">
                   <div>
-                    <div><b>Front End Developer</b> - Screenfeed, Minneapolis, MN</div>
+                    <div><b>Senior Developer</b> - Screenfeed, Minneapolis, MN</div>
+                    <div class="italic opacity-80">
+                      Promoted from Front End Developer<span v-if="isDev" class="todo"> [TODO: in what year?]</span>
+                    </div>
                   </div>
 
                   <div class="italic shrink-0 pl-4">Oct 2018 - Nov 2026</div>
                 </div>
 
                 <ul>
-                  <li v-for="bullet in screenfeedBullets" :key="bullet">{{ bullet }}</li>
+                  <li v-for="bullet in screenfeedBullets" :key="bullet" :class="{ todo: bullet.startsWith('[TODO') }">{{ bullet }}</li>
                 </ul>
               </div>
 
-              <div class="flex justify-between">
-                <div>
-                  <div><b>Web Dev Bootcamp Teaching Assistant</b> - University of Minnesota, Minneapolis, MN</div>
+              <div>
+                <div class="flex justify-between">
+                  <div>
+                    <div><b>Web Dev Bootcamp Teaching Assistant</b> - University of Minnesota, Minneapolis, MN</div>
+                  </div>
+
+                  <div class="italic shrink-0 pl-4">Feb 2018 - Oct 2018</div>
                 </div>
 
-                <div class="italic shrink-0 pl-4">Feb 2018 - Oct 2018</div>
+                <ul>
+                  <li>
+                    Helped bootcamp students debug full-stack JavaScript projects.<span v-if="isDev" class="todo"> [TODO:
+                      what else? e.g. review sessions, lectures, grading]</span>
+                  </li>
+                </ul>
               </div>
             </div>
 
@@ -171,8 +192,14 @@ const screenfeedBullets = [
           </p>
 
           <p>
+            I'm based in Minneapolis<span v-if="isDev" class="todo"> [TODO: and open to remote, hybrid or on-site?]</span>.
+          </p>
+
+          <p>
             You can email me at <a :href="emailHref">{{ email }}</a>.
           </p>
+
+          <p v-if="isDev" class="todo">[TODO: link a downloadable résumé (PDF) here]</p>
 
           <p>
             Here I am on
@@ -188,6 +215,11 @@ const screenfeedBullets = [
 </template>
 
 <style scoped lang="postcss">
+.todo {
+  @apply font-bold;
+  color: orange;
+}
+
 h1 {
   @apply font-normal text-4xl uppercase;
 }
