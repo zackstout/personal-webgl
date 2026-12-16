@@ -19,6 +19,8 @@ import duskVertex from "./components/shaders/theme_08_dusk/vertex.glsl";
 import duskFragment from "./components/shaders/theme_08_dusk/fragment.glsl";
 import asciiVertex from "./components/shaders/theme_09_ascii/vertex.glsl";
 import asciiFragment from "./components/shaders/theme_09_ascii/fragment.glsl";
+import auroraVertex from "./components/shaders/theme_10_aurora/vertex.glsl";
+import auroraFragment from "./components/shaders/theme_10_aurora/fragment.glsl";
 
 export type Theme = {
   id: string;
@@ -199,6 +201,22 @@ const darkAscii = defineTheme({
   uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.12, 0.12, 0.12) },
 });
 
+// Muted teal and violet aurora curtains along the top and bottom edges, leaving the middle dark.
+// The first animated theme: it drifts slowly on its own (unless the visitor prefers reduced motion) and faster as you scroll.
+const aurora = defineTheme({
+  id: "aurora",
+  name: "Aurora",
+  vertexShader: auroraVertex,
+  fragmentShader: auroraFragment,
+  mode: "dark",
+  animated: true,
+  uniforms: {
+    uBg: color(0.012, 0.015, 0.024),
+    uTeal: color(0.025, 0.16, 0.13),
+    uViolet: color(0.1, 0.05, 0.16),
+  },
+});
+
 // ---- Which themes ship ----
 // The themes visitors can cycle through, in order. Comment one out to keep it off the live site.
 // The dev server always shows every theme, with the left-out ones after these, marked "(dev)".
@@ -217,6 +235,7 @@ const productionThemes: Theme[] = [
   // dusk,
   // lightAscii,
   // darkAscii,
+  // aurora,
 ];
 
 const devOnlyThemes = allThemes

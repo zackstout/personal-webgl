@@ -21,6 +21,9 @@ let caf: number | null = null;
 const clock = new THREE.Clock();
 
 const isMobile = () => window.innerWidth < 500;
+// Animated themes hold still for visitors who ask for less motion (they still move with scroll)
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const isAnimated = () => !!currentTheme.value.animated && !reducedMotion.matches;
 const aspectRatio = () => window.innerWidth / window.innerHeight;
 
 // Shared between materials, so swapping themes keeps the current values
@@ -53,13 +56,14 @@ function createMaterial() {
 
 function render() {
   uniforms.uProgress.value = props.progress;
-  uniforms.uTime.value = clock.getElapsedTime();
+  // Time only advances while animating, so a still theme doesn't jump when you scroll
+  if (isAnimated()) uniforms.uTime.value = clock.getElapsedTime();
   renderer.render(scene, camera);
 }
 
 function startLoop() {
   stopLoop();
-  if (!currentTheme.value.animated) {
+  if (!isAnimated()) {
     render();
     return;
   }
@@ -114,12 +118,13 @@ onMounted(() => {
 
   startLoop();
   window.addEventListener("resize", onResize);
+  reducedMotion.addEventListener("change", startLoop);
 });
 
 watch(
   () => props.progress,
   () => {
-    if (renderer && !currentTheme.value.animated) render();
+    if (renderer && !isAnimated()) render();
   }
 );
 
@@ -136,6 +141,7 @@ watch(currentTheme, () => {
 
 onBeforeUnmount(() => {
   window.removeEventListener("resize", onResize);
+  reducedMotion.removeEventListener("change", startLoop);
   stopLoop();
   clearThree(scene);
   renderer?.dispose();
