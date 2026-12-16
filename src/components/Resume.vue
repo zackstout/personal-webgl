@@ -15,6 +15,15 @@ function scrollListen(ev: Event) {
 
 const isMobile = window.innerWidth < 500;
 
+// Strongest first within each group
+const skills = [
+  { label: "Languages", items: ["TypeScript", "JavaScript", "HTML", "CSS / Sass", "Python"] },
+  { label: "Front end", items: ["Vue 3", "Nuxt", "Pinia", "Vue Router", "React", "Tailwind CSS", "Responsive design"] },
+  { label: "Graphics & motion", items: ["WebGL", "Three.js", "GLSL shaders", "GSAP", "SVG", "HTML Canvas", "Data visualization"] },
+  { label: "Back end & data", items: ["Node", "Express", "REST APIs", "SQL databases"] },
+  { label: "Tools & practice", items: ["Git & GitHub", "Vite", "Webpack", "Testing", "Performance optimization", "Implementing designs"] },
+];
+
 // Assembled at runtime so the address doesn't appear as one string for scrapers
 const email = ["zackstout", "gmail.com"].join("@");
 const emailHref = `mailto:${email}`;
@@ -67,13 +76,9 @@ const emailHref = `mailto:${email}`;
 
 
             <div class="space-y-4">
-              <div class="flex">
-                <div class="w-32 shrink-0">Code</div>
-                <div>JavaScript (Vue, Three.js, Node), TypeScript, Python, GLSL</div>
-              </div>
-              <div class="flex">
-                <div class="w-32 shrink-0">Graphics</div>
-                <div>WebGL, SVG, HTML Canvas, GSAP</div>
+              <div v-for="group in skills" :key="group.label" class="flex max-[500px]:flex-col max-[500px]:space-y-1">
+                <div class="w-44 shrink-0 font-bold">{{ group.label }}</div>
+                <div>{{ group.items.join(", ") }}</div>
               </div>
             </div>
           </div>
