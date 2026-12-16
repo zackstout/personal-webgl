@@ -3,8 +3,8 @@ import { eventBus } from "../eventbus";
 import { onMounted, ref } from "vue";
 // @ts-ignore
 import ThemeBackground from "./ThemeBackground.vue";
-import LoopingVideo from "./LoopingVideo.vue";
-import { contextLabel, projectGroups as groups } from "../projects";
+import MediaTile from "./MediaTile.vue";
+import { contextLabel, projectGroups as groups, type Project } from "../projects";
 
 const progress = ref(0);
 const mainContent = ref(null);
@@ -16,6 +16,12 @@ function scrollListen(ev: Event) {
 }
 
 const isExternal = (href: string) => !href.startsWith("#");
+
+const isSquare = (project: Project) => (project.mediaAspect ?? "1 / 1") === "1 / 1";
+
+// One item spans the card; more fill up to three square columns, or two wide ones
+const mediaColumns = (project: Project) =>
+  Math.min(project.media?.length ?? 1, isSquare(project) ? 3 : 2);
 </script>
 
 <template>
@@ -54,9 +60,9 @@ const isExternal = (href: string) => !href.startsWith("#");
             <div
               v-if="project.media?.length"
               class="media-grid"
-              :class="{ wide: (project.mediaAspect ?? '1 / 1') !== '1 / 1' }"
+              :class="[`cols-${mediaColumns(project)}`, { square: isSquare(project) }]"
             >
-              <LoopingVideo
+              <MediaTile
                 v-for="m in project.media"
                 :key="m.src"
                 :media="m"
@@ -97,19 +103,33 @@ a {
 }
 
 .media-grid {
-  @apply grid grid-cols-3 gap-3;
+  @apply grid gap-3;
 }
 
-.media-grid.wide {
+.media-grid.cols-1 {
+  @apply grid-cols-1;
+}
+
+.media-grid.cols-2 {
   @apply grid-cols-2;
 }
 
+.media-grid.cols-3 {
+  @apply grid-cols-3;
+}
+
+/* A lone square would be as tall as the card is wide */
+.media-grid.cols-1.square {
+  max-width: 20rem;
+}
+
+/* Phones: squares go two across, wide shots stack */
 @media (max-width: 500px) {
-  .media-grid {
+  .media-grid.cols-3 {
     @apply grid-cols-2;
   }
 
-  .media-grid.wide {
+  .media-grid.cols-2:not(.square) {
     @apply grid-cols-1;
   }
 }

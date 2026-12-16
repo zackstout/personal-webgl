@@ -6,14 +6,30 @@ export type ProjectLink = {
   href: string;
 };
 
+// A screenshot or a short looping video. Files live in public/media/<project id>/.
+// Screenshots: WebP (or PNG for crisp UI), about 1600px wide, captured at the project's mediaAspect.
+// Videos: muted MP4 loops of a few seconds, with a JPG poster of the first frame.
 export type ProjectMedia = {
-  // Path under public/, without a leading slash (the site is built with base: "")
+  // Path under public/, without a leading slash (the site is built with base: ""). A .mp4 or .webm plays as a looping video; anything else is shown as an image.
   src: string;
-  // Still frame shown before playback and for visitors who prefer reduced motion
+  // Videos only: still frame shown before playback and for visitors who prefer reduced motion
   poster?: string;
-  // Describes the animation for screen readers
+  // Describes the shot for screen readers. While the slot is pending, it doubles as the shot to capture.
   alt: string;
+  // Planned but not captured yet: shown as a labeled placeholder in dev and left out of production builds.
+  // Delete the flag once the file is in place.
+  pending?: boolean;
 };
+
+export const isVideo = (m: ProjectMedia) => /\.(mp4|webm)$/i.test(m.src);
+
+// Fills in a project's media paths, so each entry below only names the file
+const mediaIn = (id: string, items: (Omit<ProjectMedia, "src" | "poster"> & { file: string; poster?: string })[]) =>
+  items.map(({ file, poster, ...rest }) => ({
+    ...rest,
+    src: `media/${id}/${file}`,
+    poster: poster && `media/${id}/${poster}`,
+  }));
 
 export type Project = {
   // Also used as the card's element id
@@ -28,11 +44,9 @@ export type Project = {
   context?: string;
   // Ties a personal project to a home page section; leave out for projects outside the story
   section?: StorySectionId;
-  // Optional screenshot; cards work without one
-  image?: string;
-  // Short looping videos (MP4/WebM), shown as a grid in the card
+  // Screenshots and short looping videos, shown below the summary. One item spans the card; more form a grid.
   media?: ProjectMedia[];
-  // Shape of every media tile, as a CSS aspect-ratio; defaults to "1 / 1". Wide tiles get two columns instead of three.
+  // Shape of every media tile, as a CSS aspect-ratio; defaults to "1 / 1". Wide tiles get two columns at most instead of three.
   mediaAspect?: string;
   // Only shown in development, for cards that aren't ready to publish
   draft?: boolean;
@@ -49,6 +63,15 @@ export const projects: Project[] = [
       "A post about recreating the phases of the moon in code: modeling each phase as one circle cutting another, driving the motion with the tangent function, and rendering it with SVG masks.",
     tech: ["SVG", "TypeScript", "Trigonometry"],
     links: [{ label: "Read the post", href: "#/blog" }],
+    mediaAspect: "1 / 1",
+    media: mediaIn("moon-phases", [
+      {
+        file: "phases.mp4",
+        poster: "phases.jpg",
+        alt: "The moon cycling from new to full and back, one circle sliding across another",
+        pending: true,
+      },
+    ]),
     year: 2024,
   },
   {
@@ -59,6 +82,14 @@ export const projects: Project[] = [
       "My solutions to this year's Advent of Code (in progress), a yearly set of increasingly hard algorithm puzzles, with a written reflection on each day. I write them by hand to keep my fundamentals sharp.",
     tech: ["JavaScript", "Data structures & algorithms"],
     links: [{ label: "Code", href: "https://github.com/zackstout/advent-of-code-2026" }],
+    mediaAspect: "16 / 10",
+    media: mediaIn("advent-of-code-2026", [
+      {
+        file: "solution.webp",
+        alt: "One day's solution beside its written reflection",
+        pending: true,
+      },
+    ]),
     year: 2026,
   },
   {
@@ -70,6 +101,19 @@ export const projects: Project[] = [
       "A Canva-style editor for building digital signage: drag configurable widgets onto a canvas, then connect their text and values to live data from Google Sheets or uploaded CSVs. I designed and built the data connections and their UX, and solved the tricky cases of nested, recursive widgets. The code is proprietary, so there's no repo to share.",
     tech: ["Vue", "Pinia", "Recursive data structures", "UX design"],
     links: [{ label: "More on my About page", href: "#/resume" }],
+    mediaAspect: "16 / 10",
+    media: mediaIn("screenfeed-editor", [
+      {
+        file: "canvas.webp",
+        alt: "The editor canvas with widgets placed on a sign, and the widget panel beside it",
+        pending: true,
+      },
+      {
+        file: "data-connection.webp",
+        alt: "Connecting a widget's text to a column in a Google Sheet",
+        pending: true,
+      },
+    ]),
   },
   {
     id: "screenfeed-intros",
@@ -86,6 +130,7 @@ export const projects: Project[] = [
       src: `media/screenfeed-intros/intro-${n}.mp4`,
       poster: `media/screenfeed-intros/intro-${n}.jpg`,
       alt: `TODO: describe animation ${n}`,
+      pending: true,
     })),
   },
   {
@@ -104,6 +149,7 @@ export const projects: Project[] = [
       src: `media/cinematic-weather/clip-${n}.mp4`,
       poster: `media/cinematic-weather/clip-${n}.jpg`,
       alt: `TODO: describe clip ${n}`,
+      pending: true,
     })),
   },
   {
@@ -114,6 +160,19 @@ export const projects: Project[] = [
       "Interactive D3 visualizations of Shakespeare's plays: who speaks when, scene by scene, and how the characters interact.",
     tech: ["Vue", "TypeScript", "D3.js"],
     links: [{ label: "Code", href: "https://github.com/zackstout/bard" }],
+    mediaAspect: "16 / 10",
+    media: mediaIn("bard", [
+      {
+        file: "timeline.webp",
+        alt: "A play's speakers laid out scene by scene, showing who talks when",
+        pending: true,
+      },
+      {
+        file: "interactions.webp",
+        alt: "A network of characters, linked by how often they speak to each other",
+        pending: true,
+      },
+    ]),
   },
   {
     id: "music-theory-guitar",
@@ -123,6 +182,14 @@ export const projects: Project[] = [
       "A tool for visualizing music theory on the guitar neck and finding new chord voicings. Building it taught me most of the music theory I know.",
     tech: ["Vue", "TypeScript"],
     links: [{ label: "Code", href: "https://github.com/zackstout/Music-Theory-Guitar" }],
+    mediaAspect: "16 / 10",
+    media: mediaIn("music-theory-guitar", [
+      {
+        file: "fretboard.webp",
+        alt: "A guitar neck with the notes of a chord highlighted and an alternate voicing marked",
+        pending: true,
+      },
+    ]),
   },
   {
     id: "shaders",
@@ -138,11 +205,30 @@ export const projects: Project[] = [
       },
       { label: "Experiments", href: "https://github.com/zackstout/three-shaders" },
     ],
+    mediaAspect: "16 / 9",
+    media: mediaIn("shaders", [
+      {
+        file: "home-scroll.mp4",
+        poster: "home-scroll.jpg",
+        alt: "Scrolling the home page as the scenery shifts from section to section",
+        pending: true,
+      },
+      {
+        file: "reroll.mp4",
+        poster: "reroll.jpg",
+        alt: "Pressing Reroll a few times, each press reseeding the noise into new scenery",
+        pending: true,
+      },
+    ]),
   },
 ];
 
-// Drafts show up in `npm run dev` but never in a production build
-const visible = projects.filter((p) => !p.draft || import.meta.env.DEV);
+// Drafts and pending media show up in `npm run dev` but never in a production build
+const visible = import.meta.env.DEV
+  ? projects
+  : projects
+      .filter((p) => !p.draft)
+      .map((p) => ({ ...p, media: p.media?.filter((m) => !m.pending) }));
 
 const sectionOrder = storySections.map((s) => s.id);
 
