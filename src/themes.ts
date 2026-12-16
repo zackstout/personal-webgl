@@ -52,13 +52,16 @@ export const themes: Theme[] = [
 ];
 
 const STORAGE_KEY = "themeId";
+// Most visitors never switch themes, so default to the most readable one
+const DEFAULT_THEME_ID = "dark_crosses";
 
 function loadThemeIndex() {
+  const defaultIndex = Math.max(0, themes.findIndex((t) => t.id === DEFAULT_THEME_ID));
   try {
     const i = themes.findIndex((t) => t.id === localStorage.getItem(STORAGE_KEY));
-    return i === -1 ? 0 : i;
+    return i === -1 ? defaultIndex : i;
   } catch {
-    return 0;
+    return defaultIndex;
   }
 }
 

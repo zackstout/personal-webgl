@@ -181,16 +181,13 @@ watchEffect(() => {
 
     <Header />
 
-    <div v-if="currentView !== Journey" class="absolute bottom-4 left-6 z-[1000] flex items-center gap-3">
-      <button
-        class="border border-current rounded-lg px-3 py-1 hover:bg-[rgba(200,200,200,.3)]"
-        @click="nextTheme"
-      >
-        New Theme
-      </button>
-      <!-- DEBUG: current theme name -->
-      <span class="text-sm font-mono">{{ currentTheme.id }}</span>
-    </div>
+    <button
+      v-if="themedViews.includes(currentView)"
+      class="absolute bottom-4 left-6 z-[1000] border border-current rounded-lg px-3 py-1 hover:bg-[rgba(200,200,200,.3)]"
+      @click="nextTheme"
+    >
+      Background: {{ currentTheme.name }} ↻
+    </button>
   </div>
 </template>
 
