@@ -35,25 +35,7 @@ type Rule = {
 };
 
 const rules: Rule[] = [
-  {
-    id: "walled", name: "Walled Cities", birth: [4, 5, 6, 7, 8], survive: [2, 3, 4, 5], blurb: "B45678/S2345",
-    seeding: { count: 16, radius: [6, 14], density: [0.5, 0.6] },
-  },
-  {
-    id: "coral", name: "Coral", birth: [3], survive: [4, 5, 6, 7, 8], blurb: "B3/S45678",
-    seeding: { count: 12, radius: [4, 10], density: [0.45, 0.6] },
-  },
-  {
-    // Grows until it fills the map, so start it small
-    id: "maze", name: "Maze", birth: [3], survive: [1, 2, 3, 4, 5], blurb: "B3/S12345",
-    seeding: { count: 5, radius: [3, 6], density: [0.4, 0.5] },
-  },
-  {
-    // Small clusters die out; it needs wide patches near half full
-    id: "daynight", name: "Day & Night", birth: [3, 6, 7, 8], survive: [3, 4, 6, 7, 8], blurb: "B3678/S34678",
-    seeding: { count: 7, radius: [18, 34], density: [0.48, 0.55] },
-  },
-  {
+   {
     // Forms island-like blobs in an archipelago:
     id: "anneal", name: "Islands", birth: [4, 6, 7, 8], survive: [3, 5, 6, 7, 8], blurb: "B4678/S35678",
     seeding: { count: 30, radius: [5, 20], density: [0.3, 0.55] },
@@ -64,6 +46,37 @@ const rules: Rule[] = [
       light: { ground: "#a9cfe0", court: "#5fbcb4", wall: "#5d9a4a", roof: "#8cbf72", fresh: "#ffffff", groundGrain: 0.06 },
     },
   },
+ 
+  // {
+  //   id: "coral", name: "Coral", birth: [3], survive: [4, 5, 6, 7, 8], blurb: "B3/S45678",
+  //   seeding: { count: 12, radius: [4, 10], density: [0.45, 0.6] },
+  // },
+  {
+    // Grows until it fills the map, so start it small
+    id: "maze", name: "Maze", birth: [3], survive: [1, 2, 3, 4, 5], blurb: "B3/S12345",
+    seeding: { count: 5, radius: [3, 6], density: [0.4, 0.5] },
+  },
+  // {
+  //   // Small clusters die out; it needs wide patches near half full
+  //   id: "daynight", name: "Day & Night", birth: [3, 6, 7, 8], survive: [3, 4, 6, 7, 8], blurb: "B3678/S34678",
+  //   seeding: { count: 7, radius: [18, 34], density: [0.48, 0.55] },
+  // },
+   {
+    // Morley
+    id: "morley", name: "Dancers", birth: [3, 6, 8], survive: [2, 4, 5], blurb: "B368/S245",
+    seeding: { count: 25, radius: [5,9], density: [0.2, 0.55] },
+  },
+     {
+    // Diamonds
+    id: "diamonds", name: "Caverns", birth: [3, 5,6,7,8], survive: [5,6,7,8], blurb: "B35678/S5678",
+    seeding: { count: 12, radius: [5, 34], density: [0.48, 0.8] },
+  },
+
+   {
+    id: "walled", name: "Enclaves", birth: [4, 5, 6, 7, 8], survive: [2, 3, 4, 5], blurb: "B45678/S2345",
+    seeding: { count: 16, radius: [6, 14], density: [0.5, 0.6] },
+  },
+ 
 ];
 
 const mask = (counts: number[]) => counts.reduce((m, n) => m | (1 << n), 0);
