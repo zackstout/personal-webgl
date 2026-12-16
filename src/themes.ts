@@ -3,8 +3,8 @@ import * as THREE from "three";
 
 import sunsetVertex from "./components/shaders/theme_01_sunset/vertex.glsl";
 import sunsetFragment from "./components/shaders/theme_01_sunset/fragment.glsl";
-import darkCleanVertex from "./components/shaders/theme_02_dark_clean/vertex.glsl";
-import darkCleanFragment from "./components/shaders/theme_02_dark_clean/fragment.glsl";
+import ditherVertex from "./components/shaders/theme_02_dither/vertex.glsl";
+import ditherFragment from "./components/shaders/theme_02_dither/fragment.glsl";
 import crossesVertex from "./components/shaders/theme_03_crosses/vertex.glsl";
 import crossesFragment from "./components/shaders/theme_03_crosses/fragment.glsl";
 import topographyVertex from "./components/shaders/theme_04_topography/vertex.glsl";
@@ -61,11 +61,12 @@ export const themes: Theme[] = [
     mode: "dark",
   },
   {
-    id: "dark_clean",
-    name: "Dark Clean",
-    vertexShader: darkCleanVertex,
-    fragmentShader: darkCleanFragment,
+    id: "dark_dither",
+    name: "Dark Dither",
+    vertexShader: ditherVertex,
+    fragmentShader: ditherFragment,
     mode: "dark",
+    uniforms: { uBg: color(0.025, 0.025, 0.025), uFg: color(0.13, 0.13, 0.13) },
   },
   {
     id: "light_crosses",
