@@ -19,6 +19,7 @@ import Villages from "./components/Villages.vue";
 import Phyllotaxis from "./components/Phyllotaxis.vue";
 import gsap from "gsap";
 import { currentTheme } from "./themes";
+import { currentPath } from "./route";
 
 // const btnClick = (ev: any) => {
 //   // eventBus.emit("scrollToTop");
@@ -47,12 +48,6 @@ const routes: Record<string, any> = {
   "/villages": Villages,
   "/phyllotaxis": Phyllotaxis,
 };
-const currentPath = ref(window.location.hash);
-
-window.addEventListener("hashchange", () => {
-  currentPath.value = window.location.hash;
-  // console.log("ash", window.location.hash, currentPath.value.slice(1));
-});
 
 const currentView = computed(() => {
   // Dumb hack
@@ -65,6 +60,9 @@ const currentView = computed(() => {
   // Exact routes first: "#/villages" also contains the "villages" section name
   const route = routes[currentPath.value.slice(1) || "/"];
   if (route) return route;
+
+  // One blog post, e.g. "#/blog/moon"
+  if (currentPath.value.startsWith("#/blog/")) return Blog;
 
   if (journeyParts.some((p) => currentPath.value.includes(p))) {
     return Journey;

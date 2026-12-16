@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
             The first time I wrote code that sent a circle along a perfect
             parabola, I was hooked. That math still drives my animation work,
             like
-            <a class="p-link" href="#/blog">drawing the phases of the moon →</a>
+            <a class="p-link" href="#/blog/moon">drawing the phases of the moon →</a>
           </p>
         </div>
       </div>
