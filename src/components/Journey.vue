@@ -90,6 +90,11 @@ function clickIcon(id: string) {
   return gsap.to(scrollWrapper.value, { scrollTo: `#${id}`, overwrite: true });
 }
 
+// The section after this one, for its "Next" button
+function nextSection(id: string) {
+  return sections[sections.findIndex((s) => s.id === id) + 1];
+}
+
 // Section a keyboard jump is heading to, so quick repeated presses keep going
 // instead of waiting for the active section to catch up mid-scroll
 let pendingIndex: number | null = null;
@@ -220,6 +225,9 @@ onBeforeUnmount(() => {
             like
             <a class="p-link" href="#/blog/moon">drawing the phases of the moon →</a>
           </p>
+          <button class="next-button" @click="clickIcon(nextSection('stars').id)">
+            Next: {{ nextSection('stars').label }} ↓
+          </button>
         </div>
       </div>
 
@@ -242,6 +250,9 @@ onBeforeUnmount(() => {
               <a class="p-link" href="#/blog/cramer">claw machines and Cramer's rule →</a></template><template
               v-else> →</template>
           </p>
+          <button class="next-button" @click="clickIcon(nextSection('mountains').id)">
+            Next: {{ nextSection('mountains').label }} ↓
+          </button>
         </div>
       </div>
 
@@ -265,6 +276,9 @@ onBeforeUnmount(() => {
             its seeds by the golden angle, an angle you can
             <a class="p-link" href="#/phyllotaxis">evolve from scratch →</a>
           </p>
+          <button class="next-button" @click="clickIcon(nextSection('forests').id)">
+            Next: {{ nextSection('forests').label }} ↓
+          </button>
         </div>
       </div>
 
@@ -289,6 +303,9 @@ onBeforeUnmount(() => {
             its neighbors, yet together they
             <a class="p-link" href="#/villages">build towns and islands →</a>
           </p>
+          <button class="next-button" @click="clickIcon(nextSection('villages').id)">
+            Next: {{ nextSection('villages').label }} ↓
+          </button>
         </div>
       </div>
 
@@ -308,6 +325,9 @@ onBeforeUnmount(() => {
             Also Greek tragedy, checkmating patterns, tilings of the plane,
             seabirds, gardening and <i>Sonnets to Orpheus</i>.
           </p>
+          <button class="next-button" @click="clickIcon(nextSection('tidepools').id)">
+            Next: {{ nextSection('tidepools').label }} ↓
+          </button>
         </div>
       </div>
 
@@ -373,7 +393,8 @@ onBeforeUnmount(() => {
   @apply outline outline-1 outline-white/40;
 }
 
-.start-button {
+.start-button,
+.next-button {
   @apply self-start rounded-md border border-white px-3 py-1 opacity-80 hover:opacity-100 cursor-pointer;
 }
 
