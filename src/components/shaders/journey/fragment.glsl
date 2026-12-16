@@ -608,31 +608,41 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
     float ds2 = smoothstep(diveTime + diveTransition, diveTime, uProgress);
 
 
-    vec3 deep = vec3(.05, .05, .3);
+    // How far down we've dived through this section, 0 to 1
+    float descent = smoothstep(diveTime - diveTransition, diveTime + diveTransition, uProgress);
 
-    vec3 mid = vec3(.1, .15, .35);
+    // Screen-space coordinates (0 to 1 on each axis). The plane is bigger than the view:
+    // the camera sees about 1.535 units at 75° from 1 unit up, and the plane is 2.4 high (1.8 on phones).
+    float planeSize = uIsMobile > .5 ? 1.8 : 2.4;
+    vec2 suv = (vUv - .5) * planeSize / 1.535 + .5;
+    float sx = suv.x * uAspect;
 
+    // Water: lighter toward the surface, darker as we descend
+    vec3 surfaceColor = mix(vec3(.10, .28, .55), vec3(.04, .10, .30), descent);
+    vec3 deepColor = vec3(.01, .02, .10);
+    vec3 dive = mix(deepColor, surfaceColor, smoothstep(-.1, 1.1, suv.y));
 
-    // Adds like a watery effect but maybe let's cut it for performance...
-    // Yeah it's cool but it's just not worth it
-    // uv.x += snoise(vec3(uv * 20., 1. + ds2 * .1)) * .01;
+    // Light shafts from the surface, slanted, fading with depth
+    float shaftX = sx + suv.y * .35;
+    float shaft = ssnoise(vec3(shaftX * 3.5, 0., 21. + descent * .8)) * .5 + .5;
+    shaft = smoothstep(.5, .9, shaft) * smoothstep(.15, 1., suv.y);
+    dive += vec3(.30, .55, .85) * shaft * .26 * (1. - descent * .7);
 
-    float waterCut = .5 + sin(uv.x * .9) * (.2 + uProgress * .1);
-    waterCut = step(waterCut, .4 + ds2 - uv.y);
-
-
-    vec3 dive = vec3(uv, .5);
-    dive = deep;
-
-    // dive = mix(deep, mid, waterCut);
-
-    for (int i=0; i < 14; i++){
-        float freq = srand(vec2(float(i) / 2.)) * pow(uProgress, 1.1) * ds1;
-        float wc = .5 + sin(uv.x * freq * float(i)) * (srand(vec2(i)) + uProgress * 1.2 * (srand(vec2(i + 1))));
-        wc = step(wc, .1 * float(i) / 14. + (uProgress - .6) * 4. - uv.y);
-
-        float brightness = .2 + .6 * float(i) / 6.;
-        dive = mix(dive, mid * brightness, wc);
+    // Reef ridges along the bottom: far layers sit higher and fade into the water,
+    // near layers are darker and rise faster as we descend (parallax)
+    for (int i = 0; i < 4; i++){
+        float near = float(i) / 3.;
+        float x = sx * mix(1.4, 3.2, near) + float(i) * 13.7;
+        float ridge = ssnoise(vec3(x, float(i) * 3.1, 7.)) * .5
+            + ssnoise(vec3(x * 2.3, float(i) * 3.1, 9.)) * .3
+            + ssnoise(vec3(x * 6., float(i) * 3.1, 11.)) * .12;
+        float base = mix(.34, .04, near) + descent * mix(.05, .28, near);
+        float h = base + ridge * mix(.06, .2, near);
+        float inside = smoothstep(h + .004, h - .004, suv.y);
+        // Far ridges are hazy blue, near ones almost black
+        vec3 ridgeColor = mix(vec3(.07, .17, .38), vec3(.005, .01, .04), near);
+        ridgeColor = mix(ridgeColor, surfaceColor, .25 * (1. - near));
+        dive = mix(dive, ridgeColor, inside);
     }
 
     // stars
