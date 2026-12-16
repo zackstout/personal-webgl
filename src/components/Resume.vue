@@ -110,7 +110,7 @@ const screenfeedBullets = [
                   <div>
                     <div><b>Senior Developer</b> - Screenfeed, Minneapolis, MN</div>
                     <div class="italic opacity-80">
-                      Promoted from Front End Developer<span v-if="isDev" class="todo"> [TODO: in what year?]</span>
+                      Promoted from Front End Developer in 2025
                     </div>
                   </div>
 
@@ -133,8 +133,7 @@ const screenfeedBullets = [
 
                 <ul>
                   <li>
-                    Helped bootcamp students debug full-stack JavaScript projects.<span v-if="isDev" class="todo"> [TODO:
-                      what else? e.g. review sessions, lectures, grading]</span>
+                    Helped bootcamp students debug full-stack JavaScript projects, led review sessions and graded assignments.
                   </li>
                 </ul>
               </div>
@@ -192,7 +191,7 @@ const screenfeedBullets = [
           </p>
 
           <p>
-            I'm based in Minneapolis<span v-if="isDev" class="todo"> [TODO: and open to remote, hybrid or on-site?]</span>.
+            I'm based in Minneapolis and open to remote, hybrid or on-site work.
           </p>
 
           <p>
