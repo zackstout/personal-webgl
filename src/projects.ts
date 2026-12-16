@@ -141,8 +141,7 @@ export const projects: Project[] = [
   {
     id: "screenfeed-intros",
     kind: "professional",
-    // Draft until the summary is checked: it was written from the captures alone
-    draft: true,
+    // TODO: check the summary (it was written from the captures alone), and fill in tech and links
     context: "Screenfeed",
     title: "Intro Icon Animations",
     summary:
@@ -191,12 +190,11 @@ export const projects: Project[] = [
   {
     id: "cinematic-weather",
     kind: "professional",
-    // Draft until the summary and years are filled in
-    draft: true,
-    context: "Screenfeed · TODO: years",
+    // TODO: add to the summary who used it and the parts I owned. Then fill in tech and links.
+    context: "Screenfeed · 2025–2026",
     title: "Cinematic Weather",
     summary:
-      "A full-screen weather display for digital signage, where the sky behind the forecast matches the conditions: falling snow through pink clouds at dusk, lightning and rain at night. Over it sit the city, the current temperature, a written outlook, and the next five hours. TODO: who used it, the parts I owned, and the hardest problem I solved.",
+      "A full-screen weather display for digital signage, where the sky behind the forecast matches the conditions: falling snow through pink clouds at dusk, lightning and rain at night. Over it sit the city, the current temperature, a written outlook, and the next five hours. The hardest parts were performance and asset optimization.",
     tech: [],
     links: [],
     media: mediaIn("cinematic-weather", [
@@ -235,13 +233,14 @@ export const projects: Project[] = [
   {
     id: "villages",
     section: "villages",
-    // Draft until the page is finished and tried on a phone (notes/04-villages-cellular-automata-plan.md)
-    draft: true,
     title: "Cellular Automaton Towns",
     summary:
       "Towns that grow from a cellular automaton. Every cell follows one simple rule and sees only its eight neighbors, yet together they build walls, streets and courtyards. Click to found a settlement, and switch rules to see different kinds of towns.",
     tech: ["WebGL", "GLSL", "Three.js", "Cellular automata"],
-    links: [{ label: "Try it", href: "#/villages" }],
+    links: [
+      { label: "Read the post", href: "#/blog/cellular-automata" },
+      { label: "Try it", href: "#/villages" },
+    ],
     mediaAspect: "1 / 1",
     media: mediaIn("villages", [
       {
@@ -321,6 +320,7 @@ export const projects: Project[] = [
       "The backgrounds on this site are GLSL fragment shaders rendered with Three.js. The home page is a single shader driven by scroll position, and its Reroll button reseeds the noise to make new scenery. They grew out of earlier experiments: an underwater scene, wood grain from noise, and particles tracing a Lorenz attractor.",
     tech: ["GLSL", "Three.js", "WebGL"],
     links: [
+      { label: "Read: An Intro to Shaders", href: "#/blog/shaders" },
       {
         label: "This site's shaders",
         href: "https://github.com/zackstout/personal-webgl/tree/master/src/components/shaders",
