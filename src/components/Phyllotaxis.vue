@@ -31,6 +31,7 @@ const headCanvas = ref<HTMLCanvasElement | null>(null);
 const gridCanvas = ref<HTMLCanvasElement | null>(null);
 const landscapeCanvas = ref<HTMLCanvasElement | null>(null);
 const historyCanvas = ref<HTMLCanvasElement | null>(null);
+const zoomCanvas = ref<HTMLCanvasElement | null>(null);
 
 const runSeed = ref(1);
 const playing = ref(!reducedMotion);
@@ -39,7 +40,7 @@ const finalSeeds = ref(defaultSettings.seeds);
 const growHead = ref(true);
 
 const run = shallowRef<Run>(start(runSeed.value, settings()));
-const history = reactive<{ best: number; mean: number }[]>([]);
+const history = reactive<{ best: number; mean: number; mutation: number }[]>([]);
 
 const best = computed(() => run.value.plants[0]);
 const finished = computed(() => run.value.generation >= GENERATIONS);
@@ -61,7 +62,7 @@ function scrollListen(ev: Event) {
 
 function record() {
   const s = stats(run.value);
-  history.push({ best: s.bestTheta, mean: s.meanTheta });
+  history.push({ best: s.bestTheta, mean: s.meanTheta, mutation: run.value.mutation });
 }
 
 function restart() {
@@ -325,12 +326,62 @@ function drawHistory(p: Palette) {
   line("best", p.seed, 1, 2);
 }
 
+// The zoom: how far the best plant is from the golden angle, on a log scale, so the
+// fine-tuning after the population converges is visible. Mutation size shares the axis:
+// the best plant can only tighten as fast as mutation shrinks.
+const ZOOM_DECADES = [100, 10, 1, 0.1, 0.01, 0.001];
+
+function drawZoom(p: Palette) {
+  const c = fit(zoomCanvas.value);
+  if (!c) return;
+  const { ctx, w, h } = c;
+  const top = 6;
+  const bottom = h - 6;
+  const left = 34;
+  const hi = Math.log10(ZOOM_DECADES[0]);
+  const lo = Math.log10(ZOOM_DECADES[ZOOM_DECADES.length - 1]);
+  const x = (g: number) => left + (g / GENERATIONS) * (w - left - PAD.right);
+  const y = (d: number) => {
+    const l = Math.log10(Math.min(ZOOM_DECADES[0], Math.max(ZOOM_DECADES[ZOOM_DECADES.length - 1], d)));
+    return top + ((hi - l) / (hi - lo)) * (bottom - top);
+  };
+
+  ctx.font = "11px sans-serif";
+  ctx.textAlign = "right";
+  ZOOM_DECADES.forEach((d, i) => {
+    ctx.fillStyle = p.ink;
+    ctx.globalAlpha = 0.1;
+    ctx.fillRect(left, Math.round(y(d)), w - left - PAD.right, 1);
+    // Every other decade is labeled, so the labels don't crowd
+    if (i % 2 === 0) {
+      ctx.globalAlpha = 0.6;
+      ctx.fillText(`${d}°`, left - 6, y(d) + 4);
+    }
+  });
+  ctx.globalAlpha = 1;
+
+  const line = (value: (g: (typeof history)[number]) => number, color: string, alpha: number, width: number, dash: number[]) => {
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dash);
+    ctx.beginPath();
+    history.forEach((g, i) => (i ? ctx.lineTo(x(i), y(value(g))) : ctx.moveTo(x(i), y(value(g)))));
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+  };
+  line((g) => g.mutation, p.ink, 0.4, 1.5, [3, 3]);
+  line((g) => Math.abs(g.best - GOLDEN_ANGLE), p.seed, 1, 2, []);
+}
+
 function drawAll() {
   const p = palette();
   drawBest(p);
   drawGrid(p);
   drawLandscape(p);
   drawHistory(p);
+  drawZoom(p);
 }
 
 // ---- Loop ----
@@ -367,7 +418,7 @@ onMounted(() => {
   landscapeFor(run.value.seeds, true);
   drawAll();
   resizeObserver = new ResizeObserver(() => drawAll());
-  [headCanvas, gridCanvas, landscapeCanvas, historyCanvas].forEach((c) => c.value && resizeObserver!.observe(c.value));
+  [headCanvas, gridCanvas, landscapeCanvas, historyCanvas, zoomCanvas].forEach((c) => c.value && resizeObserver!.observe(c.value));
   raf = requestAnimationFrame(loop);
 });
 
@@ -450,6 +501,12 @@ const fmt = (n: number, digits = 3) => n.toFixed(digits);
               <figcaption class="caption">
                 Best angle (green) and average angle (faint) by generation. Dashed: the golden angle,
                 {{ fmt(GOLDEN_ANGLE) }}°.
+              </figcaption>
+              <canvas ref="zoomCanvas" class="w-full h-24 mt-3" role="img"
+                :aria-label="`Best plant's distance from the golden angle: ${fmt(Math.abs(best.theta - GOLDEN_ANGLE))} degrees`"></canvas>
+              <figcaption class="caption">
+                Zoomed in: how far the best plant is from the golden angle (green, log scale), and
+                the mutation size (dashed). Now {{ fmt(Math.abs(best.theta - GOLDEN_ANGLE)) }}° away.
               </figcaption>
             </figure>
           </div>
