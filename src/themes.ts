@@ -25,6 +25,8 @@ import graphPaperVertex from "./components/shaders/theme_11_graph_paper/vertex.g
 import graphPaperFragment from "./components/shaders/theme_11_graph_paper/fragment.glsl";
 import voronoiVertex from "./components/shaders/theme_12_voronoi/vertex.glsl";
 import voronoiFragment from "./components/shaders/theme_12_voronoi/fragment.glsl";
+import juliaVertex from "./components/shaders/theme_13_julia/vertex.glsl";
+import juliaFragment from "./components/shaders/theme_13_julia/fragment.glsl";
 
 export type Theme = {
   id: string;
@@ -261,6 +263,26 @@ const darkVoronoi = defineTheme({
   uniforms: { uBg: color(0.025, 0.025, 0.03), uFg: color(0.15, 0.15, 0.16) },
 });
 
+// A faint Julia set: its boundary as a thin line in uFg, with a soft accent glow and equipotential lines.
+// Scrolling moves c around the edge of the Mandelbrot set's main cardioid, so the shape morphs.
+const lightJulia = defineTheme({
+  id: "light_julia",
+  name: "Light Julia",
+  vertexShader: juliaVertex,
+  fragmentShader: juliaFragment,
+  mode: "light",
+  uniforms: { uBg: color(0.92, 0.92, 0.91), uFg: color(0.7, 0.7, 0.69) },
+});
+
+const darkJulia = defineTheme({
+  id: "dark_julia",
+  name: "Dark Julia",
+  vertexShader: juliaVertex,
+  fragmentShader: juliaFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.02, 0.02, 0.025), uFg: color(0.17, 0.17, 0.18) },
+});
+
 // ---- Which themes ship ----
 // The themes visitors can cycle through, in order. Comment one out to keep it off the live site.
 // The dev server always shows every theme, with the left-out ones after these, marked "(dev)".
@@ -284,6 +306,8 @@ const productionThemes: Theme[] = [
   // blueprint,
   // lightVoronoi,
   // darkVoronoi,
+  // lightJulia,
+  // darkJulia,
 ];
 
 const devOnlyThemes = allThemes
