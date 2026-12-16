@@ -6,6 +6,8 @@ import Background from "./Background.vue";
 import gsap from "gsap";
 import { storySections } from "../story";
 import { email, emailHref, linkedInUrl } from "../contact";
+import { findPost } from "../posts";
+import { isProjectShown } from "../projects";
 import {
   FIREWORK_CENTER,
   fireworkReady,
@@ -59,6 +61,11 @@ const fireworkStyle = {
 };
 // Placeholder text for unanswered questions shows in `npm run dev` only
 const isDev = import.meta.env.DEV;
+
+// Links from the story to the work behind it, each shown once its page is published
+const showCramer = !!findPost("cramer");
+const showPhyllotaxis = isProjectShown("phyllotaxis");
+const showVillages = isProjectShown("villages");
 
 const myName = "Zack Stout".toUpperCase().split("");
 
@@ -230,7 +237,10 @@ onBeforeUnmount(() => {
             I'm still climbing. Lately that means WebGL shaders (like this
             site's backgrounds) and
             <a class="p-link" href="https://github.com/zackstout/advent-of-code-2026"
-              target="_blank" rel="noopener">Advent of Code every December →</a>
+              target="_blank" rel="noopener">Advent of Code every December</a><template v-if="showCramer">.
+              One favorite:
+              <a class="p-link" href="#/blog/cramer">claw machines and Cramer's rule →</a></template><template
+              v-else> →</template>
           </p>
         </div>
       </div>
@@ -250,6 +260,11 @@ onBeforeUnmount(() => {
             passing data and layout down to what's inside it.
             <span v-if="isDev" class="todo">[TODO: one sentence on what made nested widgets hard and how you solved it.]</span>
           </p>
+          <p v-if="showPhyllotaxis">
+            Some patterns in nature are hiding in plain sight: a sunflower packs
+            its seeds by the golden angle, an angle you can
+            <a class="p-link" href="#/phyllotaxis">evolve from scratch →</a>
+          </p>
         </div>
       </div>
 
@@ -267,6 +282,12 @@ onBeforeUnmount(() => {
             shaping data structures with back-end developers, turning designs
             into working products, and, as a bootcamp TA, helping new developers
             get unstuck.
+          </p>
+          <p v-if="showVillages">
+            Good structure comes from local cooperation, not a master plan. In a
+            cellular automaton, every cell follows one simple rule and sees only
+            its neighbors, yet together they
+            <a class="p-link" href="#/villages">build towns and islands →</a>
           </p>
         </div>
       </div>

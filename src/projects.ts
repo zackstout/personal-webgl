@@ -340,6 +340,10 @@ const personal = visible.filter((p) => p.kind !== "professional");
 
 export type ProjectGroup = { title: string; projects: Project[] };
 
+// Whether a project's card shows on this build: always in development; in production,
+// once it's out of draft and has media to show. Links elsewhere on the site use this to stay in step.
+export const isProjectShown = (id: string) => visible.some((p) => p.id === id);
+
 // Groups in page order; empty groups are left out
 export const projectGroups: ProjectGroup[] = [
   { title: "Professional work", projects: professional },
