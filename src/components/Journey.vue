@@ -23,16 +23,43 @@ function scrollListen(ev: Event) {
   // @ts-ignore
   const mainHeight = mainContent.value?.getBoundingClientRect().height;
   progress.value = (ev.target as any)?.scrollTop / mainHeight;
+  updateActiveSection();
 }
 const myName = "Zack Stout".toUpperCase().split("");
 
 const isMobile = window.innerWidth < 500;
+
+const sections = [
+  { id: "start", label: "Start" },
+  { id: "stars", label: "Stars" },
+  { id: "mountains", label: "Mountains" },
+  { id: "forests", label: "Forests" },
+  { id: "villages", label: "Villages" },
+  { id: "tidepools", label: "Tide pools" },
+  { id: "depths", label: "Depths" },
+];
+
+const activeSection = ref(sections[0].id);
+
+// Active section is the last one whose top has passed the middle of the viewport
+function updateActiveSection() {
+  const wrapper = scrollWrapper.value as HTMLElement | null;
+  if (!wrapper) return;
+  const threshold = wrapper.getBoundingClientRect().top + wrapper.clientHeight / 2;
+  let current = sections[0].id;
+  for (const { id } of sections) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top <= threshold) current = id;
+  }
+  activeSection.value = current;
+}
 
 function clickIcon(id: string) {
   gsap.to(scrollWrapper.value, { scrollTo: `#${id}` });
 }
 
 onMounted(() => {
+  updateActiveSection();
   eventBus.on("scrollTop", () => {
     clickIcon("start");
   });
@@ -47,30 +74,26 @@ onMounted(() => {
     ref="scrollWrapper"
     @scroll="scrollListen"
   >
-    <!-- Left icon sidebar: -->
-    <div
-      class="fixed left-0 top-0 h-full sidebar flex flex-col items-center justify-center space-y-4"
+    <!-- Left sidebar: one dot per section -->
+    <nav
+      class="fixed left-0 top-0 h-full sidebar flex items-center justify-center"
+      aria-label="Sections"
     >
-      <!-- Oooh but not quite... we don't want it at top... I guess we could use same padding hack... or just go to GSAP and/or compute..?? -->
-      <!-- Yes padding works! -->
-      <!-- <a class="icon" href="#start">H</a> -->
-
-      <!-- note/todo: these don't go to sections anymore, like in html -->
-
-      <!-- Huh not working... -->
-      <div class="icon" @click="clickIcon('stars')">✨</div>
-      <div class="icon" @click="clickIcon('mountains')">⛰️</div>
-      <div class="icon" @click="clickIcon('forests')">🌳</div>
-      <div class="icon" @click="clickIcon('villages')">🏛️</div>
-      <div class="icon" @click="clickIcon('tidepools')">🔍</div>
-      <div class="icon" @click="clickIcon('depths')">🤿</div>
-      <!-- <a class="icon" href="#stars">✨</a> -->
-      <!-- <a class="icon" href="#mountains">⛰️</a>
-      <a class="icon" href="#forests">🌳</a>
-      <a class="icon" href="#villages">🏙️</a>
-      <a class="icon" href="#tidepools">🔍</a>
-      <a class="icon" href="#depths">🤿</a> -->
-    </div>
+      <div class="relative flex flex-col items-center space-y-3">
+        <div class="absolute top-3 bottom-3 left-1/2 -translate-x-1/2 w-px bg-white/25"></div>
+        <button
+          v-for="section in sections"
+          :key="section.id"
+          class="dot-button group"
+          :title="section.label"
+          :aria-label="section.label"
+          :aria-current="section.id === activeSection ? 'true' : undefined"
+          @click="clickIcon(section.id)"
+        >
+          <span class="dot" :class="{ 'dot-active': section.id === activeSection }"></span>
+        </button>
+      </div>
+    </nav>
 
     <!-- Main content: -->
     <div
@@ -337,8 +360,16 @@ onMounted(() => {
 </template>
 
 <style scoped lang="postcss">
-.icon {
-  @apply w-10 h-10 flex items-center justify-center rounded-full border border-white cursor-pointer opacity-90 hover:opacity-100 hover:scale-[1.05] transition-all;
+.dot-button {
+  @apply relative w-6 h-6 flex items-center justify-center cursor-pointer;
+}
+
+.dot {
+  @apply w-2 h-2 rounded-full bg-white/60 transition-all duration-300 group-hover:bg-white group-hover:scale-125;
+}
+
+.dot-active {
+  @apply w-3 h-3 bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)];
 }
 
 .section {
