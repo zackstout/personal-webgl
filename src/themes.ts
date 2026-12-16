@@ -52,58 +52,90 @@ export function accentFor(page: ThemedPage, mode: Theme["mode"]): Accent {
   return mode === "light" ? { ...accent, ...light } : accent;
 }
 
-export const themes: Theme[] = [
-  {
-    id: "sunset",
-    name: "Sunset",
-    vertexShader: sunsetVertex,
-    fragmentShader: sunsetFragment,
-    mode: "dark",
-  },
-  {
-    id: "dark_dither",
-    name: "Dark Dither",
-    vertexShader: ditherVertex,
-    fragmentShader: ditherFragment,
-    mode: "dark",
-    uniforms: { uBg: color(0.025, 0.025, 0.025), uFg: color(0.13, 0.13, 0.13) },
-  },
-  {
-    id: "light_crosses",
-    name: "Light Crosses",
-    vertexShader: crossesVertex,
-    fragmentShader: crossesFragment,
-    mode: "light",
-    uniforms: { uBg: color(0.92, 0.92, 0.92), uFg: color(0.7, 0.7, 0.7) },
-  },
-  {
-    id: "dark_crosses",
-    name: "Dark Crosses",
-    vertexShader: crossesVertex,
-    fragmentShader: crossesFragment,
-    mode: "dark",
-    uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.3, 0.3, 0.3) },
-  },
-  {
-    id: "light_topography",
-    name: "Light Topography",
-    vertexShader: topographyVertex,
-    fragmentShader: topographyFragment,
-    mode: "light",
-    uniforms: { uBg: color(0.92, 0.91, 0.89), uFg: color(0.66, 0.65, 0.63) },
-  },
-  {
-    id: "dark_topography",
-    name: "Dark Topography",
-    vertexShader: topographyVertex,
-    fragmentShader: topographyFragment,
-    mode: "dark",
-    uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.24, 0.24, 0.24) },
-  },
+// ---- Theme definitions. Every theme is compiled, whether or not it ships. ----
+
+// Every defined theme, in definition order; the dev server shows them all
+const allThemes: Theme[] = [];
+
+function defineTheme(theme: Theme) {
+  allThemes.push(theme);
+  return theme;
+}
+
+const sunset = defineTheme({
+  id: "sunset",
+  name: "Sunset",
+  vertexShader: sunsetVertex,
+  fragmentShader: sunsetFragment,
+  mode: "dark",
+});
+
+const darkDither = defineTheme({
+  id: "dark_dither",
+  name: "Dark Dither",
+  vertexShader: ditherVertex,
+  fragmentShader: ditherFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.025, 0.025, 0.025), uFg: color(0.13, 0.13, 0.13) },
+});
+
+const lightCrosses = defineTheme({
+  id: "light_crosses",
+  name: "Light Crosses",
+  vertexShader: crossesVertex,
+  fragmentShader: crossesFragment,
+  mode: "light",
+  uniforms: { uBg: color(0.92, 0.92, 0.92), uFg: color(0.7, 0.7, 0.7) },
+});
+
+const darkCrosses = defineTheme({
+  id: "dark_crosses",
+  name: "Dark Crosses",
+  vertexShader: crossesVertex,
+  fragmentShader: crossesFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.3, 0.3, 0.3) },
+});
+
+const lightTopography = defineTheme({
+  id: "light_topography",
+  name: "Light Topography",
+  vertexShader: topographyVertex,
+  fragmentShader: topographyFragment,
+  mode: "light",
+  uniforms: { uBg: color(0.92, 0.91, 0.89), uFg: color(0.66, 0.65, 0.63) },
+});
+
+const darkTopography = defineTheme({
+  id: "dark_topography",
+  name: "Dark Topography",
+  vertexShader: topographyVertex,
+  fragmentShader: topographyFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.24, 0.24, 0.24) },
+});
+
+// ---- Which themes ship ----
+// The themes visitors can cycle through, in order. Comment one out to keep it off the live site.
+// The dev server always shows every theme, with the left-out ones after these, marked "(dev)".
+const productionThemes: Theme[] = [
+  sunset,
+  darkDither,
+  lightCrosses,
+  darkCrosses,
+  lightTopography,
+  darkTopography,
 ];
 
+const devOnlyThemes = allThemes
+  .filter((t) => !productionThemes.includes(t))
+  .map((t) => ({ ...t, name: `${t.name} (dev)` }));
+
+export const themes: Theme[] = import.meta.env.DEV ? [...productionThemes, ...devOnlyThemes] : productionThemes;
+
 const STORAGE_KEY = "themeId";
-// Most visitors never switch themes, so default to the most readable one
+// Most visitors never switch themes, so default to the most readable one.
+// If it's left out of productionThemes, the first theme in the list is used instead.
 const DEFAULT_THEME_ID = "dark_crosses";
 
 function loadThemeIndex() {
