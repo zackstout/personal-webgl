@@ -32,7 +32,7 @@ function scrollTop() {
 }
 
 // "/villages" with the slash: the Home page's own section is "#villages"
-const otherPages = ["blog", "resume", "projects", "photos", "/villages"];
+const otherPages = ["blog", "resume", "projects", "photos", "/villages", "/phyllotaxis"];
 
 const isJourney = ref(
   !otherPages.some((p) => window.location.href.includes(p))

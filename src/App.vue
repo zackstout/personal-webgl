@@ -15,6 +15,8 @@ import Projects from "./components/Projects.vue";
 import NotFound from "./components/NotFound.vue";
 //@ts-ignore
 import Villages from "./components/Villages.vue";
+//@ts-ignore
+import Phyllotaxis from "./components/Phyllotaxis.vue";
 import gsap from "gsap";
 import { currentTheme } from "./themes";
 
@@ -43,6 +45,7 @@ const routes: Record<string, any> = {
   "/blog": Blog,
   "/projects": Projects,
   "/villages": Villages,
+  "/phyllotaxis": Phyllotaxis,
 };
 const currentPath = ref(window.location.hash);
 
@@ -70,7 +73,7 @@ const currentView = computed(() => {
 });
 
 // Only these views render the theme background; the rest keep their own dark backgrounds
-const themedViews = [Resume, Blog, Projects, Villages];
+const themedViews = [Resume, Blog, Projects, Villages, Phyllotaxis];
 
 // Themed pages get the theme button; Home gets a reroll for its own scenery
 const headerBgAction = computed(() => {
