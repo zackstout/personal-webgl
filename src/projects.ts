@@ -69,14 +69,16 @@ export const projects: Project[] = [
     summary:
       "A post about recreating the phases of the moon in code: modeling each phase as one circle cutting another, driving the motion with the tangent function, and rendering it with SVG masks.",
     tech: ["SVG", "TypeScript", "Trigonometry"],
-    links: [{ label: "Read the post", href: "#/blog/moon" }],
-    mediaAspect: "1 / 1",
+    links: [
+      { label: "Read the post", href: "#/blog/moon" },
+      { label: "Try it", href: "#/moon" },
+    ],
+    mediaAspect: "16 / 9",
     media: mediaIn("moon-phases", [
       {
         file: "phases.mp4",
         poster: "phases.jpg",
-        alt: "The moon cycling from new to full and back, one circle sliding across another",
-        pending: true,
+        alt: "The moon cycling through its phases, its shadow cut by a second circle that slides out to infinity and back",
       },
     ]),
     year: 2024,

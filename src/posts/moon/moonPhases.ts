@@ -154,3 +154,18 @@ export const drawTangentGraph = (canvasEl: HTMLCanvasElement) => {
 
   ctx.stroke();
 };
+
+// The shadow for one moment of the cycle, for a moon of radius r centered at the origin.
+// t runs from 0 to 1 over one cycle: 0 is a full moon and 0.5 is new, as in the post's grid.
+// The shadow circle always passes through the moon's top and bottom, and its center slides
+// out along the tangent, off to infinity at the half moons and back in from the other side.
+export const moonShadow = (t: number, r: number) => {
+  const phase = ((t % 1) + 1) % 1;
+  // Between the half moons, start from a lit moon and cut the shadow out of it
+  const invert = phase >= 0.25 && phase < 0.75;
+  // Cap the offset near the half moons, where the tangent blows up. At 500 radii the shadow's
+  // edge is straight to within a fraction of a pixel.
+  const cap = r * 500;
+  const offset = Math.max(-cap, Math.min(cap, r * Math.tan(2 * Math.PI * phase)));
+  return { invert, offset, radius: Math.hypot(offset, r) };
+};

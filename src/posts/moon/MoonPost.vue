@@ -229,6 +229,11 @@ onMounted(() => {
       <a href="https://github.com/zackstout/lunar-phases/blob/master/index.html">here</a>.
     </p>
 
+    <p>
+      You can also <a href="#/moon">watch it animate</a>, with the second circle drawn in as it slides out to infinity and
+      back.
+    </p>
+
     <!-- <img src="../../assets/blog/moon/4.png" /> -->
   </div>
 </template>
