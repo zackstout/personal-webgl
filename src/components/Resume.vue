@@ -18,10 +18,20 @@ const isMobile = window.innerWidth < 500;
 // Strongest first within each group
 const skills = [
   { label: "Languages", items: ["TypeScript", "JavaScript", "HTML", "CSS / Sass", "Python"] },
-  { label: "Front end", items: ["Vue 3", "Nuxt", "Pinia", "Vue Router", "React", "Tailwind CSS", "Responsive design"] },
-  { label: "Graphics & motion", items: ["WebGL", "Three.js", "GLSL shaders", "GSAP", "SVG", "HTML Canvas", "Data visualization"] },
-  { label: "Back end & data", items: ["Node", "Express", "REST APIs", "SQL databases"] },
-  { label: "Tools & practice", items: ["Git & GitHub", "Vite", "Webpack", "Testing", "Performance optimization", "Implementing designs"] },
+  { label: "Front end", items: ["Vue 3", "Pinia", "Vue Router", "React", "Tailwind CSS", "Responsive design"] },
+  { label: "Graphics & motion", items: ["WebGL", "Three.js", "GLSL shaders", "GSAP", "SVG", "HTML Canvas", "D3.js"] },
+  { label: "Back end", items: ["Node", "Express", "REST APIs"] },
+  { label: "Problem solving", items: ["Data structures & algorithms", "Competitive programming (Advent of Code)"] },
+  { label: "Tools & practice", items: ["Git & GitHub", "Vite", "Webpack", "Vitest", "Jest", "Performance optimization", "Implementing designs"] },
+];
+
+const screenfeedBullets = [
+  "Built a Canva-style editor that lets customers design their own digital signage: a canvas of drag-and-drop widgets, each configurable in many ways.",
+  "Designed and built the editor's data connections, so widget text and values update live from sources like Google Sheets and uploaded CSVs. This included the UX for attaching a data source to any element on the canvas.",
+  "Solved the hard cases of recursive, nested widgets in the editor.",
+  "Implemented designs for digital signage products, working with back-end developers to shape the data structures behind them.",
+  "Kept products responsive across screen sizes and fast on low-powered signage playback devices.",
+  "Built shared solutions used across products, such as data refreshing; migrated state management from Vuex to Pinia; created detailed SVG and Canvas animations with GSAP.",
 ];
 
 // Assembled at runtime so the address doesn't appear as one string for scrapers
@@ -88,12 +98,18 @@ const emailHref = `mailto:${email}`;
             <div class="text-lg uppercase font-bold">work experience</div>
 
             <div class="space-y-4">
-              <div class="flex justify-between">
-                <div>
-                  <div><b>Front End Developer</b> - Screenfeed, Minneapolis, MN</div>
+              <div>
+                <div class="flex justify-between">
+                  <div>
+                    <div><b>Front End Developer</b> - Screenfeed, Minneapolis, MN</div>
+                  </div>
+
+                  <div class="italic shrink-0 pl-4">Oct 2018 - Nov 2026</div>
                 </div>
 
-                <div class="italic shrink-0 pl-4">Oct 2018 - Nov 2026</div>
+                <ul>
+                  <li v-for="bullet in screenfeedBullets" :key="bullet">{{ bullet }}</li>
+                </ul>
               </div>
 
               <div class="flex justify-between">
