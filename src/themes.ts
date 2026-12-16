@@ -23,6 +23,8 @@ import auroraVertex from "./components/shaders/theme_10_aurora/vertex.glsl";
 import auroraFragment from "./components/shaders/theme_10_aurora/fragment.glsl";
 import graphPaperVertex from "./components/shaders/theme_11_graph_paper/vertex.glsl";
 import graphPaperFragment from "./components/shaders/theme_11_graph_paper/fragment.glsl";
+import voronoiVertex from "./components/shaders/theme_12_voronoi/vertex.glsl";
+import voronoiFragment from "./components/shaders/theme_12_voronoi/fragment.glsl";
 
 export type Theme = {
   id: string;
@@ -239,6 +241,26 @@ const blueprint = defineTheme({
   uniforms: { uBg: color(0.035, 0.075, 0.15), uFg: color(0.3, 0.42, 0.58) },
 });
 
+// Muted stained glass: large Voronoi cells faintly tinted with the page accents, with thin edges in uFg.
+// The cells and their tints shift slowly as you scroll.
+const lightVoronoi = defineTheme({
+  id: "light_voronoi",
+  name: "Light Voronoi",
+  vertexShader: voronoiVertex,
+  fragmentShader: voronoiFragment,
+  mode: "light",
+  uniforms: { uBg: color(0.92, 0.92, 0.91), uFg: color(0.74, 0.74, 0.73) },
+});
+
+const darkVoronoi = defineTheme({
+  id: "dark_voronoi",
+  name: "Dark Voronoi",
+  vertexShader: voronoiVertex,
+  fragmentShader: voronoiFragment,
+  mode: "dark",
+  uniforms: { uBg: color(0.025, 0.025, 0.03), uFg: color(0.15, 0.15, 0.16) },
+});
+
 // ---- Which themes ship ----
 // The themes visitors can cycle through, in order. Comment one out to keep it off the live site.
 // The dev server always shows every theme, with the left-out ones after these, marked "(dev)".
@@ -260,6 +282,8 @@ const productionThemes: Theme[] = [
   // aurora,
   // graphPaper,
   // blueprint,
+  // lightVoronoi,
+  // darkVoronoi,
 ];
 
 const devOnlyThemes = allThemes
