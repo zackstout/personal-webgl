@@ -5,6 +5,7 @@ import { onMounted, ref } from "vue";
 import Background from "./Background.vue";
 import gsap from "gsap";
 import { storySections } from "../story";
+import { email, emailHref, linkedInUrl } from "../contact";
 
 // TODO: "make "scroll on to ..." a button to go next"
 
@@ -100,7 +101,16 @@ onMounted(() => {
           <!-- <span v-for="c in myName" :key="c">{{ c }}</span> -->
           {{ myName.join("") }}
         </p>
-        <p class="text-2xl opacity-90 leading-tight">Creative Developer</p>
+        <p class="text-2xl opacity-90 leading-tight">Creative front-end developer</p>
+        <p class="text-lg opacity-90 leading-snug">
+          8 years building digital signage software at Screenfeed.
+          Looking for my next role.
+        </p>
+        <div class="headline-links flex flex-wrap gap-x-5 gap-y-1">
+          <a :href="emailHref">{{ email }}</a>
+          <a href="#/projects">See my work →</a>
+          <a :href="linkedInUrl" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
         <div class="leading-tight opacity-80 flex flex-col space-y-3">
           <p>👋 Thanks for stopping by!</p>
           <p>
@@ -111,8 +121,8 @@ onMounted(() => {
           </p>
 
           <p>
-            I'm a front-end developer in Minneapolis, looking for my next role. I
-            love being with my dog, playing music, and exploring the outdoors.
+            I live in Minneapolis, and I love being with my dog, playing music,
+            and exploring the outdoors.
           </p>
 
           <p>Scroll on to learn more about my journey in software...</p>
@@ -368,6 +378,11 @@ onMounted(() => {
 
 .section {
   @apply flex flex-col space-y-3 py-[27vh];
+}
+
+.headline-links a {
+  @apply underline;
+  color: var(--link-color);
 }
 
 .p-link {

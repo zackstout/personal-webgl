@@ -3,6 +3,7 @@ import { eventBus } from "../eventbus";
 import { onMounted, ref } from "vue";
 // @ts-ignore
 import ThemeBackground from "./ThemeBackground.vue";
+import { email, emailHref, linkedInUrl, gitHubUrl } from "../contact";
 
 const progress = ref(0);
 const mainContent = ref(null);
@@ -34,9 +35,6 @@ const screenfeedBullets = [
   "Built shared solutions used across products, such as data refreshing; migrated state management from Vuex to Pinia; created detailed SVG and Canvas animations with GSAP.",
 ];
 
-// Assembled at runtime so the address doesn't appear as one string for scrapers
-const email = ["zackstout", "gmail.com"].join("@");
-const emailHref = `mailto:${email}`;
 </script>
 
 <template>
@@ -178,8 +176,7 @@ const emailHref = `mailto:${email}`;
 
           <p>
             Here I am on
-            <a href="https://www.linkedin.com/in/zack-stout-01/">LinkedIn</a> and <a
-              href="https://www.github.com/zackstout">Github</a>.
+            <a :href="linkedInUrl">LinkedIn</a> and <a :href="gitHubUrl">GitHub</a>.
           </p>
         </div>
       </div>
