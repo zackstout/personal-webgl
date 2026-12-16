@@ -286,12 +286,14 @@ export const projects: Project[] = [
   },
 ];
 
-// Drafts and pending media show up in `npm run dev` but never in a production build
+// Drafts and pending media show up in `npm run dev` but never in a production build,
+// and neither does a card left with no screenshot or video to show
 const visible = import.meta.env.DEV
   ? projects
   : projects
       .filter((p) => !p.draft)
-      .map((p) => ({ ...p, media: p.media?.filter((m) => !m.pending) }));
+      .map((p) => ({ ...p, media: p.media?.filter((m) => !m.pending) }))
+      .filter((p) => p.media && p.media.length > 0);
 
 const sectionOrder = storySections.map((s) => s.id);
 
