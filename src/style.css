@@ -9,6 +9,12 @@ html, body, #app {
   margin: 0;
   overflow: hidden;
 }
+
+/* Site-wide type. Tailwind's text-* sizes are rem-based, so they aren't affected by this. */
+body {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.82rem;
+}
 :root {
   --text-color: rgb(255, 255, 255);
   --text-main: rgb(230, 230, 230);

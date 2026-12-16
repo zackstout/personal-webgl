@@ -502,10 +502,7 @@ li:first-child {
 .main {
   @apply px-40;
   overflow-x: hidden;
-  font-size: 0.82rem;
   color: var(--text-main);
-  font-family: 'IBM Plex Mono';
-
 }
 
 .post {

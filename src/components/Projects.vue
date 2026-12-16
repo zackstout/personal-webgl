@@ -126,9 +126,6 @@ a {
 .main {
   @apply px-40;
   color: var(--text-main);
-  font-size: 0.82rem;
-  font-family: 'IBM Plex Mono';
-
 }
 
 @media (max-width: 500px) {

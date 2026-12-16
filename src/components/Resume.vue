@@ -219,8 +219,6 @@ ul {
 
 .main {
   @apply px-40;
-  font-family: 'IBM Plex Mono';
-  font-size: 0.82rem;
   color: var(--text-main);
 }
 
