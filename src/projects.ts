@@ -330,6 +330,10 @@ export const projects: Project[] = [
     mediaAspect: "16 / 9",
     media: mediaIn("shaders", [
       {
+        file: "mandelbrot.webp",
+        alt: "The Mandelbrot set drawn by a fragment shader, from the post An Intro to Shaders: the black set, its edge lit in blue and gold where nearby points escape",
+      },
+      {
         file: "home-scroll.mp4",
         poster: "home-scroll.jpg",
         alt: "Scrolling the home page as the scenery shifts from section to section",

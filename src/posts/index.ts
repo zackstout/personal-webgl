@@ -130,6 +130,16 @@ const posts: Post[] = [
     draft: true,
     component: defineAsyncComponent(() => import("./hyperbolic/HyperbolicPost.vue")),
   },
+  {
+    slug: "paths",
+    title: "Finding the Shortest Path",
+    date: "2026-12-16",
+    summary:
+      "BFS, Dijkstra and A* are one algorithm with three different queues. What each one is for, and why A* can guess and still be exact.",
+    section: "mountains",
+    draft: true,
+    component: defineAsyncComponent(() => import("./paths/PathsPost.vue")),
+  },
 ];
 
 // Drafts show up in `npm run dev` but never in a production build. Newest first.
