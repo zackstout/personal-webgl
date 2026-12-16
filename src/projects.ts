@@ -97,8 +97,12 @@ export const projects: Project[] = [
       { label: "2023", href: "https://github.com/zackstout/aoc-2023" },
       { label: "2022", href: "https://github.com/zackstout/advent-of-code-2022" },
     ],
-    mediaAspect: "16 / 10",
+    mediaAspect: "4 / 3",
     media: mediaIn("advent-of-code", [
+      {
+        file: "cramer.webp",
+        alt: "Cramer's rule as geometry, from the 2024 Day 13 post: two gold parallelograms of equal area, built from the button vectors A and B and the prize C",
+      },
       {
         file: "solution.webp",
         alt: "One day's solution beside its written reflection",
