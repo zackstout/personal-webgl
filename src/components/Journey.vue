@@ -324,7 +324,7 @@ onBeforeUnmount(() => {
             <a class="p-link" href="https://github.com/zackstout/bard">Shakespeare</a>,
             <a class="p-link" href="https://github.com/zackstout/learn-flags">flags of the world</a>,
             <a class="p-link" href="https://github.com/zackstout/three-shaders">shaders</a>,
-            <a class="p-link" href="https://github.com/zackstout/aoc-2023">algorithm puzzles</a>.
+            <a class="p-link" href="https://github.com/zackstout/advent-of-code-2026">algorithm puzzles</a>.
             Also Greek tragedy, checkmating patterns, tilings of the plane,
             seabirds, gardening and <i>Sonnets to Orpheus</i>.
           </p>

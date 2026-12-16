@@ -12,9 +12,11 @@ const props = defineProps<{
 
 const bgButton = computed(() =>
   props.bgAction === "reroll"
-    ? { label: "Reroll", title: "Reroll the scenery", onClick: rerollJourney }
+    ? { label: "Reroll", shortLabel: "Reroll", title: "Reroll the scenery", onClick: rerollJourney }
     : {
         label: currentTheme.value.name,
+        // Theme names are too long to fit beside the nav on phones
+        shortLabel: "Theme",
         title: `Change background (current: ${currentTheme.value.name})`,
         onClick: nextTheme,
       }
@@ -68,19 +70,35 @@ onMounted(() => {
 
 <template>
   <div class="fixed top-0 left-0 w-full h-[15vh] flex justify-between items-center gap-4 z-[1000] header">
-    <!-- Logo thing: -->
+    <!-- The name on wider screens. Phones have no room for it beside the nav, so the background button takes its slot -->
     <div @click="scrollTop" v-if="isJourney"
-      class="flex justify-center items-center shrink-0 whitespace-nowrap cursor-pointer opacity-80 hover:opacity-90"
+      class="flex justify-center items-center shrink-0 whitespace-nowrap cursor-pointer opacity-80 hover:opacity-90 max-[500px]:hidden"
       aria-label="Zack Stout, back to top">
-      <!-- Initials on phones, to leave room for the nav -->
-      <span class="max-[500px]:hidden">ZACK STOUT</span><span class="hidden max-[500px]:inline">ZS</span>
+      ZACK STOUT
     </div>
 
     <a href="#start" v-else
-      class="flex justify-center items-center shrink-0 whitespace-nowrap cursor-pointer opacity-80 hover:opacity-90"
+      class="flex justify-center items-center shrink-0 whitespace-nowrap cursor-pointer opacity-80 hover:opacity-90 max-[500px]:hidden"
       aria-label="Zack Stout, home">
-      <span class="max-[500px]:hidden">ZACK STOUT</span><span class="hidden max-[500px]:inline">ZS</span>
+      ZACK STOUT
     </a>
+
+    <!-- Phones: the background button, with a short label (none on the narrowest), where the name would be.
+         An empty span holds the slot when there's no button, so the nav stays on the right. -->
+    <span class="hidden max-[500px]:flex shrink-0">
+      <button
+        v-if="bgAction"
+        class="bg-btn"
+        :class="{ 'invisible !opacity-0': bgButtonHidden }"
+        :aria-hidden="bgButtonHidden"
+        :title="bgButton.title"
+        :aria-label="bgButton.title"
+        @click="bgButton.onClick"
+      >
+        <span class="text-lg leading-none">↻</span>
+        <span class="max-[360px]:hidden">{{ bgButton.shortLabel }}</span>
+      </button>
+    </span>
 
 
     <!-- Nav: -->
@@ -93,7 +111,7 @@ onMounted(() => {
       <a href="#/resume" class="cursor-pointer hover:opacity-90" :class="activeClass('resume')">About</a>
       <button
         v-if="bgAction"
-        class="inline-flex items-center gap-1.5 uppercase opacity-60 hover:opacity-90 border border-current rounded-md px-2 py-1 transition-[opacity,visibility] duration-500"
+        class="bg-btn max-[500px]:!hidden"
         :class="{ 'invisible !opacity-0': bgButtonHidden }"
         :aria-hidden="bgButtonHidden"
         :title="bgButton.title"
@@ -101,7 +119,7 @@ onMounted(() => {
         @click="bgButton.onClick"
       >
         <span class="text-lg leading-none">↻</span>
-        <span class="max-[500px]:hidden">{{ bgButton.label }}</span>
+        <span>{{ bgButton.label }}</span>
       </button>
       <!-- <a
         href="#/photos"
@@ -122,7 +140,11 @@ onMounted(() => {
   @apply px-16 text-[0.8rem];
 }
 
-/* Tighter spacing on phones, so the initials and every nav item fit on one line */
+.bg-btn {
+  @apply inline-flex items-center gap-1.5 uppercase opacity-60 hover:opacity-90 border border-current rounded-md px-2 py-1 transition-[opacity,visibility] duration-500 whitespace-nowrap;
+}
+
+/* Tighter spacing on phones, so the background button and every nav item fit on one line */
 @media (max-width: 500px) {
   .nav {
     @apply space-x-3;

@@ -25,6 +25,14 @@ import { bitsOf, countingOrder } from "./elementary";
   gap: 0.25rem;
 }
 
+/* Phones: eight columns leave each case too narrow for its tiles, so wrap to two rows of four */
+@media (max-width: 560px) {
+  .cases {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 0.4rem;
+  }
+}
+
 .case {
   display: flex;
   flex-direction: column;
