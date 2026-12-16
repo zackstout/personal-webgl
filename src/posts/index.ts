@@ -34,7 +34,6 @@ const posts: Post[] = [
     summary:
       "Advent of Code 2024, Day 13: each claw machine is a 2×2 linear system, and Cramer's rule solves it in one step, even when the prize is 10 trillion units away.",
     section: "mountains",
-    draft: true,
     component: defineAsyncComponent(() => import("./cramer/CramerPost.vue")),
   },
   {
