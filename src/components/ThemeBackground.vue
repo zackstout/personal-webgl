@@ -4,14 +4,9 @@ import * as THREE from "three";
 import { clearThree } from "../utils";
 import { currentTheme } from "../themes";
 
-const props = withDefaults(
-  defineProps<{
-    progress: number;
-    // Plane height on mobile (desktop is always 1.6)
-    mobileSize?: number;
-  }>(),
-  { mobileSize: 1.5 }
-);
+const props = defineProps<{
+  progress: number;
+}>();
 
 const bg = ref<HTMLDivElement | null>(null);
 
@@ -35,7 +30,8 @@ const uniforms = {
 };
 
 function createGeometry() {
-  const size = isMobile() ? props.mobileSize : 1.6;
+  // Plane height. The camera sees about 1.53 units at 75°, so 1.5 just fills a phone screen.
+  const size = isMobile() ? 1.5 : 1.6;
   return new THREE.PlaneGeometry(size * aspectRatio(), size, 80, 80);
 }
 
