@@ -1,4 +1,5 @@
 import { StorySectionId, storySections } from "./story";
+import { findPost } from "./posts";
 
 export type ProjectLink = {
   label: string;
@@ -54,6 +55,12 @@ export type Project = {
   year?: number;
 };
 
+// A post that exists and isn't a draft (findPost already hides drafts in production)
+const isPublished = (slug: string) => {
+  const post = findPost(slug);
+  return !!post && !post.draft;
+};
+
 export const projects: Project[] = [
   {
     id: "moon-phases",
@@ -75,15 +82,23 @@ export const projects: Project[] = [
     year: 2024,
   },
   {
-    id: "advent-of-code-2026",
+    id: "advent-of-code",
     section: "mountains",
-    title: "Advent of Code 2026",
+    title: "Advent of Code",
     summary:
-      "My solutions to this year's Advent of Code (in progress), a yearly set of increasingly hard algorithm puzzles, with a written reflection on each day. I write them by hand to keep my fundamentals sharp.",
-    tech: ["JavaScript", "Data structures & algorithms"],
-    links: [{ label: "Code", href: "https://github.com/zackstout/advent-of-code-2026" }],
+      "Five Decembers of Advent of Code, a yearly set of increasingly hard algorithm puzzles, solved by hand to keep my fundamentals sharp. This year's solutions come with a written reflection on each day.",
+    tech: ["JavaScript", "TypeScript", "Data structures & algorithms"],
+    links: [
+      // Posts about single puzzles show up here once they're published
+      ...(isPublished("cramer") ? [{ label: "Read: Cramer's rule", href: "#/blog/cramer" }] : []),
+      { label: "2026", href: "https://github.com/zackstout/advent-of-code-2026" },
+      { label: "2025", href: "https://github.com/zackstout/aoc-2025" },
+      { label: "2024", href: "https://github.com/zackstout/advent-of-code-2024" },
+      { label: "2023", href: "https://github.com/zackstout/aoc-2023" },
+      { label: "2022", href: "https://github.com/zackstout/advent-of-code-2022" },
+    ],
     mediaAspect: "16 / 10",
-    media: mediaIn("advent-of-code-2026", [
+    media: mediaIn("advent-of-code", [
       {
         file: "solution.webp",
         alt: "One day's solution beside its written reflection",
