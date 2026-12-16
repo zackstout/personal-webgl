@@ -706,9 +706,9 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
                 // Bends left or right as it swims
                 float curl = (r2 - .5) * 6.;
                 float bodyLength = .07 + .07 * r3;
-                // Distance swum so far: a quick start that eases into a glide
-                float swum = (.22 + .2 * r4) * (1. - pow(1. - t, 1.7));
-                float fade = 1. - smoothstep(.5, 1., t);
+                // Distance swum so far: shoots out, then eases into a glide
+                float swum = (.22 + .2 * r4) * (1. - pow(1. - t, 5.));
+                float fade = 1. - smoothstep(.2, .5, t);
 
                 // Skip eels nowhere near this pixel
                 vec2 headDir = vec2(cos(heading + curl * swum * .5), sin(heading + curl * swum * .5));
@@ -741,8 +741,11 @@ float hillCut = -.6 + pow(ts1, .02) - uv.y;
                     prev = point;
                 }
 
-                // Gold heads, cooling toward the water's blue as they swim away
-                vec3 col = mix(vec3(1., .78, .35), vec3(.45, .8, 1.), smoothstep(.2, .9, t));
+                // Gold heads, turning as they swim away: about half to the water's blue,
+                // the rest to a green moray's yellow-green, picked anew each burst
+                float r5 = rand(vec2(fi, 41. + uBurstSeed));
+                vec3 swimCol = r5 < .5 ? vec3(.45, .8, 1.) : vec3(.55, .85, .3);
+                vec3 col = mix(vec3(1., .78, .35), swimCol, smoothstep(.05, .3, t));
                 c += col * bodyGlow * fade * 1.6;
             }
         }

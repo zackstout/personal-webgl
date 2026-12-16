@@ -76,7 +76,7 @@ export function launchFirework() {
     { burst: 0 },
     {
       burst: 1,
-      duration: 3.2,
+      duration: 2.2,
       ease: "none",
       onComplete: () => {
         fireworkState.burst = 0;
