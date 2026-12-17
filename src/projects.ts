@@ -54,6 +54,8 @@ export type Project = {
   mediaAspect?: string;
   // Only shown in development, for cards that aren't ready to publish
   draft?: boolean;
+  // Publish the card even with no screenshot or video to show yet
+  showWithoutMedia?: boolean;
   // Orders projects outside the story, newest first
   year?: number;
 };
@@ -116,25 +118,25 @@ export const projects: Project[] = [
     year: 2026,
   },
   {
-    id: "screenfeed-editor",
+    id: "cinematic-weather",
     kind: "professional",
-    context: "Screenfeed · 2018–2026",
-    title: "Signage Editor",
+    // TODO: add to the summary who used it and the parts I owned. Then fill in tech and links.
+    context: "Screenfeed · 2025–2026",
+    title: "Cinematic Weather",
     summary:
-      "A Canva-style editor for building digital signage: drag configurable widgets onto a canvas, then connect their text and values to live data from Google Sheets or uploaded CSVs. I designed and built the data connections and their UX, and solved the tricky cases of nested, recursive widgets. The code is proprietary, so there's no repo to share.",
-    tech: ["Vue", "Pinia", "Recursive data structures", "UX design"],
-    links: [{ label: "More on my About page", href: "#/resume" }],
-    mediaAspect: "16 / 10",
-    media: mediaIn("screenfeed-editor", [
+      "A full-screen weather display for digital signage, where the sky behind the forecast matches the conditions: falling snow through pink clouds at dusk, lightning and rain at night. Over it sit the city, the current temperature, a written outlook, and the next five hours. The hardest parts were performance and asset optimization.",
+    tech: [],
+    links: [],
+    media: mediaIn("cinematic-weather", [
       {
-        file: "canvas.webp",
-        alt: "The editor canvas with widgets placed on a sign, and the widget panel beside it",
-        pending: true,
+        file: "dusk-snow.webm",
+        poster: "dusk-snow.jpg",
+        alt: "Minneapolis at 25° with snow falling through pink dusk clouds, and snow in every hour of the forecast",
       },
       {
-        file: "data-connection.webp",
-        alt: "Connecting a widget's text to a column in a Google Sheet",
-        pending: true,
+        file: "night-storm.webm",
+        poster: "night-storm.jpg",
+        alt: "Kansas City at 64° on a stormy night: rain, dark clouds and the moon, with lightning forking down the right side",
       },
     ]),
   },
@@ -188,25 +190,29 @@ export const projects: Project[] = [
     ]),
   },
   {
-    id: "cinematic-weather",
+    id: "screenfeed-editor",
     kind: "professional",
-    // TODO: add to the summary who used it and the parts I owned. Then fill in tech and links.
-    context: "Screenfeed · 2025–2026",
-    title: "Cinematic Weather",
+    context: "Screenfeed · 2018–2026",
+    title: "Signage Editor",
     summary:
-      "A full-screen weather display for digital signage, where the sky behind the forecast matches the conditions: falling snow through pink clouds at dusk, lightning and rain at night. Over it sit the city, the current temperature, a written outlook, and the next five hours. The hardest parts were performance and asset optimization.",
-    tech: [],
-    links: [],
-    media: mediaIn("cinematic-weather", [
+      "A Canva-style editor for building digital signage: drag configurable widgets onto a canvas, then connect their text and values to live data from Google Sheets or uploaded CSVs. I designed and built the data connections and their UX, and solved the tricky cases of nested, recursive widgets. The code is proprietary, so there's no repo to share.",
+    tech: ["Vue", "Pinia", "Recursive data structures", "UX design"],
+    links: [
+      ...(isPublished("nested-widgets") ? [{ label: "Read: Groups of Groups", href: "#/blog/nested-widgets" }] : []),
+      { label: "More on my About page", href: "#/resume" },
+    ],
+    showWithoutMedia: true,
+    mediaAspect: "16 / 10",
+    media: mediaIn("screenfeed-editor", [
       {
-        file: "dusk-snow.webm",
-        poster: "dusk-snow.jpg",
-        alt: "Minneapolis at 25° with snow falling through pink dusk clouds, and snow in every hour of the forecast",
+        file: "canvas.webp",
+        alt: "The editor canvas with widgets placed on a sign, and the widget panel beside it",
+        pending: true,
       },
       {
-        file: "night-storm.webm",
-        poster: "night-storm.jpg",
-        alt: "Kansas City at 64° on a stormy night: rain, dark clouds and the moon, with lightning forking down the right side",
+        file: "data-connection.webp",
+        alt: "Connecting a widget's text to a column in a Google Sheet",
+        pending: true,
       },
     ]),
   },
@@ -350,13 +356,13 @@ export const projects: Project[] = [
 ];
 
 // Drafts and pending media show up in `npm run dev` but never in a production build,
-// and neither does a card left with no screenshot or video to show
+// and neither does a card left with no screenshot or video to show, unless it opts in with showWithoutMedia
 const visible = import.meta.env.DEV
   ? projects
   : projects
       .filter((p) => !p.draft)
       .map((p) => ({ ...p, media: p.media?.filter((m) => !m.pending) }))
-      .filter((p) => p.media && p.media.length > 0);
+      .filter((p) => p.showWithoutMedia || (p.media && p.media.length > 0));
 
 const sectionOrder = storySections.map((s) => s.id);
 

@@ -121,7 +121,7 @@ const lightTopography = defineTheme({
   vertexShader: topographyVertex,
   fragmentShader: topographyFragment,
   mode: "light",
-  uniforms: { uBg: color(0.92, 0.91, 0.89), uFg: color(0.66, 0.65, 0.63) },
+  uniforms: { uBg: color(0.92, 0.91, 0.89), uFg: color(0.71, 0.70, 0.68) },
 });
 
 const darkTopography = defineTheme({

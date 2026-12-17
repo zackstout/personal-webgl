@@ -134,14 +134,17 @@ function work(budget: number): boolean {
 
 // ---- Drawing ----
 
-type Palette = { ink: string; seed: string; crowded: string; golden: string };
+// seed is the color for lines and fills; a head's seeds shade from seedInner at its center to seed at its rim
+type Palette = { ink: string; seed: string; seedInner: string; crowded: string; golden: string };
 
 function palette(): Palette {
   const mode = currentTheme.value.mode;
   const accent = accentFor("projects", mode);
+  // Two greens: a dark heart shading out to a pale rim, so the spirals read across the head
   return {
     ink: mainContent.value ? getComputedStyle(mainContent.value).color : "#888",
-    seed: mode === "dark" ? "#9cc46b" : "#4b7d35",
+    seed: mode === "dark" ? "#b8e08c" : "#79b85a",
+    seedInner: mode === "dark" ? "#2f6b3a" : "#1f4d2b",
     crowded: `#${accent.center.getHexString()}`,
     golden: `#${accent.edge.getHexString()}`,
   };
@@ -190,7 +193,7 @@ function mix(a: string, b: string, t: number) {
   const pa = parseInt(a.slice(1), 16);
   const pb = parseInt(b.slice(1), 16);
   const ch = (shift: number) => Math.round(((pa >> shift) & 255) * (1 - t) + ((pb >> shift) & 255) * t);
-  return `rgb(${ch(16)}, ${ch(8)}, ${ch(0)})`;
+  return `#${((ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).padStart(6, "0")}`;
 }
 
 function drawBest(p: Palette) {
@@ -200,7 +203,9 @@ function drawBest(p: Palette) {
   const count = run.value.seeds;
   // Crowded seeds (closer than about half the ideal spacing) take the accent color
   const room = crowding(theta, count);
-  const colors = Array.from(room, (d) => mix(p.crowded, p.seed, Math.min(1, Math.max(0, (d - 0.45) / 0.4))));
+  const colors = Array.from(room, (d, i) =>
+    mix(p.crowded, mix(p.seedInner, p.seed, Math.sqrt(i / count)), Math.min(1, Math.max(0, (d - 0.45) / 0.4))),
+  );
   const size = Math.min(c.w, c.h);
   drawHead(c.ctx, theta, count, c.w / 2, c.h / 2, size / 2 - 6, (i) => colors[i]);
 }
@@ -213,10 +218,12 @@ function drawGrid(p: Palette) {
   const rows = Math.ceil(plants.length / cols);
   const cell = Math.min(c.w / cols, c.h / rows);
   const x0 = (c.w - cell * cols) / 2;
+  const count = run.value.seeds;
+  const shades = Array.from({ length: count }, (_, i) => mix(p.seedInner, p.seed, Math.sqrt(i / count)));
   plants.forEach((plant, i) => {
     const cx = x0 + (i % cols) * cell + cell / 2;
     const cy = Math.floor(i / cols) * cell + cell / 2;
-    drawHead(c.ctx, plant.theta, run.value.seeds, cx, cy, cell / 2 - 3, () => p.seed);
+    drawHead(c.ctx, plant.theta, run.value.seeds, cx, cy, cell / 2 - 3, (i) => shades[i]);
   });
 }
 
