@@ -11,6 +11,8 @@ uniform float uIsMobile;
 // Set per theme in themes.ts
 uniform vec3 uBg;
 uniform vec3 uFg;
+// How strongly the heavy index contours are drawn (0 to 1)
+uniform float uIndexStrength;
 // The current page's accent color, used faintly on the index contours
 uniform vec3 uAccentEdge;
 
@@ -53,7 +55,7 @@ void main()
     // Minor contours at reduced contrast; index contours a little stronger, with a hint of the page accent
     color = mix(color, uFg, minor * 0.5);
     vec3 indexColor = mix(uFg, uAccentEdge, 0.15);
-    color = mix(color, indexColor, index * 0.8);
+    color = mix(color, indexColor, index * uIndexStrength);
 
     gl_FragColor = vec4(color, 1.0);
 }

@@ -121,7 +121,11 @@ const lightTopography = defineTheme({
   vertexShader: topographyVertex,
   fragmentShader: topographyFragment,
   mode: "light",
-  uniforms: { uBg: color(0.92, 0.91, 0.89), uFg: color(0.71, 0.70, 0.68) },
+  uniforms: {
+    uBg: color(0.92, 0.91, 0.89),
+    uFg: color(0.75, 0.74, 0.72),
+    uIndexStrength: new THREE.Uniform(0.4),
+  },
 });
 
 const darkTopography = defineTheme({
@@ -130,7 +134,11 @@ const darkTopography = defineTheme({
   vertexShader: topographyVertex,
   fragmentShader: topographyFragment,
   mode: "dark",
-  uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.24, 0.24, 0.24) },
+  uniforms: {
+    uBg: color(0.02, 0.02, 0.02),
+    uFg: color(0.24, 0.24, 0.24),
+    uIndexStrength: new THREE.Uniform(0.8),
+  },
 });
 
 const lightTruchet = defineTheme({
