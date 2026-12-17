@@ -94,7 +94,7 @@ export const projects: Project[] = [
     title: "Advent of Code",
     summary:
       "Five Decembers of Advent of Code, a yearly set of increasingly hard algorithm puzzles, solved by hand to keep my fundamentals sharp. This year's solutions come with a written reflection on each day.",
-    tech: ["JavaScript", "TypeScript", "Data structures & algorithms"],
+    tech: ["JavaScript", "TypeScript", "Data structures & algorithms", "Linear algebra"],
     links: [
       // Posts about single puzzles show up here once they're published
       ...(isPublished("cramer") ? [{ label: "Read: Cramer's rule", href: "#/blog/cramer" }] : []),
@@ -120,12 +120,12 @@ export const projects: Project[] = [
   {
     id: "cinematic-weather",
     kind: "professional",
-    // TODO: add to the summary who used it and the parts I owned. Then fill in tech and links.
+    // TODO: add to the summary who used it and the parts I owned. Then fill in links.
     context: "Screenfeed · 2025–2026",
     title: "Cinematic Weather",
     summary:
       "A full-screen weather display for digital signage, where the sky behind the forecast matches the conditions: falling snow through pink clouds at dusk, lightning and rain at night. Over it sit the city, the current temperature, a written outlook, and the next five hours. The hardest parts were performance and asset optimization.",
-    tech: [],
+    tech: ["Vue", "TypeScript", "GSAP", "SVG", "Canvas"],
     links: [],
     media: mediaIn("cinematic-weather", [
       {
@@ -143,12 +143,12 @@ export const projects: Project[] = [
   {
     id: "screenfeed-intros",
     kind: "professional",
-    // TODO: check the summary (it was written from the captures alone), and fill in tech and links
+    // TODO: check the summary (it was written from the captures alone), and fill in links
     context: "Screenfeed",
     title: "Intro Icon Animations",
     summary:
-      "Short animated intros that open each signage template: the template's icon animates inside a rounded frame before the live content appears, whether stock prices, flight times, traffic, weather maps, Power BI dashboards or TikTok feeds.",
-    tech: [],
+      "Short animated intros that open each signage template: the template's icon animates inside a rounded frame before the live content appears, whether stock prices, flight times, traffic, weather maps, Power BI dashboards or TikTok feeds. I really enjoyed building these: each one was a small, self-contained piece of SVG animation.",
+    tech: ["Vue", "TypeScript", "GSAP", "SVG", "Canvas"],
     links: [],
     // Each fit scales its icon frame to the Power BI one: 217px across in the 960px shots
     media: mediaIn("screenfeed-intros", [
