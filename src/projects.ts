@@ -227,11 +227,33 @@ export const projects: Project[] = [
     tech: ["TypeScript", "Genetic algorithms", "Canvas"],
     links: [{ label: "Try it", href: "#/phyllotaxis" }],
     mediaAspect: "16 / 9",
+    // converge.mp4 (with its poster, converge.jpg) is a video of a whole run, kept in the same folder in case it's wanted again
     media: mediaIn("phyllotaxis", [
       {
-        file: "converge.mp4",
-        poster: "converge.jpg",
-        alt: "A run from start to finish: the best plant's flower head grows from 30 seeds to 300 and settles into sunflower spirals, as the population of 50 plants converges and the charts close in on the golden angle",
+        file: "golden-angle.webp",
+        alt: "Three generations into a run: the best flower head has already found 137.18°, close to the golden angle, while the population of 50 heads is still a mix of sunflower spirals, pinwheels and stars",
+      },
+    ]),
+    year: 2026,
+  },
+  {
+    id: "field-and-forest",
+    section: "forests",
+    // Draft until the page's write-up is done (notes/07-forests-evolving-trees-plan.md)
+    draft: true,
+    title: "Field and Forest",
+    summary:
+      "Part two of the golden-angle project: seven genes grow a branching tree, and trees that catch the most light for the least wood get to breed. The same population evolves twice. Alone in a field, the trees become low, wide shrubs. Side by side in a forest, they race each other upward on bare trunks until the race costs about everything the light is worth.",
+    tech: ["TypeScript", "Genetic algorithms", "Canvas"],
+    links: [
+      { label: "Try it", href: "#/trees" },
+      { label: "Part one", href: "#/phyllotaxis" },
+    ],
+    mediaAspect: "16 / 9",
+    media: mediaIn("field-and-forest", [
+      {
+        file: "side-by-side.webp",
+        alt: "A finished run: alone in a field, the best tree is a 14-meter shrub branching from the ground; in a forest, a row of 30-meter trees stands on bare trunks with their crowns touching, each with the faint cloud of its population behind it and its shadows on the ground",
       },
     ]),
     year: 2026,
