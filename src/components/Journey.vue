@@ -61,11 +61,11 @@ const fireworkStyle = {
   top: `${(1 - FIREWORK_CENTER.y) * 100}%`,
 };
 // Placeholder text for unanswered questions shows in `npm run dev` only
-const isDev = import.meta.env.DEV;
 
 // Links from the story to the work behind it, each shown once its page is published
 const showCramer = !!findPost("cramer");
 const showPhyllotaxis = isProjectShown("phyllotaxis");
+const showTrees = isProjectShown("field-and-forest");
 const showVillages = isProjectShown("villages");
 
 const myName = "Zack Stout".toUpperCase().split("");
@@ -268,16 +268,18 @@ onBeforeUnmount(() => {
             🌳 A forest is a system: every part is connected, and growth in one
             place changes what's around it.
           </p>
-          <p>
-            Good front-end code works the same way. At Screenfeed I built the
-            nested widgets in our signage editor: groups inside groups, each
-            passing data and layout down to what's inside it.
-            <span v-if="isDev" class="todo">[TODO: one sentence on what made nested widgets hard and how you solved it.]</span>
-          </p>
           <p v-if="showPhyllotaxis">
-            Some patterns in nature are hiding in plain sight: a sunflower packs
-            its seeds by the golden angle, an angle you can
-            <a class="p-link" href="#/phyllotaxis">evolve from scratch →</a>
+            Some patterns are hiding in plain sight. A sunflower turns about
+            137.5° between one seed and the next: the golden angle. Give a
+            population of plants that turn as their only gene, let the ones that
+            pack their seeds best breed, and they
+            <a class="p-link" href="#/phyllotaxis">find it on their own →</a>
+          </p>
+          <p v-if="showTrees">
+            Give them a few more genes and they grow into trees, and then their
+            neighbors start to matter. Alone in a field, they evolve into low,
+            wide shrubs. Side by side in a forest, they
+            <a class="p-link" href="#/trees">race each other toward the light →</a>
           </p>
           <button class="next-button" @click="clickIcon(nextSection('forests').id)">
             Next: {{ nextSection('forests').label }} ↓

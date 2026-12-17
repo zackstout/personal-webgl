@@ -527,6 +527,12 @@ const fmt = (n: number, digits = 3) => n.toFixed(digits);
             never sees this curve, only the scores of its own plants (the dots).
           </figcaption>
         </figure>
+
+        <p class="max-w-2xl mt-10 opacity-80">
+          Next, in part two: give the plants seven genes instead of one, and they grow into whole trees.
+          Alone in a field, or side by side in a forest, they evolve very different shapes.
+          <a href="#/trees" class="underline underline-offset-2">Field and forest →</a>
+        </p>
       </div>
     </div>
   </div>
