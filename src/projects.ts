@@ -85,6 +85,10 @@ export const projects: Project[] = [
         poster: "phases.jpg",
         alt: "The moon cycling through its phases, its shadow cut by a second circle that slides out to infinity and back",
       },
+      {
+        file: "moon-post.webp",
+        alt: "A passage from the post: R₁² = R₂² + D² gives the shadow circle's size, and the circle's trip out to infinity and back leads to the tangent function",
+      },
     ]),
     year: 2024,
   },
@@ -219,8 +223,6 @@ export const projects: Project[] = [
   {
     id: "phyllotaxis",
     section: "forests",
-    // Draft until the page's write-up is done (notes/03-forests-phyllotaxis-plan.md)
-    draft: true,
     title: "Evolving the Golden Angle",
     summary:
       "A genetic algorithm where each plant's only gene is how far to turn between seeds, and plants that pack their seeds most evenly get to breed. The code never mentions φ, yet about three runs in four settle on 137.5°, the golden angle sunflowers use. The rest get stuck at 99.5°, another angle real plants occasionally use.",
@@ -239,8 +241,6 @@ export const projects: Project[] = [
   {
     id: "field-and-forest",
     section: "forests",
-    // Draft until the page's write-up is done (notes/07-forests-evolving-trees-plan.md)
-    draft: true,
     title: "Field and Forest",
     summary:
       "Part two of the golden-angle project: seven genes grow a branching tree, and trees that catch the most light for the least wood get to breed. The same population evolves twice. Alone in a field, the trees become low, wide shrubs. Side by side in a forest, they race each other upward on bare trunks until the race costs about everything the light is worth.",
@@ -358,20 +358,20 @@ export const projects: Project[] = [
     mediaAspect: "16 / 9",
     media: mediaIn("shaders", [
       {
+        file: "synthwave.webp",
+        alt: "A synthwave scene: a striped yellow-to-pink sun setting behind cyan wireframe mountains, over a magenta grid running to the horizon",
+      },
+      {
+        file: "disco.webp",
+        alt: "A faceted mirror ball hanging over a glowing dance floor of pink, violet and blue tiles, with a red-blue split along the edges",
+      },
+      {
+        file: "kaleidoscope.webp",
+        alt: "A mirrored burst of cyan and blue rays from a central point, with fractal fringes along the edges of each band",
+      },
+      {
         file: "mandelbrot.webp",
         alt: "The Mandelbrot set drawn by a fragment shader, from the post An Intro to Shaders: the black set, its edge lit in blue and gold where nearby points escape",
-      },
-      {
-        file: "home-scroll.mp4",
-        poster: "home-scroll.jpg",
-        alt: "Scrolling the home page as the scenery shifts from section to section",
-        pending: true,
-      },
-      {
-        file: "reroll.mp4",
-        poster: "reroll.jpg",
-        alt: "Pressing Reroll a few times, each press reseeding the noise into new scenery",
-        pending: true,
       },
     ]),
   },
