@@ -84,8 +84,24 @@ function updateActiveSection() {
     const el = document.getElementById(id);
     if (el && el.getBoundingClientRect().top <= threshold) current = id;
   }
+  if (current !== activeSection.value) rememberSection(current);
   activeSection.value = current;
   journeySceneryShown.value = current !== sections[0].id;
+}
+
+// Keep the current section in this history entry's hash, so Back from a linked page
+// lands on it again. replaceState adds no entry and fires no hashchange.
+function rememberSection(id: string) {
+  // A scroll event can still arrive just after a link has switched to another page
+  if (location.hash.startsWith("#/")) return;
+  history.replaceState(history.state, "", `#${id}`);
+}
+
+// Jump straight to the section named in the hash, e.g. when coming Back to "#forests"
+function restoreSection() {
+  const id = location.hash.slice(1);
+  if (!sections.some((s) => s.id === id)) return;
+  gsap.set(scrollWrapper.value, { scrollTo: `#${id}` });
 }
 
 function clickIcon(id: string) {
@@ -121,6 +137,9 @@ function onKeydown(ev: KeyboardEvent) {
 }
 
 onMounted(() => {
+  restoreSection();
+  // Again once layout has settled, in case anything above the section changed height
+  requestAnimationFrame(restoreSection);
   updateActiveSection();
   updateFireworkEnd();
   eventBus.on("scrollTop", () => {
