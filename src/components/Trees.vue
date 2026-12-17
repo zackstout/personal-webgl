@@ -28,6 +28,7 @@ const speeds = [
   { label: "Fast", rate: 40 },
 ];
 const worlds: World[] = ["field", "forest"];
+const forkChoices = [2, 3, 4];
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -48,9 +49,10 @@ const runSeed = ref(1);
 const playing = ref(!reducedMotion);
 const speedIndex = ref(1);
 const woodCost = ref(defaultConstants.woodCost);
+const forks = ref(defaultConstants.forks);
 
 function settings(): Settings {
-  return { ...defaultSettings, constants: { ...defaultConstants, woodCost: woodCost.value } };
+  return { ...defaultSettings, constants: { ...defaultConstants, woodCost: woodCost.value, forks: forks.value } };
 }
 
 // The same seed in both worlds: the only difference between them is the neighbors
@@ -116,7 +118,7 @@ function togglePlay() {
   else playing.value = !playing.value;
 }
 
-watch(woodCost, restart);
+watch([woodCost, forks], restart);
 
 // ---- What the captions say ----
 
@@ -466,6 +468,15 @@ const fmt = (n: number, digits = 1) => n.toFixed(digits);
             <input v-model.number="woodCost" type="range" min="0.15" max="1" step="0.05" />
             <span class="tabular-nums w-8">{{ fmt(woodCost, 2) }}</span>
           </label>
+          <div class="flex items-center gap-2">
+            <span id="forks-label">Branches per fork</span>
+            <div class="flex gap-1" role="group" aria-labelledby="forks-label">
+              <button v-for="n in forkChoices" :key="n" class="btn" :class="{ active: n === forks }"
+                :aria-pressed="n === forks" @click="forks = n">
+                {{ n }}
+              </button>
+            </div>
+          </div>
           <span class="opacity-70">Generation {{ generation }} of {{ GENERATIONS }}</span>
         </div>
 

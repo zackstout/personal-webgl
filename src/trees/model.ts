@@ -21,7 +21,9 @@ export type Genome = {
   shrink: number;
   // Per level, bend toward vertical (positive) or away from it (negative)
   rise: number;
-  // Levels of forking. Fractional: the last level grows in as the fraction goes 0 → 1.
+  // Levels of forking, 1–7 with two branches per fork. Fractional: the last level grows in as
+  // the fraction goes 0 → 1. With more branches per fork the same range is squeezed into fewer
+  // levels, so a tree never has more than MAX_TIPS leaves (see levels()).
   depth: number;
 };
 
@@ -47,6 +49,9 @@ export const MAX_TRUNK = 40;
 export const MAX_REACH = 20;
 // Every leaf is the same size: a tree gets more leaf by branching more
 export const LEAF_RADIUS = 0.5;
+// The most leaves a tree can have: 2 branches per fork over 7 levels. Keeps the light
+// calculation fast, and trees with different fork counts about the same size.
+export const MAX_TIPS = 128;
 // How far each level's direction moves toward vertical, at rise = 1
 const RISE_RATE = 0.3;
 
@@ -65,6 +70,8 @@ export type Constants = {
   buckling: number;
   // The thinnest twig
   minRadius: number;
+  // Branches per fork, the same for every tree in a run (a rule of the world, not a gene)
+  forks: number;
   // Cost of one cubic meter of wood, in units of light (one meter of leaf in full sun = 1)
   woodCost: number;
   // Cost of one meter of leaf width, in units of light
@@ -78,6 +85,7 @@ export const defaultConstants: Constants = {
   strength: 4000,
   buckling: 0.0034,
   minRadius: 0.01,
+  forks: 2,
   woodCost: 0.5,
   leafCost: 0.1,
 };
@@ -114,11 +122,36 @@ export type Tree = {
 const DEG = Math.PI / 180;
 
 // Build the tree's skeleton from its genes: no randomness, so a genome always grows the same tree
+// Levels of forking for a depth gene: the gene's 1–7 is scaled so the top of its range
+// gives MAX_TIPS leaves whatever the fork count (7 levels with 2 forks, about 4.4 with 3, 3.5 with 4)
+export function levels(depth: number, forks: number): number {
+  // Two forks is the gene's own scale. Return it untouched: field trees settle at depths a hair
+  // from a whole number, where even a rounding error in the scaling changes the tree.
+  if (forks === 2) return depth;
+  const most = Math.log2(MAX_TIPS) / Math.log2(forks);
+  const [lo, hi] = geneRanges.depth;
+  return 1 + ((depth - lo) * (most - 1)) / (hi - lo);
+}
+
+// Where the children of a fork point, as fractions of the spread from −1 to 1, evenly spaced
+// (two children: −1 and 1). The leader is the child nearest the middle; with an even count,
+// the one on `side`.
+function fan(forks: number, side: number) {
+  const ts = Array.from({ length: forks }, (_, j) => (forks === 1 ? 0 : -1 + (2 * j) / (forks - 1)));
+  let leader = 0;
+  ts.forEach((t, j) => {
+    const best = Math.abs(ts[leader]);
+    if (Math.abs(t) < best - 1e-9 || (Math.abs(t) < best + 1e-9 && Math.sign(t) === side)) leader = j;
+  });
+  return { ts, leader };
+}
+
 export function build(g: Genome, c: Constants = defaultConstants): Tree {
   const segments: Segment[] = [];
   const leaves: Leaf[] = [];
-  const full = Math.floor(g.depth);
-  const frac = g.depth - full;
+  const depth = levels(g.depth, c.forks);
+  const full = Math.floor(depth);
+  const frac = depth - full;
   const leafR = LEAF_RADIUS;
   const spread = g.spread * DEG;
 
@@ -139,11 +172,15 @@ export function build(g: Genome, c: Constants = defaultConstants): Tree {
     }
     if (level === full + 1) leaves.push({ x, y, r: leafR * (1 - frac), segment: parent });
 
-    // Alternate the leader's side each level, so asymmetric trees don't all lean one way
+    // Alternate the leader's side each level, so asymmetric trees don't all lean one way.
+    // The leader turns less and keeps its length as asym goes up; the others get shorter.
     const side = level % 2 === 0 ? 1 : -1;
+    const { ts, leader } = fan(c.forks, side);
+    // The leader is built first, then the others in order (with two forks, the order the
+    // original two-branch code used, so its runs replay exactly)
     const children = [
-      { turn: side * spread * (1 - g.asym), len: length },
-      { turn: -side * spread, len: length * (1 - 0.75 * g.asym) },
+      { turn: ts[leader] * spread * (1 - g.asym), len: length },
+      ...ts.filter((_, j) => j !== leader).map((t) => ({ turn: t * spread, len: length * (1 - 0.75 * g.asym) })),
     ];
     for (const child of children) {
       let a = angle + child.turn;
