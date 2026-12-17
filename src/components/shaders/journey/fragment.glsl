@@ -257,6 +257,10 @@ void main()
     float timeInterval = 1./7.;
     timeInterval *= .9;
 
+    // 0 at rest, rising to 1 halfway through a reroll tween and back to 0. srand snaps to the new seed
+    // at that halfway point, so the stars and mountains play their exit and re-entry around it.
+    float rerollDip = sin(3.14159265 * fract(uSeed));
+
 
 
     // The stars
@@ -278,6 +282,8 @@ void main()
 
         // OK! This makes circle come in from .1 to .2, then out from .2 to .3
         float s1 = smoothstep(starTime - starTransition, starTime + offset, uProgress);
+        // Reroll pulls the stars back into the center, then they burst out to their new spots
+        s1 *= 1. - rerollDip;
         float s2 = smoothstep(starTime + starTransition, starTime + offset, uProgress);
 
         // vec2 ctr = vec2(float(i) / 10. * uAspect, .5);
@@ -374,12 +380,15 @@ void main()
     // c += bg * co * ms1 * ms2;
 
 
+    // Reroll sinks the mountains and raises the new ones; the sun stays put
+    float mtnIn = ms1 * (1. - rerollDip);
+
     for (int i=0; i < 16; i++){
         float w = .6 + srand(vec2(i)) * .4;
         float xx = srand(vec2(i + 2)) * 2.;
         float y = .1 + srand(vec2(i + 1)) * .1;
 
-        y += mix(0., .2, pow(ms1, .5));
+        y += mix(0., .2, pow(mtnIn, .5));
         y -= mix(.2, 0., pow(ms2, .5));
 
         vec3 bg = vec3(.3, .8, .6);
@@ -394,7 +403,7 @@ void main()
         // c += bg * ms1 * ms2 * amt;
 
         // Yeah nice, rather than additive, this causes opaque feeling to each mountain. But sun still over laps which feels cool.
-        c = mix(c, bg, ms1 * ms2 * amt);
+        c = mix(c, bg, mtnIn * ms2 * amt);
     }
 
 
