@@ -25,10 +25,28 @@
 import CodeBlock from "../../components/blog/CodeBlock.vue";
 
 const sidebarCode = `
-<!-- SidebarItem.vue: one row in the sidebar, and, for a group, every row inside it -->
+<!-- Sidebar.vue: just the top level. Everything deeper is SidebarItem's job -->
+<template>
+  <ul>
+    <SidebarItem v-for="id in sign.childIds" :key="id" :item="byId[id]" />
+  </ul>
+</template>`;
+
+const sidebarItemCode = `
+<!-- SidebarItem.vue: one row, and for an open group, every row inside it -->
+<script setup>
+import { ref } from "vue";
+const props = defineProps(["item"]);
+const isOpen = ref(false);
+// byId: every widget and group on the sign, looked up by id
+<\/script>
+
 <template>
   <li>
-    <button @click="select(item.id)">{{ item.name }}</button>
+    <button @click="isOpen = !isOpen">{{ item.name }}</button>
+
+    <!-- A group's rows are more SidebarItems: the component uses itself -->
+    <!-- A widget has no children, so this is where it stops -->
     <ul v-if="item.childIds && isOpen">
       <SidebarItem v-for="id in item.childIds" :key="id" :item="byId[id]" />
     </ul>
@@ -89,9 +107,15 @@ const childrenOf = (id) => Object.values(byId).filter((w) => w.parentId === id);
 
     <p>How do you build a list when you don't know how deep it goes? You can't write a loop inside a loop inside a loop, because you don't know how many loops you'll need. The answer is a recursive component: a sidebar row that, when it's a group, renders a list of sidebar rows. A component that contains itself.</p>
 
-    <p>Here's the idea, in a sketch rather than the real code:</p>
+    <p>Here's the idea, in a sketch rather than the real code. The sidebar itself only lists the top level:</p>
 
     <CodeBlock :code="sidebarCode" lang="markup" />
+
+    <p>Each of those rows is a <code>SidebarItem</code>:</p>
+
+    <CodeBlock :code="sidebarItemCode" lang="markup" />
+
+    <p>Inside its own template, <code>SidebarItem</code> uses <code>SidebarItem</code>. In Vue, a component can refer to itself by its file name, so there's nothing to import. Every open group renders another list of rows, each of which can be a group with rows of its own. A widget, or a closed group, renders no list, and that's where it stops.</p>
 
     <p>The code is short. Getting there was a leap. I'd seen recursion plenty of times in exercises: factorials, Fibonacci, walking a tree someone handed you. This was the first time I'd reached for it in a real product, where nobody tells you that the problem in front of you is a recursion problem.</p>
 
