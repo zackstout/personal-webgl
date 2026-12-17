@@ -6,6 +6,7 @@ import ThemeBackground from "./ThemeBackground.vue";
 import { accentFor, currentTheme } from "../themes";
 // Seeded, so every visit opens on the same town
 import { makeRandom } from "../random";
+import { createRenderer } from "../utils";
 
 import vertexShader from "./shaders/villages/vertex.glsl";
 import simShader from "./shaders/villages/sim.glsl";
@@ -147,6 +148,8 @@ let rolesTarget: THREE.WebGLRenderTarget;
 let seedRow = new Uint8Array(N * 4);
 let seedTexture = new THREE.DataTexture(seedRow, N, 1, THREE.RGBAFormat);
 let raf: number | null = null;
+// Without WebGL there's no map: a flat panel with a note replaces the map and its controls
+const webglFailed = ref(false);
 let resizeObserver: ResizeObserver | null = null;
 // Generations left before the town is left to rest
 let stepsLeft = 0;
@@ -518,10 +521,15 @@ function resize() {
 onMounted(() => {
   if (!mapEl.value) return;
   const canvas = document.createElement("canvas");
+  const webgl = createRenderer({ canvas, antialias: false });
+  if (!webgl) {
+    webglFailed.value = true;
+    return;
+  }
+  renderer = webgl;
   canvas.className = "map-canvas";
   mapEl.value.appendChild(canvas);
 
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.autoClear = false;
 
@@ -577,7 +585,10 @@ onBeforeUnmount(() => {
         click the map to flip a cell in the starting row.
       </p>
 
-      <div class="w-full max-w-2xl">
+      <div v-if="webglFailed" class="w-full max-w-2xl map map-fallback">
+        This browser can't run WebGL, so the map can't be shown.
+      </div>
+      <div v-else class="w-full max-w-2xl">
         <div class="flex flex-wrap gap-2 mb-3" role="group" aria-label="Mode">
           <button class="btn" :class="{ active: mode === '1d' }" :aria-pressed="mode === '1d'"
             @click="setMode('1d')">1D · two neighbors</button>
@@ -661,6 +672,12 @@ onBeforeUnmount(() => {
   cursor: crosshair;
   touch-action: none;
   border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.map-fallback {
+  @apply flex items-center justify-center p-8 text-center text-sm;
+  cursor: default;
+  background: color-mix(in srgb, currentColor 6%, transparent);
 }
 
 .map-1d {

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { StyleValue, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { StyleValue, computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import * as THREE from "three";
-import { clearThree } from "../utils";
+import { clearThree, createRenderer } from "../utils";
 import { ThemedPage, accentFor, currentTheme } from "../themes";
 
 const props = defineProps<{
@@ -19,6 +19,17 @@ let plane: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
 let caf: number | null = null;
 
 const clock = new THREE.Clock();
+
+// Without WebGL, the background is a flat color instead of the shader
+const webglFailed = ref(false);
+const fallbackColor = computed(() => {
+  // Most themes set their background color as uBg. The shaders write it out unconverted, so use the raw values.
+  const bg = currentTheme.value.uniforms?.uBg?.value;
+  if (bg instanceof THREE.Color) {
+    return `rgb(${Math.round(bg.r * 255)}, ${Math.round(bg.g * 255)}, ${Math.round(bg.b * 255)})`;
+  }
+  return currentTheme.value.mode === "light" ? "rgb(235, 235, 233)" : "rgb(10, 10, 10)";
+});
 
 const isMobile = () => window.innerWidth < 500;
 // Animated themes hold still for visitors who ask for less motion (they still move with scroll)
@@ -98,6 +109,12 @@ onMounted(() => {
   if (!bg.value) return;
 
   const canvas = document.createElement("canvas");
+  const webgl = createRenderer({ canvas });
+  if (!webgl) {
+    webglFailed.value = true;
+    return;
+  }
+  renderer = webgl;
   bg.value.appendChild(canvas);
 
   scene = new THREE.Scene();
@@ -112,7 +129,6 @@ onMounted(() => {
   camera.lookAt(0, 0, 0);
   scene.add(camera);
 
-  renderer = new THREE.WebGLRenderer({ canvas });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -143,11 +159,11 @@ onBeforeUnmount(() => {
   window.removeEventListener("resize", onResize);
   reducedMotion.removeEventListener("change", startLoop);
   stopLoop();
-  clearThree(scene);
+  if (scene) clearThree(scene);
   renderer?.dispose();
 });
 
-const bgStyle: StyleValue = {
+const bgStyle = computed<StyleValue>(() => ({
   position: "absolute",
   right: 0,
   top: 0,
@@ -156,7 +172,8 @@ const bgStyle: StyleValue = {
   zIndex: 1,
   // Omg the magic line for mobile
   overflowX: "hidden",
-};
+  background: webglFailed.value ? fallbackColor.value : undefined,
+}));
 </script>
 <template>
   <div ref="bg" :style="bgStyle">
