@@ -1,0 +1,1 @@
+import{d as e,b as o,c as s,e as t}from"./index-HiYWTnHn.js";const a={class:"flex flex-col space-y-8 mb-8"},c=t("p",null,"Draft.",-1),n=[c],d=e({__name:"HanoiPost",setup(_){return(r,l)=>(o(),s("div",a,n))}});export{d as default};

@@ -1,0 +1,1 @@
+import{d as e,b as o,c as s,e as t}from"./index-HiYWTnHn.js";const c={class:"flex flex-col space-y-8 mb-8"},a=t("p",null,"Draft.",-1),n=[a],d=e({__name:"HyperbolicPost",setup(_){return(r,l)=>(o(),s("div",c,n))}});export{d as default};

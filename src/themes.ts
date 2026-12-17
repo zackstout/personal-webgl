@@ -103,7 +103,7 @@ const lightCrosses = defineTheme({
   vertexShader: crossesVertex,
   fragmentShader: crossesFragment,
   mode: "light",
-  uniforms: { uBg: color(0.92, 0.92, 0.92), uFg: color(0.7, 0.7, 0.7) },
+  uniforms: { uBg: color(0.92, 0.92, 0.92), uFg: color(0.76, 0.76, 0.76) },
 });
 
 const darkCrosses = defineTheme({
@@ -112,7 +112,7 @@ const darkCrosses = defineTheme({
   vertexShader: crossesVertex,
   fragmentShader: crossesFragment,
   mode: "dark",
-  uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.3, 0.3, 0.3) },
+  uniforms: { uBg: color(0.02, 0.02, 0.02), uFg: color(0.24, 0.24, 0.24) },
 });
 
 const lightTopography = defineTheme({

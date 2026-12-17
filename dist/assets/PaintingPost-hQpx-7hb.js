@@ -1,0 +1,1 @@
+import{d as e,b as t,c as s,e as o}from"./index-HiYWTnHn.js";const a={class:"flex flex-col space-y-8 mb-8"},c=o("p",null,"Draft.",-1),n=[c],p=e({__name:"PaintingPost",setup(_){return(r,l)=>(t(),s("div",a,n))}});export{p as default};

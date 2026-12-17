@@ -127,6 +127,22 @@ a {
 @media (max-width: 500px) {
   .media-grid.cols-3 {
     @apply grid-cols-2;
+    /* Lets the swapped tile below fill the gap left in its row */
+    grid-auto-flow: dense;
+    /* Two across, squares are big on a phone: shrink them to about 80% */
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Swap the pair in every other row. Tiles that alternate colors (the intro animations)
+     then keep their checkerboard in two columns, as they do in three. */
+  .media-grid.cols-3 > :nth-child(4n + 3) {
+    grid-column-start: 2;
+  }
+
+  .media-grid.cols-3 > :nth-child(4n + 4) {
+    grid-column-start: 1;
   }
 
   .media-grid.cols-2:not(.square) {

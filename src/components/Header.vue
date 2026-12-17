@@ -95,7 +95,7 @@ onMounted(() => {
         :aria-label="bgButton.title"
         @click="bgButton.onClick"
       >
-        <span class="text-lg leading-none">↻</span>
+        <span class="bg-icon text-lg leading-none">↻</span>
         <span class="max-[360px]:hidden">{{ bgButton.shortLabel }}</span>
       </button>
     </span>
@@ -109,6 +109,8 @@ onMounted(() => {
       </a>
       <a href="#/projects" class="cursor-pointer hover:opacity-90" :class="activeClass('projects')">Projects</a>
       <a href="#/resume" class="cursor-pointer hover:opacity-90" :class="activeClass('resume')">About</a>
+      <!-- Sets the background button apart, so it doesn't read as one more nav link -->
+      <span v-if="bgAction" class="nav-divider max-[500px]:!hidden" :class="{ 'invisible !opacity-0': bgButtonHidden }" aria-hidden="true"></span>
       <button
         v-if="bgAction"
         class="bg-btn max-[500px]:!hidden"
@@ -118,7 +120,7 @@ onMounted(() => {
         :aria-label="bgButton.title"
         @click="bgButton.onClick"
       >
-        <span class="text-lg leading-none">↻</span>
+        <span class="bg-icon text-lg leading-none">↻</span>
         <span>{{ bgButton.label }}</span>
       </button>
       <!-- <a
@@ -140,8 +142,47 @@ onMounted(() => {
   @apply px-16 text-[0.8rem];
 }
 
+/* A hairline under the header, inset to the same margins as the name and nav,
+   in the theme's text color so it works on every background */
+.header::after {
+  content: "";
+  position: absolute;
+  bottom: 3.5vh;
+  left: 4rem;
+  right: 4rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.nav-divider {
+  @apply self-stretch w-px my-[5vh] bg-current opacity-30 transition-[opacity,visibility] duration-500;
+}
+
+/* Brighter than the nav links, with a faint fill of the theme's text color, so it reads as a control */
 .bg-btn {
-  @apply inline-flex items-center gap-1.5 uppercase opacity-60 hover:opacity-90 border border-current rounded-md px-2 py-1 transition-[opacity,visibility] duration-500 whitespace-nowrap;
+  @apply inline-flex items-center gap-1.5 uppercase opacity-90 hover:opacity-100 border border-current rounded-md px-2.5 py-1 transition-[opacity,visibility,background-color] duration-500 whitespace-nowrap;
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.bg-btn:hover {
+  background-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+
+/* The arrow turns on hover, a hint of what the button does */
+.bg-icon {
+  @apply inline-block transition-transform duration-500;
+}
+
+.bg-btn:hover .bg-icon {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-btn:hover .bg-icon {
+    transform: none;
+  }
 }
 
 /* Tighter spacing on phones, so the background button and every nav item fit on one line */
@@ -152,6 +193,11 @@ onMounted(() => {
 
   .header {
     @apply px-5;
+  }
+
+  .header::after {
+    left: 1.25rem;
+    right: 1.25rem;
   }
 }
 </style>
