@@ -92,6 +92,8 @@ const partTwo = machines.reduce((sum, { a, b, prize }) => sum + tokens(a, b, far
 
     <p>At this point you are probably wondering to yourself: so what? What could this shape have to do with solving the problem? The answer, we will find, is: everything.</p>
 
+    <p>Here's the thing to hold onto. The dashed parallelogram's side along A is just A stretched by some scaling factor x, and its side along B is B stretched by some factor y. Those scaling factors are exactly the numbers of button presses we're after. So our whole goal is to find them: how many copies of A does it take to make that side? Keep that question in mind, because the answer will turn up later, hiding in the areas of parallelograms.</p>
+
     <p>Recall our system of equations from above, this time with letters in place of the numbers:</p>
 
     <div class="eq">
