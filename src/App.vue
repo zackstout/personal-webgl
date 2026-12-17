@@ -25,7 +25,6 @@ import { currentPath } from "./route";
 
 // const btnClick = (ev: any) => {
 //   // eventBus.emit("scrollToTop");
-//   console.log("scroll", ev.target.parentElement);
 //   ev.target.parentElement.scrollTo(0, 0);
 //   ev.target.parentElement.scrollTop = 0;
 // };
@@ -58,7 +57,6 @@ const currentView = computed(() => {
   //   return Journey;
   // }
 
-  // console.log("curr path...", currentPath.value);
 
   // Exact routes first: "#/villages" also contains the "villages" section name
   const route = routes[currentPath.value.slice(1) || "/"];
@@ -182,10 +180,6 @@ watchEffect(() => {
 
 
  */
-
-// onMounted(() => {
-//   console.log("mounted", mainContent.value);
-// });
 
 // Note wrapper does nothing... trying to make header stretch to full width...
 </script>

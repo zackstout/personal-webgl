@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { eventBus } from "../eventbus";
-import { computed, onMounted, ref } from "vue";
+import { computed, ref } from "vue";
 import { currentTheme, nextTheme } from "../themes";
 import { journeySceneryShown, rerollJourney } from "../journeySeed";
 
@@ -62,10 +62,6 @@ function activeClass(page: string) {
 // };
 
 // const windowWidth = ref(window.innerWidth);
-
-onMounted(() => {
-  console.log(window.innerWidth);
-});
 </script>
 
 <template>

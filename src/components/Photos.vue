@@ -145,7 +145,6 @@ const scrollWrapper = ref(null);
 function getImageSrc(prefix: string, num: number) {
   // var images = require.context('../assets/', false, /\.png$/)
 
-  // console.log(`../assets/${prefix}/${num}.jpeg`);
 
   const suffix = prefix === "france" && num !== 5 ? "jpg" : "jpeg";
   // Omg yes thank you!!! https://github.com/nuxt/nuxt/issues/12797
