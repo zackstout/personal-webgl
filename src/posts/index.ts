@@ -37,14 +37,14 @@ const posts: Post[] = [
     component: defineAsyncComponent(() => import("./cramer/CramerPost.vue")),
   },
   {
-    slug: "phyllotaxis",
-    title: "Evolving the Golden Angle",
+    slug: "evolution",
+    title: "Evolving Sunflowers and Trees",
     date: "2026-12-16",
     summary:
-      "A genetic algorithm where each plant's only gene is the turn between seeds. It never hears about φ, yet most runs settle on 137.5°, the angle sunflowers use.",
+      "Two genetic algorithms. With one gene, plants find 137.5°, the angle sunflowers use, without ever hearing about φ. With seven, trees grow wide alone in a field and race upward in a forest.",
     section: "forests",
     draft: true,
-    component: defineAsyncComponent(() => import("./phyllotaxis/PhyllotaxisPost.vue")),
+    component: defineAsyncComponent(() => import("./evolution/EvolutionPost.vue")),
   },
   {
     slug: "cellular-automata",

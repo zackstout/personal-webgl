@@ -8,6 +8,8 @@
 // 5. What evolution found: about three runs in four end at 137.53°, and the code never mentions φ.
 // 6. The runs that got stuck at 99.5°, the Lucas angle (the best part).
 // 7. Honesty about the biology.
+// 8. Part two, Field and Forest (#/trees, src/trees/): seven genes grow a tree; alone in a field
+//    they become wide shrubs, in a forest they race upward. What the two experiments share.
 </script>
 
 <template>
