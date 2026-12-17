@@ -10,6 +10,8 @@ import Blog from "./components/Blog.vue";
 //@ts-ignore
 import Resume from "./components/Resume.vue";
 //@ts-ignore
+import ResumePrint from "./components/ResumePrint.vue";
+//@ts-ignore
 import Projects from "./components/Projects.vue";
 //@ts-ignore
 import NotFound from "./components/NotFound.vue";
@@ -44,6 +46,8 @@ const journeyParts = [
 const routes: Record<string, any> = {
   "/": Journey,
   "/resume": Resume,
+  // Printable résumé, the source of public/resume.pdf (npm run resume:pdf)
+  "/resume/print": ResumePrint,
   "/blog": Blog,
   "/projects": Projects,
   "/villages": Villages,
@@ -191,7 +195,7 @@ watchEffect(() => {
 
     <!-- Header: -->
 
-    <Header :bg-action="headerBgAction" />
+    <Header v-if="currentView !== ResumePrint" :bg-action="headerBgAction" />
 
   </div>
 </template>

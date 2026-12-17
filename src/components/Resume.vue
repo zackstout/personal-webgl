@@ -4,6 +4,7 @@ import { onMounted, ref } from "vue";
 // @ts-ignore
 import ThemeBackground from "./ThemeBackground.vue";
 import { email, emailHref, linkedInUrl, gitHubUrl } from "../contact";
+import { summary, skills, experience, education, pdfPath, pdfFilename } from "../resume";
 
 const progress = ref(0);
 const mainContent = ref(null);
@@ -16,35 +17,19 @@ function scrollListen(ev: Event) {
 
 const isMobile = window.innerWidth < 500;
 
-// Placeholder text for unanswered questions shows in `npm run dev` only
 const isDev = import.meta.env.DEV;
 
-// Strongest first within each group
-const skills = [
-  { label: "Languages", items: ["TypeScript", "JavaScript", "HTML", "CSS / Sass", "Python"] },
-  { label: "Front end", items: ["Vue 3", "Pinia", "Vue Router", "React", "Tailwind CSS", "Responsive design"] },
-  { label: "Graphics & motion", items: ["WebGL", "Three.js", "GLSL shaders", "GSAP", "SVG", "HTML Canvas", "D3.js"] },
-  { label: "Back end", items: ["Node", "Express", "REST APIs"] },
-  { label: "Problem solving", items: ["Data structures & algorithms", "Algorithm puzzles (Advent of Code)", "Mathematics (geometry, linear algebra)"] },
-  { label: "Tools & practice", items: ["Git & GitHub", "Vite", "Webpack", "Vitest", "Jest", "Performance optimization"] },
-];
-
-const screenfeedBullets = [
-  "Built a Canva-style editor that lets customers design their own digital signage: a canvas of drag-and-drop widgets, each configurable in many ways.",
-  "Designed and built the editor's data connections, so widget text and values update live from sources like Google Sheets and uploaded CSVs. This included the UX for attaching a data source to any element on the canvas.",
-  "Built the editor's recursive, nested widgets: groups inside groups, each passing data and layout down to what's inside it.",
-  "Implemented designs for digital signage products, working with back-end developers to shape the data structures behind them.",
-  "Kept products responsive across screen sizes and fast on low-powered signage playback devices.",
-  "Built shared solutions used across products, such as data refreshing, and migrated state management from Vuex to Pinia.",
-  "Created detailed SVG and Canvas animations with GSAP.",
-  // Placeholders for unanswered questions, shown in `npm run dev` only
-  ...(isDev
-    ? [
+// Placeholders for unanswered questions, shown in `npm run dev` only, by job org
+const devTodos: Record<string, string[]> = isDev
+  ? {
+      Screenfeed: [
         "[TODO: nested widgets bullet: what made them hard, and how did you solve it?]",
         "[TODO: a scale or outcome: customers, screens, team size, or a measurable result]",
-      ]
-    : []),
-];
+      ],
+    }
+  : {};
+
+const jobs = experience.map((job) => ({ ...job, bullets: [...job.bullets, ...(devTodos[job.org] ?? [])] }));
 
 </script>
 
@@ -67,10 +52,7 @@ const screenfeedBullets = [
           <!-- <div class="text-3xl uppercase font-bold">bio</div> -->
 
 
-          <p>
-            I'm a front-end developer with eight years at Screenfeed, most recently as a senior developer, building
-            Vue and TypeScript apps for digital signage. I'm at my best where product UI meets graphics and motion.
-          </p>
+          <p>{{ summary }}</p>
 
           <p>
             I love exploring where math, art and nature meet: crafting animations, simulating natural processes
@@ -105,36 +87,18 @@ const screenfeedBullets = [
             <div class="text-lg uppercase font-bold">work experience</div>
 
             <div class="space-y-4">
-              <div>
+              <div v-for="job in jobs" :key="job.org + job.title">
                 <div class="flex justify-between">
                   <div>
-                    <div><b>Senior Developer</b> - Screenfeed, Minneapolis, MN</div>
-                    <div class="italic opacity-80">
-                      Promoted from Front End Developer in 2025
-                    </div>
+                    <div><b>{{ job.title }}</b> - {{ job.org }}, {{ job.place }}</div>
+                    <div v-if="job.note" class="italic opacity-80">{{ job.note }}</div>
                   </div>
 
-                  <div class="italic shrink-0 pl-4">Oct 2018 - Nov 2026</div>
+                  <div class="italic shrink-0 pl-4">{{ job.dates }}</div>
                 </div>
 
                 <ul>
-                  <li v-for="bullet in screenfeedBullets" :key="bullet" :class="{ todo: bullet.startsWith('[TODO') }">{{ bullet }}</li>
-                </ul>
-              </div>
-
-              <div>
-                <div class="flex justify-between">
-                  <div>
-                    <div><b>Web Dev Bootcamp Teaching Assistant</b> - University of Minnesota, Minneapolis, MN</div>
-                  </div>
-
-                  <div class="italic shrink-0 pl-4">Feb 2018 - Oct 2018</div>
-                </div>
-
-                <ul>
-                  <li>
-                    Helped bootcamp students debug full-stack JavaScript projects, led review sessions and graded assignments.
-                  </li>
+                  <li v-for="bullet in job.bullets" :key="bullet" :class="{ todo: bullet.startsWith('[TODO') }">{{ bullet }}</li>
                 </ul>
               </div>
             </div>
@@ -145,37 +109,15 @@ const screenfeedBullets = [
             <div class="text-lg uppercase font-bold">education</div>
 
             <div class="space-y-4">
-              <div class="flex justify-between">
+              <div v-for="school in education" :key="school.org" class="flex justify-between">
                 <div>
-                  <div><b>Web Development Bootcamp</b> - Prime Digital Academy, Minneapolis, MN</div>
+                  <div><b>{{ school.degree }}</b> - {{ school.org }}, {{ school.place }}</div>
                 </div>
 
-                <div class="italic shrink-0 pl-4">Aug 2017 - Jan 2018</div>
+                <div class="italic shrink-0 pl-4">{{ school.dates }}</div>
               </div>
 
-              <div class="flex justify-between">
-                <div>
-                  <div><b>BA Mathematics and Philosophy</b> - Reed College, Portland, OR</div>
-                </div>
-
-                <div class="italic shrink-0 pl-4">Sep 2012 - Jan 2015</div>
-              </div>
-
-              <div class="flex justify-between">
-                <div>
-                  <div><b>Undergraduate Work (Liberal Arts)</b> - Deep Springs College, Deep Springs, CA</div>
-                </div>
-
-                <div class="italic shrink-0 pl-4">Sep 2010 - Jun 2012</div>
-              </div>
-
-              <!-- <div class="flex justify-between">
-                <div>
-                  <div><b>Undergraduate Work (Math)</b> - University of Minnesota, Minneapolis, MN</div>
-                </div>
-
-                <div class="italic shrink-0 pl-4">Sep 2003 - May 2010</div>
-              </div> -->
+              <!-- Dropped from the résumé: Undergraduate Work (Math), University of Minnesota, Sep 2003 - May 2010 -->
             </div>
           </div>
         </div>
@@ -198,7 +140,9 @@ const screenfeedBullets = [
             You can email me at <a :href="emailHref">{{ email }}</a>.
           </p>
 
-          <p v-if="isDev" class="todo">[TODO: link a downloadable résumé (PDF) here]</p>
+          <p>
+            You can also <a :href="pdfPath" :download="pdfFilename">download my résumé (PDF)</a>.
+          </p>
 
           <p>
             Here I am on
